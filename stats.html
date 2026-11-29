@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nuvia stats</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:'Fira Sans';font-weight:400;font-display:swap;src:url(fonts/fira-sans-latin-400.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-weight:600;font-display:swap;src:url(fonts/fira-sans-latin-600.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-weight:700;font-display:swap;src:url(fonts/fira-sans-latin-700.woff2) format('woff2')}
+:root{--paper:#F2F5FA;--card:#FFFFFF;--ink:#1B2559;--soft:#4A5372;--line:#D9DEEA;--bar:#2A93A2;--bar2:#BBD64E;--navy:#1B2559;--err:#A33A2A}
+@media (prefers-color-scheme: dark){:root{--paper:#0F1430;--card:#18204A;--ink:#EEF1FA;--soft:#B9C1DC;--line:#2C3666;--bar:#4FC1CF;--bar2:#BBD64E;--err:#FF9C8A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Fira Sans',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.45}
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:760px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.15rem;color:#fff;text-decoration:none}
+.chip{font-size:.78rem;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:.15rem .6rem;color:#DDE3F3}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2rem 0 .3rem}
+.sub{color:var(--soft);margin:0 0 1.2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.card h2{font-size:1.05rem;margin:0 0 .7rem}
+label{display:block;font-weight:600;margin:0 0 .35rem}
+input[type=password]{width:100%;font:inherit;padding:.65rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:.6rem 1rem;border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.seg button{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500;flex:1 1 0;padding:.55rem .3rem;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:1.7rem;line-height:1.15}
+.tile span{color:var(--soft);font-size:.9rem}
+.chart svg{width:100%;height:auto;display:block}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:.8rem;margin-top:4px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{margin:0 0 9px}
+.rows .l{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
+.rows .l b{font-weight:600}
+.rows .t{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:3px}
+.rows .t i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.empty{color:var(--soft);font-size:.95rem;margin:0}
+.msg{color:var(--err);font-weight:500;margin:.6rem 0 0}
+.foot{color:var(--soft);font-size:.85rem;margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.grid2 .card{margin:0}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#BBD64E"/><path d="M7 15.5 16 8l9 7.5V25a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z" fill="#1B2559"/></svg>Nuvia</a>
+  <span class="chip">Private stats</span>
+</div></div>
+<main>
+  <h1>Nuvia stats</h1>
+  <p class="sub">Daily totals only. No cookies, no personal data, nothing anyone typed.</p>
+
+  <form class="card" id="keyForm" hidden>
+    <label for="key">Stats key</label>
+    <input type="password" id="key" autocomplete="current-password" required>
+    <p class="sub" style="margin:.5rem 0 .8rem;font-size:.9rem">The key you set in Cloudflare. It is kept on this device only.</p>
+    <button type="submit">Open stats</button>
+    <p class="msg" id="keyMsg" role="alert"></p>
+  </form>
+
+  <div id="view" hidden>
+    <div class="seg" role="group" aria-label="Time period">
+      <button type="button" data-days="7" aria-pressed="false">7 days</button>
+      <button type="button" data-days="30" aria-pressed="true">30 days</button>
+      <button type="button" data-days="90" aria-pressed="false">90 days</button>
+      <button type="button" data-days="365" aria-pressed="false">1 year</button>
+    </div>
+    <p class="msg" id="viewMsg" role="alert"></p>
+    <div class="tiles" id="tiles"></div>
+    <section class="card chart"><h2>Visits per day</h2><div id="chart"></div><div class="axis" id="axis"></div></section>
+    <div class="grid2">
+      <section class="card"><h2>Where people start</h2><ul class="rows" id="paths"></ul></section>
+      <section class="card"><h2>Tools opened</h2><ul class="rows" id="tools"></ul></section>
+      <section class="card"><h2>Forms and sheets saved</h2><ul class="rows" id="dls"></ul></section>
+      <section class="card"><h2>Counties</h2><ul class="rows" id="counties"></ul></section>
+    </div>
+    <div class="foot"><span id="range"></span><button type="button" class="ghost" id="forget">Forget key on this device</button></div>
+  </div>
+</main>
+<script>
+(function(){
+  const PATHS = {homeless:'Homeless or about to lose a home', renting:'Renting privately', withfamily:'Living with family, wants own place', buying:'Buying a first home', socialhousing:'In social housing or on HAP', improve:'Improving or adapting a home'};
+  const TOOLS = {shs:'Social housing application', hap:'Getting ready for HAP', rs:'Rent Supplement', fhs:'First Home Scheme', lahl:'Council home loan', prep:'Help to Buy / Rent Tax Credit sheet', rtcp:'Rent Tax Credit for past years', rtb:'RTB tenancy registration', disp:'RTB dispute', cgf:'Council grant form', upl:'Upgrade planner', qck:'Quote checker', ssh:'SEAI answer sheet', llet:'Letter to landlord'};
+  const DLS = {rtb1:'RTB registration form', 'rtb-dispute':'RTB dispute form', 'home-loan':'Council home loan form', 'social-housing':'Social housing form', 'rent-supplement':'Rent Supplement form', 'council-grant':'Council grant form', 'answer-sheet':'Answer sheet', 'landlord-letter':'Letter to landlord', 'seai-sheet':'SEAI answer sheet', 'upgrade-plan':'Upgrade plan', calendar:'Calendar reminder', 'rtc-sheet':'Rent Tax Credit claim sheet', 'rtb-letter':'Letter asking for RTB number', 'fhs-sheet':'First Home Scheme answer sheet', 'hap-sheet':'HAP answer sheet', 'shs-sheet':'Social housing answer sheet', results:'Their results', 'my-details':'My details backup', other:'Other'};
+  const $ = id => document.getElementById(id);
+  const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }, del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = n => Number(n).toLocaleString('en-IE');
+  const nice = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IE', {day:'numeric', month:'short', timeZone:'UTC'});
+  const title = s => s.split('-').map(w => w === 'and' ? 'and' : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  let days = parseInt(store.get('nv-stats-days') || '30', 10) || 30;
+
+  function showKey(msg){ $('view').hidden = true; $('keyForm').hidden = false; $('keyMsg').textContent = msg || ''; $('key').focus(); }
+  async function load(){
+    const key = store.get('nv-stats-key');
+    if(!key){ showKey(''); return; }
+    $('keyForm').hidden = true; $('view').hidden = false; $('viewMsg').textContent = 'Loading…';
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.days === days)));
+    let res;
+    try{ res = await fetch('/api/stats?days=' + days, {headers:{authorization:'Bearer ' + key}, cache:'no-store'}); }
+    catch(e){ $('viewMsg').textContent = 'Could not reach the stats. Check your connection.'; return; }
+    if(res.status === 401){ store.del('nv-stats-key'); showKey('That key did not work.'); return; }
+    if(res.status === 503){ $('viewMsg').textContent = 'The stats database is not connected yet. Follow the setup steps in Cloudflare.'; return; }
+    if(!res.ok){ $('viewMsg').textContent = 'Something went wrong loading the stats.'; return; }
+    $('viewMsg').textContent = '';
+    render(await res.json());
+  }
+  function sum(rows, test){ return rows.filter(r => test(r.k)).reduce((a, r) => a + r.n, 0); }
+  function group(rows, prefix){ const m = {}; rows.forEach(r => { if(r.k.indexOf(prefix) === 0){ const k = r.k.slice(prefix.length); m[k] = (m[k] || 0) + r.n; } }); return Object.entries(m).sort((a, b) => b[1] - a[1]); }
+  function list(el, entries, names, limit){
+    if(!entries.length){ el.innerHTML = '<li class="empty">Nothing yet.</li>'; return; }
+    const max = entries[0][1];
+    el.innerHTML = entries.slice(0, limit || 20).map(([k, n]) => '<li><div class="l"><span>' + esc(names ? (names[k] || k) : title(k)) + '</span><b>' + fmt(n) + '</b></div><div class="t"><i style="width:' + Math.max(2, Math.round(n / max * 100)) + '%"></i></div></li>').join('');
+  }
+  function render(d){
+    const rows = d.rows || [];
+    const visits = sum(rows, k => k === 'visit');
+    const tiles = [
+      [fmt(visits), 'visits'],
+      [fmt(Math.round(visits / d.days * 10) / 10), 'visits a day on average'],
+      [fmt(sum(rows, k => k.indexOf('results:') === 0)), 'reached their results'],
+      [fmt(sum(rows, k => k.indexOf('dl:') === 0)), 'forms and sheets saved'],
+      [fmt(sum(rows, k => k === 'rtc:estimate')), 'Rent Tax Credit estimates'],
+      [fmt(sum(rows, k => k === 'lang:ga')), 'switched to Irish']
+    ];
+    $('tiles').innerHTML = tiles.map(t => '<div class="tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>').join('');
+    // visits per day, with empty days shown as zero
+    const byDay = {}; rows.forEach(r => { if(r.k === 'visit') byDay[r.day] = r.n; });
+    const list0 = []; const start = Date.parse(d.from + 'T00:00:00Z');
+    for(let i = 0; i < d.days; i++){ const day = new Date(start + i * 86400000).toISOString().slice(0, 10); list0.push([day, byDay[day] || 0]); }
+    const max = Math.max(1, ...list0.map(x => x[1])), W = 600, H = 150, gap = list0.length > 60 ? 0.5 : 2, bw = W / list0.length;
+    $('chart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + (H + 14) + '" role="img" aria-label="Visits per day, highest ' + max + '">' +
+      '<line x1="0" y1="14" x2="' + W + '" y2="14" stroke="currentColor" opacity=".15"/>' +
+      list0.map((x, i) => { const h = Math.round(x[1] / max * H); return '<rect x="' + (i * bw + gap / 2).toFixed(2) + '" y="' + (H + 14 - h) + '" width="' + Math.max(0.5, bw - gap).toFixed(2) + '" height="' + h + '" rx="' + (bw > 8 ? 2 : 0) + '" fill="var(--bar)"><title>' + nice(x[0]) + ': ' + x[1] + '</title></rect>'; }).join('') + '</svg>';
+    $('axis').innerHTML = '<span>' + nice(list0[0][0]) + '</span><span>Busiest day: ' + fmt(Math.max(...list0.map(x => x[1]))) + '</span><span>' + nice(list0[list0.length - 1][0]) + '</span>';
+    list($('paths'), group(rows, 'results:'), PATHS);
+    list($('tools'), group(rows, 'tool:'), TOOLS);
+    list($('dls'), group(rows, 'dl:'), DLS);
+    list($('counties'), group(rows, 'county:').filter(e => e[0] !== 'none'), null, 12);
+    $('range').textContent = nice(d.from) + ' to ' + nice(d.to) + ' (days run on UTC)';
+  }
+  $('keyForm').addEventListener('submit', e => { e.preventDefault(); const k = $('key').value.trim(); if(!k) return; store.set('nv-stats-key', k); $('key').value = ''; load(); });
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; store.set('nv-stats-days', String(days)); load(); }));
+  $('forget').addEventListener('click', () => { store.del('nv-stats-key'); showKey('Key forgotten on this device.'); });
+  load();
+})();
+</script>
+</body>
+</html>

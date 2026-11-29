@@ -856,7 +856,7 @@ document.getElementById('nextBtn').addEventListener('click', ()=>{
     state.children = HH_KIDS[state.household] ? (Math.floor(Number(document.getElementById('children').value)) || 1) : 0;
   }
   if(stepIdx < steps.length-1){ stepIdx++; showStep(); }
-  else renderResults();
+  else { renderResults(); try{ nvCount(['results:' + state.situation, nvCounty()]); }catch(e){} }
 });
 document.getElementById('backBtn').addEventListener('click', ()=>{
   if(stepIdx>0){ stepIdx--; showStep(); }
@@ -1005,7 +1005,7 @@ function organisePanels(){
     const open = b.getAttribute('aria-expanded') === 'true';
     hub.querySelectorAll('.hubbtn').forEach(x=>x.setAttribute('aria-expanded','false'));
     avail.forEach(d=>{ document.getElementById(d[0]).style.display = 'none'; });
-    if(!open){ b.setAttribute('aria-expanded','true'); warmForms(b.dataset.panel); const el = document.getElementById(b.dataset.panel); el.style.display = 'block'; el.style.borderTop = 'none'; el.style.marginTop = '1.2rem'; el.style.paddingTop = '0'; el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    if(!open){ b.setAttribute('aria-expanded','true'); warmForms(b.dataset.panel); try{ nvCount(['tool:' + b.dataset.panel]); }catch(e){} const el = document.getElementById(b.dataset.panel); el.style.display = 'block'; el.style.borderTop = 'none'; el.style.marginTop = '1.2rem'; el.style.paddingTop = '0'; el.scrollIntoView({behavior:'smooth', block:'start'}); }
   }));
 }
 
@@ -1025,6 +1025,7 @@ function buildPrepText(){
 }
 
 function browserSave(name, data, type){
+  nvDl(name);
   try{
     const blob = data instanceof Blob ? data : new Blob([data],{type:type||'text/plain'});
     const url = URL.createObjectURL(blob);
@@ -1039,7 +1040,7 @@ async function saveText(name, text, btn){
     if(window.claude && typeof window.claude.use === 'function'){
       const d = await window.claude.use('downloads');
       if(d){
-        const ok = await d.save({filename:name, data:text});
+        const ok = await d.save({filename:nvDl(name), data:text});
         if(ok){ btn.textContent='Saved!'; setTimeout(()=>btn.textContent=orig,2000); return; }
       }
     }
@@ -1342,7 +1343,7 @@ async function saveRtbPdf(bytes, btn){
     if(window.claude && typeof window.claude.use === 'function'){
       const dl = await window.claude.use('downloads');
       if(dl){
-        const ok = await dl.save({filename:'rtb1-prefilled.pdf', data:new Blob([bytes],{type:'application/pdf'})});
+        const ok = await dl.save({filename:nvDl('rtb1-prefilled.pdf'), data:new Blob([bytes],{type:'application/pdf'})});
         if(ok){ btn.textContent = 'Saved!'; setTimeout(()=>btn.textContent = orig, 2500); return; }
       }
     }
@@ -3245,7 +3246,7 @@ async function saveDispPdf(bytes, btn){
     if(window.claude && typeof window.claude.use === 'function'){
       const dl = await window.claude.use('downloads');
       if(dl){
-        const ok = await dl.save({filename:'rtb-dispute-application-prefilled.pdf', data:new Blob([bytes],{type:'application/pdf'})});
+        const ok = await dl.save({filename:nvDl('rtb-dispute-application-prefilled.pdf'), data:new Blob([bytes],{type:'application/pdf'})});
         if(ok){ btn.textContent = 'Saved!'; setTimeout(()=>btn.textContent = orig, 2500); return; }
       }
     }
@@ -4305,6 +4306,7 @@ Object.assign(GA, {"I want grants to improve or adapt my home": "Ba mhaith liom 
 Object.assign(GA, {"Fill in the council grant form": "Líon isteach foirm deontais na comhairle", "The official application form for the Housing Adaptation, Mobility Aids and Housing Aid for Older People grants. Answer what you can and get the 22-page form back with your answers in the boxes, plus an estimate of your grant. Everything stays on your device. Skip anything that does not apply.": "An fhoirm iarratais oifigiúil do dheontais Oiriúnaithe Tithíochta, Áiseanna Soghluaisteachta agus Cúnaimh Tithíochta do Dhaoine Scothaosta. Freagair a bhfuil ar do chumas agus faigh an fhoirm 22 leathanach ar ais le do fhreagraí sna boscaí, chomh maith le meastachán ar do dheontas. Fanann gach rud ar do ghléas. Fág amach aon rud nach mbaineann leat.", "Plan your upgrade": "Pleanáil d’uasghrádú", "Planner": "Pleanálaí", "Put in the prices from your quotes. See what you pay after grants, the order to do the work in and your deadlines, with reminders you can add to your calendar. Everything stays on your device.": "Cuir isteach na praghsanna ó do luachana. Féach cad a íocann tú tar éis deontas, an t-ord ina ndéanfar an obair agus do spriocdhátaí, le meabhrúcháin is féidir leat a chur le d’fhéilire. Fanann gach rud ar do ghléas.", "Check a contractor’s quote": "Seiceáil luachan conraitheora", "Checker": "Seiceálaí", "Before you sign, check the quote against the grant rules so nothing in it gets your grant refused.": "Sula síníonn tú, seiceáil an luachan i gcoinne rialacha an deontais ionas nach gcuirfidh aon rud ann faoi deara go ndiúltófar do do dheontas.", "Check this quote": "Seiceáil an luachan seo", "Get ready for your SEAI application": "Ullmhaigh d’iarratas chuig SEAI", "Have everything SEAI’s application asks for in one place, with the steps and the forms for after the work, in order.": "Bíodh gach rud a iarrann iarratas SEAI in aon áit amháin agat, leis na céimeanna agus na foirmeacha don tréimhse tar éis na hoibre, in ord.", "Write to your landlord": "Scríobh chuig do thiarna talún", "Letter": "Litir", "Ask your landlord to apply for energy grants, to do repairs, or for permission to adapt the home. Fill in the details and get a letter to print or email.": "Iarr ar do thiarna talún iarratas a dhéanamh ar dheontais fuinnimh, deisiúcháin a dhéanamh, nó cead a thabhairt an teach a oiriúnú. Líon isteach na sonraí agus faigh litir le priontáil nó le seoladh ar ríomhphost.", "Write my letter": "Scríobh mo litir", "Council grant application form": "Foirm iarratais ar dheontas comhairle", "Adaptation, mobility aids or older people’s repair grant": "Deontas oiriúnaithe, áiseanna soghluaisteachta nó deisiúcháin do dhaoine scothaosta", "What you pay after grants, the order of work and your deadlines": "Cad a íocann tú tar éis deontas, ord na hoibre agus do spriocdhátaí", "Before you sign: will it meet the grant rules?": "Sula síníonn tú: an gcomhlíonfaidh sé rialacha an deontais?", "What SEAI asks for, and the forms for after the work": "Cad a iarrann SEAI, agus na foirmeacha don tréimhse tar éis na hoibre", "Letter to your landlord": "Litir chuig do thiarna talún", "Ask for energy grants, repairs or permission to adapt the home": "Iarr deontais fuinnimh, deisiúcháin nó cead an teach a oiriúnú", "Nuvia covers every stage of a home: renting, buying, improving it, and adapting it as you get older.": "Clúdaíonn Nuvia gach céim de theach: ar cíos, ag ceannach, á fheabhsú, agus á oiriúnú de réir mar a théann tú in aois.", "Which grants?": "Cé na deontais?", "Housing Adaptation Grant for Disabled People": "Deontas Oiriúnaithe Tithíochta do Dhaoine faoi Mhíchumas", "Mobility Aids Grant": "Deontas Áiseanna Soghluaisteachta", "Housing Aid for Older People Grant": "Deontas Cúnaimh Tithíochta do Dhaoine Scothaosta", "One form covers all three, so you can apply for more than one at once.": "Clúdaíonn foirm amháin an trí cinn, mar sin is féidir leat iarratas a dhéanamh ar níos mó ná ceann amháin ag an am céanna.", "The person the grant is for": "An duine a bhfuil an deontas dó", "Full name": "Ainm iomlán", "Someone filling this in for them (if it applies)": "Duine atá á líonadh seo ar a son (más ábhartha)", "Their name": "A ainm", "Their address": "A sheoladh", "Their Eircode": "A Éirchód", "Their email": "A ríomhphost", "Their phone": "A fhón", "Their relationship to the person the grant is for": "A ghaol leis an duine a bhfuil an deontas dó", "Can the council discuss the application with this person?": "An féidir leis an gcomhairle an t-iarratas a phlé leis an duine seo?", "Grants paid before": "Deontais a íocadh cheana", "A Housing Adaptation Grant has been paid before for this home or person": "Íocadh Deontas Oiriúnaithe Tithíochta cheana don teach nó don duine seo", "A Mobility Aids Grant has been paid before for this home or person": "Íocadh Deontas Áiseanna Soghluaisteachta cheana don teach nó don duine seo", "A Housing Aid for Older People Grant has been paid before for this home or person": "Íocadh Deontas Cúnaimh Tithíochta do Dhaoine Scothaosta cheana don teach nó don duine seo", "Care and housing costs": "Costais chúraim agus tithíochta", "Is a relative caring full-time for the person the grant is for?": "An bhfuil gaol ag tabhairt aire go lánaimseartha don duine a bhfuil an deontas dó?", "The carer’s name": "Ainm an chúramóra", "Their relationship to the person": "A ghaol leis an duine", "Monthly rent or mortgage repayment for the home (€)": "Cíos nó aisíocaíocht mhorgáiste mhíosúil don teach (€)", "Part of that paid by the Government each month (€), if any": "An chuid de sin a íocann an Rialtas gach mí (€), más ann", "Is a member of the household living in residential care?": "An bhfuil ball den teaghlach ina chónaí i gcúram cónaithe?", "How long have they been in residential care?": "Cá fhad atá siad i gcúram cónaithe?", "Monthly cost of the care (€)": "Costas míosúil an chúraim (€)", "Is a member of the household paying for homecare?": "An bhfuil ball den teaghlach ag íoc as cúram baile?", "Name of the person getting homecare": "Ainm an duine atá ag fáil cúraim bhaile", "How long have they been getting it?": "Cá fhad atá siad á fháil?", "Monthly cost of the homecare (€)": "Costas míosúil an chúraim bhaile (€)", "The home and the work": "An teach agus an obair", "Is the work at a different address from the one above?": "An bhfuil an obair ag seoladh difriúil ón gceann thuas?", "Name of the owner of that home": "Ainm úinéir an tí sin", "Address of the home where the work will be done": "Seoladh an tí ina ndéanfar an obair", "How long has the person the grant is for lived there?": "Cá fhad atá an duine a bhfuil an deontas dó ina chónaí ann?", "Will they be living there when the work is done?": "An mbeidh siad ina gcónaí ann nuair a bheidh an obair déanta?", "This is a condition of the grant.": "Is coinníoll den deontas é seo.", "Who owns the home?": "Cé leis an teach?", "You own it": "Is leatsa é", "Your family own it": "Is le do theaghlach é", "A landlord": "Tiarna talún", "An approved housing body": "Comhlacht tithíochta ceadaithe", "Is this for a home you plan to build?": "An le haghaidh tí atá beartaithe agat a thógáil é seo?", "Type of home": "Cineál tí", "An apartment": "Árasán", "Was the home built in the last 12 months?": "Ar tógadh an teach le 12 mhí anuas?", "Is the Local Property Tax for the home up to date?": "An bhfuil an Cháin Mhaoine Áitiúil don teach íoctha go dáta?", "You send proof: a letter from Revenue, or a printout of the LPT profile and the full online payment record.": "Seolann tú cruthúnas: litir ó Revenue, nó cóip phriontáilte de phróifíl CMÁ agus an taifead iomlán íocaíochta ar líne.", "The work you want done": "An obair atá uait", "Get professional advice first. Be specific, for example: stair lift to the first floor and a level-access shower in the downstairs bathroom.": "Faigh comhairle ghairmiúil ar dtús. Bí sonrach, mar shampla: ardaitheoir staighre go dtí an chéad urlár agus cithfholcadán rochtana cothrom sa seomra folctha thíos staighre.", "Estimated cost of the work, including VAT (€)": "Costas measta na hoibre, CBL san áireamh (€)", "Can you pay any part of the cost the grant does not cover?": "An féidir leat aon chuid den chostas nach gclúdaíonn an deontas a íoc?", "Smoke or heat alarms already in the home (number)": "Aláraim deataigh nó teasa sa teach cheana (líon)", "An approved home needs at least two, with 10-year batteries.": "Teastaíonn dhá cheann ar a laghad ó theach ceadaithe, le ceallraí 10 mbliana.", "Carbon monoxide alarms already in the home (number)": "Aláraim aonocsaíd charbóin sa teach cheana (líon)", "Needed if you heat with gas, oil, coal or another fossil fuel.": "Ag teastáil má théann tú le gás, ola, gual nó breosla iontaise eile.", "Number of rooms in the home": "Líon na seomraí sa teach", "Bedrooms": "Seomraí codlata", "Bathrooms": "Seomraí folctha", "Living": "Suí", "Dining": "Bia", "Upstairs": "Thuas staighre", "Downstairs": "Thíos staighre", "Person 1 (usually the owner, or the tenant if you rent)": "Duine 1 (an t-úinéir de ghnáth, nó an tionónta má tá tú ar cíos)", "Person 2 (their spouse, if any)": "Duine 2 (a chéile, más ann)", "Person 3": "Duine 3", "Person 4": "Duine 4", "Person 5": "Duine 5", "Person 6": "Duine 6", "Relationship to the person the grant is for": "Gaol leis an duine a bhfuil an deontas dó", "Income last tax year, including pension (€)": "Ioncam an bhliain cánach seo caite, pinsean san áireamh (€)", "Add another person": "Cuir duine eile leis", "Of the income above, how much was payments that are not counted (€)?": "Den ioncam thuas, cé mhéad a bhí ina íocaíochtaí nach n-áirítear (€)?", "Carer’s Allowance or Benefit, Fuel Allowance, Child Benefit, Domiciliary Care Allowance, Working Family Payment, Household Benefits, Living Alone Increase, Foster Care Allowance, Carer’s Support Grant. Not written on the form; it only makes your estimate more accurate.": "Liúntas nó Sochar Cúramóra, Liúntas Breosla, Sochar Linbh, Liúntas Cúraim Baile, Íocaíocht Teaghlaigh Oibre, Sochair Teaghlaigh, Méadú Maireachtála Aonair, Liúntas Cúraim Altrama, Deontas Tacaíochta Cúramóra. Ní scríobhtar ar an bhfoirm é; ní dhéanann sé ach do mheastachán níos cruinne.", "Household income (last tax year)": "Ioncam an teaghlaigh (an bhliain cánach seo caite)", "Dependant 1": "Cleithiúnaí 1", "Dependant 2": "Cleithiúnaí 2", "Dependant 3": "Cleithiúnaí 3", "Dependant 4": "Cleithiúnaí 4", "Dependant 5": "Cleithiúnaí 5", "School or college, if any": "Scoil nó coláiste, más ann", "Add another dependant": "Cuir cleithiúnaí eile leis", "Dependants: under 18, or under 23 in full-time education": "Cleithiúnaithe: faoi 18, nó faoi 23 in oideachas lánaimseartha", "Price on your quote (€)": "Praghas ar do luachan (€)", "Type of wall insulation": "Cineál insliú balla", "Cavity": "Cuasach", "Internal (dry-lining)": "Inmheánach (tirimlíneáil)", "External (the wrap)": "Seachtrach (an fillteán)", "Outside doors being replaced": "Doirse seachtracha á n-athsholáthar", "One": "Ceann amháin", "Two": "Dhá cheann", "Windows are included": "Tá fuinneoga san áireamh", "Size of the panels (kWp)": "Méid na bpainéal (kWp)", "Battery size (kWh)": "Méid an cheallra (kWh)", "Your dates": "Do dhátaí", "The date you plan to apply": "An dáta a bhfuil sé beartaithe agat iarratas a dhéanamh", "How will you apply?": "Conas a dhéanfaidh tú iarratas?", "By post": "Tríd an bpost", "The date on your grant offer, if you already have it": "An dáta ar do thairiscint deontais, má tá sí agat cheana", "Use this if you have the offer. It gives the exact expiry date.": "Úsáid é seo má tá an tairiscint agat. Tugann sé an dáta éaga cruinn.", "Which upgrade is the quote for?": "Cén t-uasghrádú dá bhfuil an luachan?", "Is the contractor on SEAI’s register for this type of work?": "An bhfuil an conraitheoir ar chlár SEAI don chineál seo oibre?", "Check on SEAI’s register before you sign. For solar panels and batteries, use SEAI’s list of registered solar PV companies.": "Seiceáil ar chlár SEAI sula síníonn tú. Le haghaidh painéal gréine agus ceallraí, úsáid liosta SEAI de chomhlachtaí gréine PV cláraithe.", "Has any of this work started, or have materials been bought?": "Ar thosaigh aon chuid den obair seo, nó ar ceannaíodh ábhair?", "Will you get a written contract with the works, price, timing, payment terms and warranties?": "An bhfaighidh tú conradh i scríbhinn leis na hoibreacha, an praghas, an t-am, na téarmaí íocaíochta agus na barántais?", "Total price on the quote (€)": "Praghas iomlán ar an luachan (€)", "Does the price include VAT?": "An gcuimsíonn an praghas CBL?", "Is there another apartment directly above?": "An bhfuil árasán eile díreach os a chionn?", "Does the quote cover every outside wall of the home?": "An gclúdaíonn an luachan gach balla seachtrach den teach?", "Are the walls traditional solid stone or brick with no cavity (most homes built before 1940)?": "An ballaí traidisiúnta soladacha cloiche nó brící gan chuasán iad (an chuid is mó de thithe a tógadh roimh 1940)?", "Has the contractor said whether ESB Networks needs to move the electricity cables?": "Ar dhúirt an conraitheoir an gcaithfidh ESB Networks na cáblaí leictreachais a bhogadh?", "For external insulation.": "D’insliú seachtrach.", "U-value of the new windows, from the quote": "Luach U na bhfuinneog nua, ón luachan", "The grant needs 1.4 or lower.": "Teastaíonn 1.4 nó níos ísle ón deontas.", "Are the attic and walls rated Good or Very Good on your BER advisory report, or did they get SEAI grants?": "An bhfuil an t-áiléar agus na ballaí rátáilte Maith nó An-mhaith ar do thuarascáil chomhairleach BER, nó an bhfuair siad deontais SEAI?", "How many outside doors are on the quote?": "Cé mhéad doras seachtrach atá ar an luachan?", "Is one contractor fitting all the doors?": "An bhfuil conraitheoir amháin ag feistiú na ndoirse ar fad?", "Has a heat loss assessment been done, or does your BER show a Heat Loss Indicator of 2.3 or lower?": "An ndearnadh measúnú caillteanais teasa, nó an dtaispeánann do BER Táscaire Caillteanais Teasa de 2.3 nó níos ísle?", "Needed for homes built before 2007.": "Ag teastáil do thithe a tógadh roimh 2007.", "Is the heat pump on one contract and one invoice?": "An bhfuil an teaschaidéal ar chonradh amháin agus ar shonrasc amháin?", "0% VAT applies when it is.": "Baineann CBL 0% leis nuair atá.", "Is VAT charged on the heat pump?": "An ngearrtar CBL ar an teaschaidéal?", "Are you also claiming the heating controls grant for this home?": "An bhfuil tú ag éileamh deontas na rialuithe téimh don teach seo freisin?", "Size of the panels on the quote (kWp)": "Méid na bpainéal ar an luachan (kWp)", "Battery size on the quote (kWh)": "Méid an cheallra ar an luachan (kWh)", "Has this home had this grant before, even under a previous owner?": "An bhfuair an teach seo an deontas seo cheana, fiú faoi úinéir roimhe seo?", "SEAI register of contractors →": "Clár conraitheoirí SEAI →", "SEAI solar PV companies →": "Comhlachtaí gréine PV SEAI →", "Owner’s name (or names)": "Ainm an úinéara (nó ainmneacha)", "Address of the home": "Seoladh an tí", "MPRN (11 digits, on your electricity bill)": "MPRN (11 dhigit, ar do bhille leictreachais)", "Year the home was built": "An bhliain a tógadh an teach", "Not sure? ESB Networks can tell you the year the home was connected to the electricity network.": "Níl tú cinnte? Is féidir le ESB Networks an bhliain a ceanglaíodh an teach leis an ngréasán leictreachais a insint duit.", "Your registered contractor for each upgrade": "Do chonraitheoir cláraithe do gach uasghrádú", "Your address (the rented home)": "Do sheoladh (an teach ar cíos)", "Landlord or agent’s name": "Ainm an tiarna talún nó an ghníomhaire", "Is your tenancy supported by HAP or RAS?": "An bhfuil tacaíocht HAP nó RAS ag do thionóntacht?", "Your council": "Do chomhairle", "Repairs needed (if any)": "Deisiúcháin atá ag teastáil (más ann)", "For example: the heating does not work in two bedrooms, and there is damp in the back bedroom.": "Mar shampla: ní oibríonn an téamh i dhá sheomra codlata, agus tá taise sa seomra codlata cúil.", "Adaptations you would like (if any)": "Oiriúnuithe ba mhaith leat (más ann)", "For example: grab rails and a level-access shower.": "Mar shampla: ráillí greama agus cithfholcadán rochtana cothrom.", "What the letter asks for": "Cad a iarrann an litir", "Apply for SEAI energy grants for the home": "Iarratas a dhéanamh ar dheontais fuinnimh SEAI don teach", "Permission to adapt the home for a disability or mobility need": "Cead an teach a oiriúnú do mhíchumas nó do riachtanas soghluaisteachta", "Repairs": "Deisiúcháin", "Attic insulation": "Insliú áiléir", "Attic insulation: contractor name": "Insliú áiléir: ainm an chonraitheora", "Attic insulation: SEAI contractor ID": "Insliú áiléir: aitheantas conraitheora SEAI", "Wall insulation": "Insliú balla", "Wall insulation: contractor name": "Insliú balla: ainm an chonraitheora", "Wall insulation: SEAI contractor ID": "Insliú balla: aitheantas conraitheora SEAI", "Windows and doors": "Fuinneoga agus doirse", "Windows and doors: contractor name": "Fuinneoga agus doirse: ainm an chonraitheora", "Windows and doors: SEAI contractor ID": "Fuinneoga agus doirse: aitheantas conraitheora SEAI", "Heat pump": "Teaschaidéal", "Heat pump: contractor name": "Teaschaidéal: ainm an chonraitheora", "Heat pump: SEAI contractor ID": "Teaschaidéal: aitheantas conraitheora SEAI", "Heating controls": "Rialuithe téimh", "Heating controls: contractor name": "Rialuithe téimh: ainm an chonraitheora", "Heating controls: SEAI contractor ID": "Rialuithe téimh: aitheantas conraitheora SEAI", "Solar panels": "Painéil ghréine", "Solar panels: contractor name": "Painéil ghréine: ainm an chonraitheora", "Solar panels: SEAI contractor ID": "Painéil ghréine: aitheantas conraitheora SEAI", "Battery": "Ceallra", "Battery: contractor name": "Ceallra: ainm an chonraitheora", "Battery: SEAI contractor ID": "Ceallra: aitheantas conraitheora SEAI", "Solar water heating": "Téamh uisce gréine", "Solar water heating: contractor name": "Téamh uisce gréine: ainm an chonraitheora", "Solar water heating: SEAI contractor ID": "Téamh uisce gréine: aitheantas conraitheora SEAI", "BER after the works": "BER tar éis na n-oibreacha", "BER after the works: contractor name": "BER tar éis na n-oibreacha: ainm an chonraitheora", "BER after the works: SEAI contractor ID": "BER tar éis na n-oibreacha: aitheantas conraitheora SEAI", "Name": "Ainm", "Your name": "Do ainm", "Add these dates to my calendar": "Cuir na dátaí seo le m’fhéilire", "Download my plan": "Íoslódáil mo phlean", "Next part →": "An chéad chuid eile →", "Finish: fill in the form ↓": "Críochnaigh: líon isteach an fhoirm ↓", "Who is the carer?": "Cé hé an cúramóir?", "Someone else": "Duine eile", "The person filling in this form": "An duine atá ag líonadh na foirme seo", "Person 1 is the person the grant is for (their name, date of birth and PPS number are taken from above)": "Is é Duine 1 an duine a bhfuil an deontas dó (tógtar a ainm, a dháta breithe agus a uimhir PPS ón méid thuas)", "The person the grant is for is under 18, or under 23 in full-time education": "Tá an duine a bhfuil an deontas dó faoi 18, nó faoi 23 in oideachas lánaimseartha", "Their school or college, if any": "A scoil nó a choláiste, más ann"});
 Object.assign(GA, {"Your results": "Do thorthaí"});
 Object.assign(GA, {"Rent Tax Credit for past years": "An Creidmheas Cánach Cíosa do bhlianta roimhe seo", "Calculator": "Áireamhán", "If you rented and did not claim, you can still claim the Rent Tax Credit from Revenue for up to four years back. Put in the rent you paid and see roughly what you could get back. Nothing leaves your device.": "Má bhí tú ar cíos agus nár éiligh tú, is féidir leat an Creidmheas Cánach Cíosa a éileamh ó Revenue fós suas le ceithre bliana siar. Cuir isteach an cíos a d’íoc tú agus feic cé mhéad, go garbh, a d’fhéadfá a fháil ar ais. Ní fhágann aon rud do ghléas.", "Missed a year? See what you can still claim back from Revenue": "Ar chaill tú bliain? Féach cad is féidir leat a éileamh ar ais ó Revenue fós", "← All of Nuvia’s help": "← Cabhair uile Nuvia", "See what other housing help you qualify for →": "Féach cén chabhair tithíochta eile a bhfuil tú i dteideal di →", "Renting, or paying rent for a student?": "Ar cíos, nó ag íoc cíosa do mhac léinn?", "Check if you can still claim the Rent Tax Credit for past years": "Seiceáil an féidir leat an Creidmheas Cánach Cíosa a éileamh fós do bhlianta roimhe seo"});
+Object.assign(GA, {"To see which parts of Nuvia are useful, we also keep simple daily totals, such as how many times a tool was opened, a form was saved or the Irish version was used. Each total is just a number that goes up by one. We do not use cookies for this, and nothing you type, your IP address or anything else that could identify you is saved. If your browser sends a Global Privacy Control or Do Not Track signal, nothing is counted. If you choose not to be counted, that choice is kept on this device.": "Chun a fheiceáil cé na codanna de Nuvia atá úsáideach, coinnímid iomláin laethúla shimplí freisin, mar shampla cé mhéad uair a osclaíodh uirlis, a sábháladh foirm nó a úsáideadh an leagan Gaeilge. Níl i ngach iomlán ach uimhir a théann suas a haon. Ní úsáidimid fianáin chuige seo, agus ní shábháiltear aon rud a chlóscríobhann tú, do sheoladh IP ná aon rud eile a d’fhéadfadh tú a aithint. Má sheolann do bhrabhsálaí comhartha Global Privacy Control nó Do Not Track, ní chomhairtear aon rud. Má roghnaíonn tú gan a bheith comhairthe, coinnítear an rogha sin ar an ngléas seo."});
 let gaBusy = false;
 function gaNode(n){
   if(gaDone.has(n)){ return; }
@@ -4351,7 +4353,7 @@ function gaApply(root){
 }
 const gaObs = new MutationObserver(ms=>{ if(gaBusy || lang !== 'ga') return; gaApply(document.body); });
 function setLang(l){
-  lang = l; try{ rtcLang(); }catch(e){} try{ if(state.situation === 'improve' && document.getElementById('resultsWrap').style.display === 'block') renderResults(); }catch(e){}
+  lang = l; try{ rtcLang(); }catch(e){} try{ nvPrivLink(); }catch(e){} try{ if(state.situation === 'improve' && document.getElementById('resultsWrap').style.display === 'block') renderResults(); }catch(e){}
   try{ document.querySelectorAll('.grstages').forEach(el=>{ const t = document.createElement('div'); addStageBox(t); if(t.firstChild) el.replaceWith(t.firstChild); }); }catch(e){} try{ if(document.getElementById('noticePanel')) ntRender(); }catch(e){} try{ whyRefreshAll(); }catch(e){} document.documentElement.lang = l === 'ga' ? 'ga' : 'en';
   const btn = document.getElementById('langBtn'); if(btn) btn.textContent = l === 'ga' ? 'English' : 'Gaeilge';
   try{ localStorage.setItem('hn-lang', l); }catch(e){}
@@ -4364,7 +4366,7 @@ function setLang(l){
     document.querySelectorAll('.ga-sum,.ga-note').forEach(e=>e.remove()); document.querySelectorAll('[data-ga-done]').forEach(c=>delete c.dataset.gaDone);
   }
 }
-document.getElementById('langBtn').addEventListener('click', ()=>setLang(lang === 'ga' ? 'en' : 'ga'));
+document.getElementById('langBtn').addEventListener('click', ()=>{ setLang(lang === 'ga' ? 'en' : 'ga'); if(lang === 'ga') try{ nvCount(['lang:ga']); }catch(e){} });
 try{ if(localStorage.getItem('hn-lang') === 'ga') setLang('ga'); }catch(e){}
 
 
@@ -4384,7 +4386,7 @@ function grShow(id, on){ const p = document.getElementById(id); if(p) p.style.di
 function grDl(name, text, type, btn){
   const orig = btn.textContent;
   (async()=>{
-    try{ if(window.claude && typeof window.claude.use === 'function'){ const d = await window.claude.use('downloads'); if(d){ const ok = await d.save({filename:name, data:new Blob([text],{type:type})}); if(ok){ btn.textContent = nt('Saved!','Sábháilte!'); setTimeout(()=>btn.textContent = orig, 2500); return; } } } }catch(e){ if(e && e.code === 'declined') return; }
+    try{ if(window.claude && typeof window.claude.use === 'function'){ const d = await window.claude.use('downloads'); if(d){ const ok = await d.save({filename:nvDl(name), data:new Blob([text],{type:type})}); if(ok){ btn.textContent = nt('Saved!','Sábháilte!'); setTimeout(()=>btn.textContent = orig, 2500); return; } } } }catch(e){ if(e && e.code === 'declined') return; }
     if(browserSave(name, text, type)){ btn.textContent = nt('Saved!','Sábháilte!'); setTimeout(()=>btn.textContent = orig, 2500); return; }
     try{ await navigator.clipboard.writeText(text); btn.textContent = nt('Copied instead','Cóipeáilte ina ionad'); }catch(e){ btn.textContent = nt('Select and copy the text above','Roghnaigh agus cóipeáil an téacs thuas'); }
     setTimeout(()=>btn.textContent = orig, 2500);
@@ -5118,6 +5120,7 @@ function rtcUpdate(){
   if(out.dataset.sig === h && document.getElementById('rpSheet')){ if(shown){ if(rtcLastDoc === 'sheet') rtcShowSheet(); else if(rtcLastDoc === 'letter') rtcShowLetter(); } return; }
   out.innerHTML = h; out.dataset.sig = h;
   if(shown){ /* a sheet or letter was open: rebuild it so it matches the new figures */ if(rtcLastDoc === 'sheet') rtcShowSheet(); else if(rtcLastDoc === 'letter') rtcShowLetter(); }
+  if(c.total && !window.__nvRtc){ window.__nvRtc = 1; try{ nvCount(['rtc:estimate']); }catch(e){} }
   rtcSay(c.total ? nt('Estimate: about '+eu(c.total),'Meastachán: thart ar '+eu(c.total)) : '');
   document.getElementById('rpSheet').addEventListener('click', rtcShowSheet);
   document.getElementById('rpLetter').addEventListener('click', rtcShowLetter);
@@ -5191,6 +5194,7 @@ function rtcSolo(on){
   p.style.display = 'block'; p.style.marginTop = '0'; p.style.paddingTop = '0'; p.style.borderTop = 'none';
   solo.style.display = 'block'; document.title = nt('Rent Tax Credit for past years','An Creidmheas Cánach Cíosa do bhlianta roimhe seo') + ' | Nuvia';
   renderRtcp(); window.scrollTo(0, 0);
+  try{ nvCount(['tool:rtcp']); }catch(e){}
 }
 /* line on the home page, with the closing date for the oldest year */
 function rtcNote(){
@@ -5203,6 +5207,46 @@ function rtcLang(){
   const s = document.getElementById('solo'); if(s && s.style.display === 'block'){ document.getElementById('soloH').textContent = nt('Rent Tax Credit for past years','An Creidmheas Cánach Cíosa do bhlianta roimhe seo'); }
   const p = document.getElementById('rtcp'); if(p && p.style.display === 'block') renderRtcp();
 }
+
+
+/* ==== Anonymous daily totals ====
+   Sends only names like "tool:cgf" or "dl:rtb1" to /api/count, which adds 1 to that day's total.
+   No cookies, nothing stored on the device (unless the person opts out), no identifiers, no answers.
+   Off when the browser sends Global Privacy Control or Do Not Track, and off outside nuvia.ie. */
+const NV_COUNT = /(^|\.)nuvia\.ie$|(^|\.)nuvia-site\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const NV_PRIV = 'To see which parts of Nuvia are useful, we also keep simple daily totals, such as how many times a tool was opened, a form was saved or the Irish version was used. Each total is just a number that goes up by one. We do not use cookies for this, and nothing you type, your IP address or anything else that could identify you is saved. If your browser sends a Global Privacy Control or Do Not Track signal, nothing is counted. If you choose not to be counted, that choice is kept on this device.';
+function nvSignal(){ try{ return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1'; }catch(e){ return false; } }
+function nvOff(){ if(nvSignal()) return true; try{ return localStorage.getItem('nv-nocount') === '1'; }catch(e){ return false; } }
+function nvCount(keys){
+  if(!NV_COUNT || nvOff()) return;
+  keys = (keys || []).filter(k => typeof k === 'string' && /^[a-z0-9:-]{2,40}$/.test(k));
+  if(!keys.length) return;
+  try{ fetch('/api/count', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({k:keys}), keepalive:true, credentials:'omit', referrerPolicy:'no-referrer'}).catch(()=>{}); }catch(e){}
+}
+const NV_DL = {'rtb1-prefilled.pdf':'rtb1', 'rtb-dispute-application-prefilled.pdf':'rtb-dispute', 'local-authority-home-loan-prefilled.pdf':'home-loan',
+  'cavan-social-housing-application-prefilled.pdf':'social-housing', 'rent-supplement-application-prefilled.pdf':'rent-supplement',
+  'council-housing-grant-application-prefilled.pdf':'council-grant', 'answer-sheet.txt':'answer-sheet', 'letter-to-landlord.txt':'landlord-letter',
+  'seai-answer-sheet.txt':'seai-sheet', 'nuvia-upgrade-plan.txt':'upgrade-plan', 'nuvia-grant-dates.ics':'calendar', 'nuvia-deadline.ics':'calendar',
+  'rent-tax-credit-reminder.ics':'calendar', 'rent-tax-credit-claim-sheet.txt':'rtc-sheet', 'letter-rtb-number.txt':'rtb-letter',
+  'first-home-scheme-answer-sheet.txt':'fhs-sheet', 'hap-answer-sheet.txt':'hap-sheet', 'social-housing-answer-sheet.txt':'shs-sheet', 'my-housing-options.txt':'results', 'my-details.json':'my-details'};
+let nvLastDl = ['', 0];
+function nvDl(name){
+  try{ const k = NV_DL[name] || 'other', t = Date.now(); if(!(nvLastDl[0] === k && t - nvLastDl[1] < 3000)){ nvLastDl = [k, t]; nvCount(['dl:' + k]); } }catch(e){}
+  return name;
+}
+function nvCounty(){ return 'county:' + (String(state.county || 'none').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'none'); }
+function nvPrivLink(){
+  const a = document.getElementById('nvOptOut'); if(!a) return;
+  a.textContent = nvSignal() ? nt('Your browser asks sites not to track it, so nothing is counted.', 'Iarrann do bhrabhsálaí ar shuíomhanna gan é a rianú, mar sin ní chomhairtear aon rud.')
+    : nvOff() ? nt('Your visits on this device are not counted. Count them again', 'Ní chomhairtear do chuairteanna ar an ngléas seo. Comhair arís iad')
+    : nt('Do not count my visits on this device', 'Ná comhair mo chuairteanna ar an ngléas seo');
+}
+document.addEventListener('click', e=>{
+  const a = e.target && e.target.closest ? e.target.closest('#nvOptOut') : null; if(!a) return;
+  e.preventDefault(); if(nvSignal()) return;
+  try{ if(localStorage.getItem('nv-nocount') === '1') localStorage.removeItem('nv-nocount'); else localStorage.setItem('nv-nocount', '1'); }catch(err){}
+  nvPrivLink();
+});
 
 /* ---- My details: save once, pre-fill everywhere (device only) ---- */
 const PROF_KEY = 'hn-profile', PROF_ON = 'hn-profile-on';
@@ -5269,7 +5313,7 @@ function profDownload(name, text){
     try{
       if(window.claude && typeof window.claude.use === 'function'){
         const dl = await window.claude.use('downloads');
-        if(dl){ const ok = await dl.save({filename:name, data:text}); if(ok) return true; }
+        if(dl){ const ok = await dl.save({filename:nvDl(name), data:text}); if(ok) return true; }
       }
     }catch(e){ if(e && e.code === 'declined') return false; }
     try{
@@ -5331,10 +5375,12 @@ function infoBuild(){
   const wrap=document.createElement('div'); wrap.id='infoPanel'; wrap.className='profwrap'; wrap.hidden=true;
   let ih = INFO_HTML;
   if(ANALYTICS_ON) ih = ih.replace('There are no accounts, no analytics and no cookies set by us.', 'There are no accounts and no cookies set by us. We count visits with Cloudflare Web Analytics, which does not use cookies and does not build profiles of visitors.');
+  if(NV_COUNT) ih = ih.replace('<p>If you use My details,', '<p>' + NV_PRIV + ' <a href="#" id="nvOptOut" class="noga"></a></p><p>If you use My details,');
   if(CONTACT_EMAIL) ih = ih.replace('<h3 id="inf-facts">', '<p>If you email us feedback or a correction, it goes through your own email app and we only see what you write.</p><h3 id="inf-facts">');
   wrap.innerHTML='<div class="profbg" data-close="1"></div><div class="profbox infobox" role="dialog" aria-modal="true" aria-labelledby="infTitle"><button type="button" class="profx" data-close="1" aria-label="Close">\u00d7</button><h2 id="infTitle" style="font-size:1.25rem;margin:0 0 .6rem">About Nuvia</h2>'+ih+'</div>';
   document.body.appendChild(wrap);
   try{ rulesRender(); }catch(e){}
+  try{ nvPrivLink(); }catch(e){}
   wrap.addEventListener('click',e=>{ if(e.target.getAttribute&&e.target.getAttribute('data-close')){ wrap.hidden=true; if(infoPrev&&infoPrev.focus) infoPrev.focus(); } });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') wrap.hidden=true; });
 }
@@ -5537,6 +5583,7 @@ document.addEventListener('input', e=>{
 
 routeBannerInit();
 if(!tryRestoreFromLink()) showStep();
+try{ nvCount(['visit']); }catch(e){}
 try{ rtcNote(); if(location.hash === '#rtc') rtcSolo(true); }catch(e){}
 window.addEventListener('hashchange', ()=>{ try{ if(location.hash === '#rtc') rtcSolo(true); }catch(e){} });
 </script>

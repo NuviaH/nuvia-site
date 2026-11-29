@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /stats
+Disallow: /api/
 
 Sitemap: https://nuvia.ie/sitemap.xml
