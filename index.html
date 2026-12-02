@@ -1896,8 +1896,8 @@ function grRender(out){
       grCard(out, {key:'warmer', rule:'warmer', tag: ok ? (dsp ? 'yes' : 'maybe') : 'no', how:bi('Through SEAI','Trí SEAI'),
         title:bi('Warmer Homes Scheme (free upgrades)','Scéim na dTithe Níos Teo (uasghráduithe saor in aisce)'),
         body: ok
-          ? bi('If you own and live in your home, it was built before 2006 and you get one of the qualifying payments, SEAI can upgrade it for free. An SEAI survey decides which works suit your home, most often attic and wall insulation, and you cannot pick the works. SEAI says a contractor is on site within 15 months of your application. '+(dspUnsure ? 'Check first that your payment is on SEAI’s list.' : ''),
-               'Más leat do theach agus má chónaíonn tú ann, má tógadh é roimh 2006 agus má fhaigheann tú ceann de na híocaíochtaí cáilitheacha, is féidir le SEAI é a uasghrádú saor in aisce. Socraíonn suirbhé SEAI cé na hoibreacha a oireann do do theach, insliú áiléir agus balla is minice, agus ní féidir leat na hoibreacha a roghnú. Deir SEAI go mbíonn conraitheoir ar an láthair laistigh de 15 mhí ó d’iarratas. '+(dspUnsure ? 'Seiceáil ar dtús go bhfuil d’íocaíocht ar liosta SEAI.' : ''))
+          ? bi('If you own and live in your home, it was built before 2006 and you get one of the qualifying payments, SEAI can upgrade it for free. An SEAI survey decides which works suit your home, most often attic and wall insulation, and you cannot pick the works. SEAI says the whole process can take over 2 years: a home survey around 14 months after you apply, and the works finished about 24 to 26 months after you apply. '+(dspUnsure ? 'Check first that your payment is on SEAI’s list.' : ''),
+               'Más leat do theach agus má chónaíonn tú ann, má tógadh é roimh 2006 agus má fhaigheann tú ceann de na híocaíochtaí cáilitheacha, is féidir le SEAI é a uasghrádú saor in aisce. Socraíonn suirbhé SEAI cé na hoibreacha a oireann do do theach, insliú áiléir agus balla is minice, agus ní féidir leat na hoibreacha a roghnú. Deir SEAI gur féidir leis an bpróiseas iomlán níos mó ná 2 bhliain a thógáil: suirbhé tí timpeall 14 mhí tar éis duit iarratas a dhéanamh, agus na hoibreacha críochnaithe timpeall 24 go 26 mhí tar éis duit iarratas a dhéanamh. '+(dspUnsure ? 'Seiceáil ar dtús go bhfuil d’íocaíocht ar liosta SEAI.' : ''))
           : bi('The free Warmer Homes Scheme is only for homes built before 2006. You can still use the higher fixed grants below for people on qualifying payments.',
                'Níl Scéim na dTithe Níos Teo saor in aisce ach do thithe a tógadh roimh 2006. Is féidir leat na deontais sheasta níos airde thíos do dhaoine ar íocaíochtaí cáilitheacha a úsáid fós.'),
         more: ok ? [bi('If you would rather start sooner and choose the works yourself, the higher fixed grants below are the other route. Ask SEAI how choosing one route affects the other before you apply.','Más fearr leat tosú níos luaithe agus na hoibreacha a roghnú tú féin, is iad na deontais sheasta níos airde thíos an bealach eile. Fiafraigh de SEAI conas a théann bealach amháin i bhfeidhm ar an mbealach eile sula ndéanann tú iarratas.'),
@@ -2218,7 +2218,7 @@ function addPlanBox(out){
 /* ---- Show your working: where each rule comes from (English and Irish, redrawn by setLang) ----
    To change a rule: edit the card, edit its entry in RULES below (confirmed / still to confirm / sources / checked date),
    add a line to RULE_LOG, then raise RULES_VER and RULES_DATE. People who kept their answers see log lines newer than their saved version. */
-const RULES_VER = '2026.11.3', RULES_DATE = '2026-11-24';
+const RULES_VER = '2026.12.1', RULES_DATE = '2026-12-02';
 function bi(en, ga){ return {en:en, ga:ga}; }
 function bt(o){ return nt(o.en, o.ga); }
 
@@ -2269,6 +2269,9 @@ const SRC = {
   seaiHp:['SEAI: heat pump system grant','https://www.seai.ie/grants/home-energy-grants/individual-grants/heat-pump-systems'],
   seaiCtl:['SEAI: heating controls grant','https://www.seai.ie/grants/home-energy-grants/individual-grants/heating-upgrade-grants'],
   seaiSolar:['SEAI: solar electricity grant (solar PV)','https://www.seai.ie/grants/home-energy-grants/individual-grants/solar-electricity-grant'],
+  seaiPvGuide:['SEAI: Solar PV Scheme Application Guide for Homeowners (version 6.0, 12 October 2026)','https://www.seai.ie/sites/default/files/2026-10/Solar-PV-Scheme-Application-Guide.pdf'],
+  seaiWhTime:['SEAI: The Warmer Homes Scheme (timeline and waiting times)','https://www.seai.ie/grants/home-energy-grants/fully-funded-upgrades-for-certain-homeowners'],
+  bib27:['gov.ie: Budget in Brief 2027 (Department of Finance)','https://assets.gov.ie/static/documents/4131c603/BIB2027_Online_Interactive_Version_Final_V2.pdf'],
   seaiBat:['SEAI: battery energy storage system grant','https://www.seai.ie/grants/home-energy-grants/individual-grants/battery'],
   seaiSw:['SEAI: solar water heating grant','https://www.seai.ie/grants/home-energy-grants/individual-grants/solar-water-heating-grant'],
   seaiOss:['SEAI: One Stop Shop grant values','https://www.seai.ie/grants/home-energy-grants/one-stop-shop/multiple-energy-upgrades'],
@@ -2327,7 +2330,7 @@ const RULES = {
     todo:[
       bi('35% of net income is a guideline for affordable rent, not a cap. That comes from one housing body’s FAQ (Cluid), not from a government page.',
          'Is treoir í 35% d’ioncam glan do chíos inacmhainne, ní uasteorainn. Is as ceisteanna coitianta comhlachta tithíochta amháin (Cluid) a thagann sé sin, ní ó leathanach rialtais.')]},
-  rtc:{t:bi('Rent Tax Credit','Creidmheas Cánach Cíosa'), st:'mix', chk:'2026-11-24', src:['rtcRev','rtcCond','rtcHow','fourYr','rtcChild','fa22s13','form12s','payeLine','budIT','budIE'],
+  rtc:{t:bi('Rent Tax Credit','Creidmheas Cánach Cíosa'), st:'mix', chk:'2026-12-02', src:['rtcRev','bib27','rtcCond','rtcHow','fourYr','rtcChild','fa22s13','form12s','payeLine','budIT','budIE'],
     ok:[
       bi('Revenue’s page shows €1,000 a year for a single person and €2,000 for a jointly assessed couple for 2024 to 2028. It is worth 20% of the rent you pay, up to those amounts, and cannot be more than your income tax.',
          'Léiríonn leathanach Revenue €1,000 sa bhliain d’aon duine amháin agus €2,000 do lánúin a measúnaítear le chéile do 2024 go 2028. Is fiú 20% den chíos a íocann tú é, suas leis na méideanna sin, agus ní féidir é a bheith níos mó ná do cháin ioncaim.'),
@@ -2338,8 +2341,8 @@ const RULES = {
       bi('Rent paid with HAP, Rent Supplement or RAS does not qualify, even with a top-up, and neither does rent paid to an Approved Housing Body or to your parent or child. We re-read Revenue’s conditions on 24 November 2026.',
          'Ní cháilíonn cíos a íocadh le HAP, Forlíonadh Cíosa nó RAS, fiú le híocaíocht bhreise, ná cíos a íoctar le Comhlacht Tithíochta Formheasta nó le do thuismitheoir nó do leanbh. D’athléigh muid coinníollacha Revenue an 24 Samhain 2026.')],
     todo:[
-      bi('The rise is not on Revenue’s own page yet. We have it from news reports, and we have not seen the Finance Bill.',
-         'Níl an t-ardú ar leathanach Revenue féin fós. Is ó thuairiscí nuachta a fuaireamar é, agus níor chonaic muid an Bille Airgeadais.'),
+      bi('The rise to €1,150 and €2,300 is confirmed in the Government’s Budget in Brief 2027, but it is not on Revenue’s own page yet. The Budget in Brief does not give a start date, so the January start comes from The Irish Times.',
+         'Tá an t-ardú go €1,150 agus €2,300 deimhnithe in Achoimre an Bhuiséid 2027 ón Rialtas, ach níl sé ar leathanach Revenue féin fós. Ní thugann Achoimre an Bhuiséid dáta tosaigh, mar sin is ó The Irish Times a thagann an tús i mí Eanáir.'),
       bi('Rent paid to a council, and rent for a Cost Rental home, are left out by the Finance Act 2022 (section 13). Revenue’s own pages do not list them, and we have not found a later change to the Act.',
          'Fágann an tAcht Airgeadais 2022 (alt 13) cíos a íoctar le comhairle, agus cíos do theach Cíos Costais, as an áireamh. Ní liostaíonn leathanaigh Revenue féin iad, agus níor aimsigh muid athrú níos déanaí ar an Acht.')]},
   rights:{t:bi('Your rights as a private tenant','Do chearta mar thionónta príobháideach'), st:'law', chk:'2026-11-18', src:['rtbLaw','thr'],
@@ -2453,7 +2456,7 @@ const RULES = {
          'Tá an bealach comhairle do thionóntaí HAP agus RAS déanta ó thaighde níos luaithe. Déanann comhairlí cinneadh ar gach cás, mar sin déan teagmháil le do chomhairle chomh luath agus a fhaigheann tú fógra.')]}
 };
 Object.assign(RULES, {
-  seai:{t:bi('SEAI home energy grants','Deontais fuinnimh tí SEAI'), st:'law', chk:'2026-11-23', src:['seaiGuide','seaiInd','seaiAttic','seaiWall','seaiWin','seaiHp','seaiCtl','seaiSolar','seaiBat','seaiSw','seaiOss','seaiLoan','seaiNews'],
+  seai:{t:bi('SEAI home energy grants','Deontais fuinnimh tí SEAI'), st:'law', chk:'2026-12-02', src:['seaiGuide','seaiPvGuide','seaiInd','seaiAttic','seaiWall','seaiWin','seaiHp','seaiCtl','seaiSolar','seaiBat','seaiSw','seaiOss','seaiLoan','seaiNews'],
     ok:[
       bi('Attic: €1,100 for an apartment, €1,400 mid-terrace, €1,500 semi-detached or end of terrace and €2,000 detached. €1,400, €1,800, €1,900 and €2,500 for homeowners on qualifying payments, first-time buyers who bought an existing home on or after 1 January 2025, and landlords with a HAP or RAS tenancy. Homes built and occupied before 2011. Apartments only if top floor or losing heat through the roof.',
          'Áiléar: €1,100 d’árasán, €1,400 lár-sraithe, €1,500 leathscoite nó deireadh sraithe agus €2,000 scoite. €1,400, €1,800, €1,900 agus €2,500 d’úinéirí tí ar íocaíochtaí cáilitheacha, do cheannaitheoirí céaduaire a cheannaigh teach atá ann cheana an 1 Eanáir 2025 nó ina dhiaidh, agus do thiarnaí talún a bhfuil tionóntacht HAP nó RAS acu. Tithe a tógadh agus inar cónaíodh roimh 2011. Árasáin ar an mbarrurlár amháin, nó má chailltear teas tríd an díon.'),
@@ -2476,18 +2479,20 @@ Object.assign(RULES, {
       bi('The Home Energy Upgrade Loan: €5,000 to €75,000 over up to 10 years, for works that get an SEAI grant, done by a One Stop Shop or community co-ordinator. Nuvia does not name lenders.',
          'An Iasacht Uasghrádaithe Fuinnimh Tí: €5,000 go €75,000 thar suas le 10 mbliana, d’oibreacha a fhaigheann deontas SEAI, déanta ag Ionad Ilfhreastail nó comhordaitheoir pobail. Ní ainmníonn Nuvia iasachtóirí.')],
     todo:[
+      bi('SEAI’s attic insulation and solar panel web pages still show older figures (for example €1,500 for a detached attic, and solar only for homes built before 2021). We use SEAI’s newer guides: the Homeowner Application Guide and the Solar PV Scheme Application Guide (version 6.0, 12 October 2026).',
+         'Tá figiúirí níos sine fós ar leathanaigh ghréasáin SEAI faoi insliú áiléir agus painéil ghréine (mar shampla €1,500 d’áiléar tí scoite, agus painéil ghréine ach amháin do thithe a tógadh roimh 2021). Úsáidimid treoracha níos nuaí SEAI: an Treoir Iarratais d’Úinéirí Tí agus an Treoir Iarratais don Scéim Gréine PV (leagan 6.0, 12 Deireadh Fómhair 2026).'),
       bi('SEAI’s pages describe landlords in slightly different words (one says "private and commercial landlords", others "non private and commercial landlords"). We treat landlords as able to apply, which matches most of the pages.',
          'Déanann leathanaigh SEAI cur síos ar thiarnaí talún i bhfocail atá beagán difriúil (deir ceann amháin "private and commercial landlords", cinn eile "non private and commercial landlords"). Glacaimid leis gur féidir le tiarnaí talún iarratas a dhéanamh, rud atá ag teacht leis an gcuid is mó de na leathanaigh.'),
       bi('Island homes can get higher grants. Nuvia does not show those amounts yet, so check SEAI’s island guidance.',
          'Is féidir deontais níos airde a fháil do thithe ar oileáin. Ní thaispeánann Nuvia na méideanna sin fós, mar sin seiceáil treoir SEAI d’oileáin.')]},
-  warmer:{t:bi('Warmer Homes Scheme','Scéim na dTithe Níos Teo'), st:'mix', chk:'2026-11-23', src:['seaiWarm','seaiDsp','seaiNews'],
+  warmer:{t:bi('Warmer Homes Scheme','Scéim na dTithe Níos Teo'), st:'mix', chk:'2026-12-02', src:['seaiWarm','seaiWhTime','seaiDsp','seaiNews'],
     ok:[
       bi('You must own and live in the home, it must be built before 2006, you must get a qualifying payment, and a survey must find the home suitable.',
          'Caithfidh an teach a bheith agat agus caithfidh tú cónaí ann, caithfidh sé a bheith tógtha roimh 2006, caithfidh tú íocaíocht cháilitheach a fháil, agus caithfidh suirbhé a fháil amach go n-oireann an teach.'),
       bi('Qualifying payments: Fuel Allowance, Working Family Payment, One-Parent Family Payment, Domiciliary Care Allowance, Carer’s Allowance (living with the person cared for), and Jobseeker’s or Disability Allowance for over six months with a child under seven.',
          'Íocaíochtaí cáilitheacha: Liúntas Breosla, Íocaíocht Teaghlaigh Oibre, Íocaíocht Teaghlaigh Aontuismitheora, Liúntas Cúraim Baile, Liúntas Cúramóra (ag cónaí leis an duine a bhfuil aire á tabhairt dó), agus Liúntas Cuardaitheora Poist nó Míchumais le breis agus sé mhí le leanbh faoi sheacht.'),
-      bi('SEAI says a contractor is on site within 15 months of the application, and the survey, not the homeowner, decides the works.',
-         'Deir SEAI go mbíonn conraitheoir ar an láthair laistigh de 15 mhí ón iarratas, agus gurb é an suirbhé, ní úinéir an tí, a shocraíonn na hoibreacha.')],
+      bi('SEAI’s timeline: a home survey around 14 months after the application, works finished about 24 to 26 months after it, and a final BER or inspection 2 to 3 months after the works. SEAI says the full process can take over 2 years. The survey, not the homeowner, decides the works.',
+         'Amlíne SEAI: suirbhé tí timpeall 14 mhí tar éis an iarratais, na hoibreacha críochnaithe timpeall 24 go 26 mhí ina dhiaidh, agus BER deiridh nó iniúchadh 2 go 3 mhí tar éis na n-oibreacha. Deir SEAI gur féidir leis an bpróiseas iomlán níos mó ná 2 bhliain a thógáil. Is é an suirbhé, ní úinéir an tí, a shocraíonn na hoibreacha.')],
     todo:[
       bi('SEAI announced on 29 September 2026 that solar panels and a battery are to be offered as standard from 6 October 2026, "subject to final implementation arrangements". We have not seen the full terms.',
          'D’fhógair SEAI an 29 Meán Fómhair 2026 go dtairgfear painéil ghréine agus ceallra mar ghnáthchuid ón 6 Deireadh Fómhair 2026, "subject to final implementation arrangements". Ní fhaca muid na téarmaí iomlána.'),
@@ -2524,6 +2529,8 @@ function whyKey(title){ const m = WHY_MAP.find(x=>String(title).indexOf(x[0])===
 
 /* One line per change. ver is the Nuvia rules version it shipped in; affects lists rule keys, or '*' for all. */
 const RULE_LOG = [
+  {ver:'2026.12.1', date:'2026-12-02', affects:['warmer','seai','rtc'], t:bi('Warmer Homes: the waiting time now follows SEAI’s own timeline (a survey around 14 months after you apply, works finished about 24 to 26 months after). We had said a contractor is on site within 15 months. SEAI grants: we now link SEAI’s Solar PV guide of 12 October 2026 and note that SEAI’s attic and solar web pages still show older figures. Rent Tax Credit: the rise to €1,150 and €2,300 is now confirmed in the Government’s Budget in Brief 2027. Checked on 2 December 2026.',
+    'Tithe Níos Teo: leanann an t-am feithimh amlíne SEAI féin anois (suirbhé timpeall 14 mhí tar éis duit iarratas a dhéanamh, na hoibreacha críochnaithe timpeall 24 go 26 mhí ina dhiaidh). Dúramar roimhe seo go mbíonn conraitheoir ar an láthair laistigh de 15 mhí. Deontais SEAI: nascann muid anois le treoir Gréine PV SEAI ón 12 Deireadh Fómhair 2026 agus tugaimid faoi deara go bhfuil figiúirí níos sine fós ar leathanaigh ghréasáin áiléir agus ghréine SEAI. Creidmheas Cánach Cíosa: tá an t-ardú go €1,150 agus €2,300 deimhnithe anois in Achoimre an Bhuiséid 2027 ón Rialtas. Seiceáilte an 2 Nollaig 2026.')},
   {ver:'2026.11.3', date:'2026-11-24', affects:['rtc'], t:bi('New: Rent Tax Credit for past years. A calculator for the years people did not claim, with the four-year time limit, the limits for each year from 2022, and the steps to claim in myAccount, checked against Revenue on 24 November 2026.',
     'Nua: an Creidmheas Cánach Cíosa do bhlianta roimhe seo. Áireamhán do na blianta nár éiligh daoine, leis an teorainn ama cheithre bliana, na teorainneacha do gach bliain ó 2022, agus na céimeanna chun éileamh in myAccount, seiceáilte i gcoinne Revenue an 24 Samhain 2026.')},
   {ver:'2026.11.2', date:'2026-11-23', affects:['seai','warmer','hag','water'], t:bi('New: home improvement grants. SEAI energy grants (insulation, windows and doors, heat pumps, solar panels, batteries, One Stop Shops and the Warmer Homes Scheme) and council grants (adaptation, older people’s repairs, mobility aids, septic tanks and wells), checked against SEAI, gov.ie and localgov.ie on 23 November 2026.',
