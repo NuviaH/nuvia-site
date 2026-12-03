@@ -430,6 +430,18 @@ function dataUrlToBlob(u){ const m = /^data:([^;]+);base64,(.*)$/.exec(u || '');
 /* Irish (Gaeilge). Keys are the English text. Anything missing falls back to English. */
 const GA = {
 "Move-out report": "Tuarascáil aistrithe amach",
+"I want the full version unlocked straight away. If I bought this code online or by email, I understand that once it is unlocked I lose my 14-day right to cancel.": "Teastaíonn uaim an leagan iomlán a dhíghlasáil láithreach. Má cheannaigh mé an cód seo ar líne nó trí ríomhphost, tuigim go gcaillim mo cheart cealaithe 14 lá a luaithe a dhíghlasáiltear é.",
+"Paying by card online isn’t switched on yet. Until then, email us and we’ll reply with how to pay and send you a code. You can also buy a code card from Nuvia in person.": "Níl íoc le cárta ar líne ar siúl fós. Go dtí sin, seol ríomhphost chugainn agus freagróimid le heolas ar conas íoc agus seolfaimid cód chugat. Is féidir leat cárta cóid a cheannach ó Nuvia go pearsanta freisin.",
+"Buy a code": "Ceannaigh cód",
+"Email us for a code": "Seol ríomhphost chugainn le haghaidh cóid",
+"Our email address is": "Is é ár seoladh ríomhphoist",
+"We usually reply within a day or two.": "De ghnáth freagraímid laistigh de lá nó dhó.",
+"Nuvia report code": "Cód tuarascála Nuvia",
+"Hi Nuvia,\n\nI’d like to buy a code for the full move-in and move-out report ({p}).\n\nThanks,\n": "Dia daoibh, a Nuvia,\n\nBa mhaith liom cód a cheannach don tuarascáil iomlán aistrithe isteach agus amach ({p}).\n\nGo raibh maith agaibh,\n",
+"Tick the box to continue.": "Cuir tic sa bhosca chun leanúint ar aghaidh.",
+"Before the code was used, on {t}, you asked for the full version to be unlocked straight away and acknowledged that, if you bought the code online or by email, you lose your 14-day right to cancel once it is unlocked (Consumer Rights Act 2022, section 111(e)). This is our confirmation of that, under section 109 of the Act.": "Sular úsáideadh an cód, ar {t}, d’iarr tú go ndíghlasálfaí an leagan iomlán láithreach agus d’admhaigh tú, má cheannaigh tú an cód ar líne nó trí ríomhphost, go gcaillfeá do cheart cealaithe 14 lá a luaithe a dhíghlasálfaí é (an tAcht um Chearta Tomhaltóirí 2022, alt 111(e)). Is é seo ár ndeimhniú air sin, faoi alt 109 den Acht.",
+"For now, by emailing us for a code (we reply with how to pay), or in person for a code card. Card payment online through Stripe will be added later.": "Faoi láthair, trí ríomhphost a sheoladh chugainn le haghaidh cóid (freagróimid le heolas ar conas íoc), nó go pearsanta ar chárta cóid. Cuirfear íoc le cárta ar líne trí Stripe leis níos déanaí.",
+"If you buy online or by email, you normally have 14 days to cancel. If you bought a code by email and haven’t used it, you can cancel within 14 days of buying it for a full refund. Because the full version is digital content, it is only unlocked if you tick a box to say you want it straight away and you understand that you then lose the right to cancel (Consumer Rights Act 2022, section 111). We give you a confirmation of that, which you can save, and it is also printed at the end of the full PDF.": "Má cheannaíonn tú ar líne nó trí ríomhphost, bíonn 14 lá agat de ghnáth chun cealú. Má cheannaigh tú cód trí ríomhphost agus nár úsáid tú é, is féidir leat cealú laistigh de 14 lá óna cheannach agus aisíocaíocht iomlán a fháil. Toisc gur ábhar digiteach é an leagan iomlán, ní dhíghlasáiltear é ach amháin má chuireann tú tic i mbosca lena rá go dteastaíonn sé uait láithreach agus go dtuigeann tú go gcailleann tú an ceart cealaithe ansin (an tAcht um Chearta Tomhaltóirí 2022, alt 111). Tugaimid deimhniú duit air sin, ar féidir leat é a shábháil, agus tá sé priontáilte freisin ag deireadh an PDF iomláin.",
 "Move-in report": "Tuarascáil aistrithe isteach",
 "Full version": "Leagan iomlán",
 "No address yet": "Gan seoladh fós",
@@ -683,7 +695,7 @@ const GA = {
 "the total price, with no other charges": "an praghas iomlán, gan aon táillí eile",
 "How you paid": "Conas a d’íoc tú",
 "online by card, through Stripe": "ar líne le cárta, trí Stripe",
-"with a Nuvia code bought in person": "le cód Nuvia a ceannaíodh go pearsanta",
+"with a Nuvia code": "le cód Nuvia",
 "Unlocked": "Díghlasáilte",
 "Before paying, on {t}, you asked for the full version to be unlocked straight away and you acknowledged that once it is unlocked you lose your 14-day right to cancel (Consumer Rights Act 2022, section 111(e)). This is our confirmation of that, under section 109 of the Act.": "Sular íoc tú, ar {t}, d’iarr tú go ndíghlasálfaí an leagan iomlán láithreach agus d’admhaigh tú go gcaillfeá do cheart cealaithe 14 lá a luaithe a dhíghlasálfaí é (an tAcht um Chearta Tomhaltóirí 2022, alt 111(e)). Is é seo ár ndeimhniú air sin, faoi alt 109 den Acht.",
 "Your rights: the full version must work as described. If it doesn’t, contact us and we will fix it or refund you. Nothing in our terms affects your statutory rights.": "Do chearta: caithfidh an leagan iomlán oibriú mar a thuairiscítear. Mura n-oibríonn, déan teagmháil linn agus deiseoimid é nó tabharfaimid aisíocaíocht duit. Ní dhéanann aon rud inár dtéarmaí difear do do chearta reachtúla.",
@@ -1476,18 +1488,26 @@ function openUnlock(){
   <p class="price">${esc(PAY.price)} <span class="small" style="font-weight:400">${L('for this tenancy. This is the total price, with no other charges.')}</span></p>
   <ul class="sumlist"><li>${L('Your photos in the PDF, numbered, with the time each one was taken and its fingerprint')}</li><li>${L('Both sides sign on the screen')}</li><li>${L('The move-out report compared with the move-in report, changes highlighted, photos side by side')}</li></ul>
   <p class="small">${out ? L('This covers this move-out report and the move-in report it is linked to.') : L('This covers this move-in report and the move-out report you make from it later.')} ${L('It works in the browser on this device, and in the PDF on any device. You need internet for a moment to unlock.')}</p>
-  <h3 style="margin-top:1rem">${L('I have a Nuvia code')}</h3>
-  <div class="field"><label class="f" for="codeIn">${L('Your 12-character code')}</label><input type="text" id="codeIn" class="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="XXXX-XXXX-XXXX"></div>
-  <button class="btn dark" data-act="use-code">${L('Use code')}</button>
-  <p class="status" id="codeMsg" role="status"></p>
-  <h3 style="margin-top:1rem">${L('Pay online')}</h3>
+  <h3 style="margin-top:1rem">${ONLINE_PAY ? L('Pay online') : L('Buy a code')}</h3>
   ${ONLINE_PAY ? `<label class="check"><input type="checkbox" id="payNow"><span>${L('I want the full version unlocked straight away. I understand that once it is unlocked I lose my 14-day right to cancel.')}</span></label>
     <label class="check"><input type="checkbox" id="payTerms"><span>${L('I have read the terms of sale.')} <a href="#terms" data-open="terms">${L('Terms of sale')}</a></span></label>
     <button class="btn primary" data-act="pay">${L('Pay {p} now', {p:esc(PAY.price)})}</button><p class="status" id="payMsg" role="status"></p>
     <p class="small">${L('You pay on a secure Stripe page and come straight back here. Stripe emails you a receipt.')}</p>`
-  : `<p class="small">${L('Paying by card online isn’t switched on yet. Until then, you can buy a code from Nuvia in person.')}</p>`}
+  : `<p class="small">${L('Paying by card online isn’t switched on yet. Until then, email us and we’ll reply with how to pay and send you a code. You can also buy a code card from Nuvia in person.')}</p>
+    <a class="btn primary" id="buyEmail" href="${esc(buyMail())}">${L('Email us for a code')}</a>
+    <p class="small">${L('Our email address is')} <a href="${esc(buyMail())}">${esc(TRADER.email)}</a>. ${L('We usually reply within a day or two.')}</p>`}
+  <h3 style="margin-top:1rem">${L('I have a Nuvia code')}</h3>
+  <div class="field"><label class="f" for="codeIn">${L('Your 12-character code')}</label><input type="text" id="codeIn" class="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="XXXX-XXXX-XXXX"></div>
+  <label class="check"><input type="checkbox" id="codeNow"><span>${L('I want the full version unlocked straight away. If I bought this code online or by email, I understand that once it is unlocked I lose my 14-day right to cancel.')}</span></label>
+  <button class="btn dark" data-act="use-code">${L('Use code')}</button>
+  <p class="status" id="codeMsg" role="status"></p>
   ${traderHtml()}`);
 }
+function buyMail(){
+  const subject = L('Nuvia report code'), body = L('Hi Nuvia,\n\nI’d like to buy a code for the full move-in and move-out report ({p}).\n\nThanks,\n', {p:PAY.price});
+  return 'mailto:' + TRADER.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="mailto:' + TRADER.email + '?subject"]'); if(a) nvCount('rep:email'); });
 function normCode(s){ return String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/[IL]/g, '1').replace(/O/g, '0').replace(/U/g, 'V'); }
 async function callUnlock(body){
   const r = await fetch('/api/unlock', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body), credentials:'omit'});
@@ -1498,6 +1518,8 @@ async function useCode(){
   const msg = $('#codeMsg'), code = normCode($('#codeIn').value);
   const fail = t => { msg.className = 'status err'; msg.textContent = t; $('#codeIn').focus(); };
   if(code.length !== 12) return fail(L('A code has 12 letters and numbers, like ABCD-2345-WXYZ.'));
+  if(!$('#codeNow').checked){ msg.className = 'status err'; msg.textContent = L('Tick the box to continue.'); $('#codeNow').focus(); return; }
+  R.consent = {at:nowIso(), terms:TERMS_VER, waiver:true, via:'code'}; await saveNow();
   msg.className = 'status'; msg.textContent = L('Checking your code…');
   let res; try{ res = await callUnlock({rid:R.tid, code}); }catch(e){ return fail(L('You need internet to use a code. Your report is saved, so try again when you’re online.')); }
   if(res.ok) return applyUnlock({kind:'code', proof:code, at:res.at || nowIso(), tid:R.tid});
@@ -1535,8 +1557,9 @@ function confText(r){
   lines.push(L('Tenancy ID') + ': ' + r.tid);
   if(r.prop.addr) lines.push(L('Property') + ': ' + r.prop.addr.replace(/\n/g, ', '));
   lines.push(L('Price') + ': ' + PAY.price + ' (' + L('the total price, with no other charges') + ')');
-  lines.push(L('How you paid') + ': ' + (u.kind === 'stripe' ? L('online by card, through Stripe') : L('with a Nuvia code bought in person') + ' (' + String(u.proof || '').replace(/(.{4})(?=.)/g, '$1-') + ')'));
+  lines.push(L('How you paid') + ': ' + (u.kind === 'stripe' ? L('online by card, through Stripe') : L('with a Nuvia code') + ' (' + String(u.proof || '').replace(/(.{4})(?=.)/g, '$1-') + ')'));
   lines.push(L('Unlocked') + ': ' + fmtStamp(u.at), '');
+  if(u.kind === 'code' && r.consent && r.consent.via === 'code') lines.push(L('Before the code was used, on {t}, you asked for the full version to be unlocked straight away and acknowledged that, if you bought the code online or by email, you lose your 14-day right to cancel once it is unlocked (Consumer Rights Act 2022, section 111(e)). This is our confirmation of that, under section 109 of the Act.', {t:fmtStamp(r.consent.at)}), '');
   if(u.kind === 'stripe' && r.consent) lines.push(L('Before paying, on {t}, you asked for the full version to be unlocked straight away and you acknowledged that once it is unlocked you lose your 14-day right to cancel (Consumer Rights Act 2022, section 111(e)). This is our confirmation of that, under section 109 of the Act.', {t:fmtStamp(r.consent.at)}), '');
   lines.push(L('Your rights: the full version must work as described. If it doesn’t, contact us and we will fix it or refund you. Nothing in our terms affects your statutory rights.'));
   lines.push(L('Terms of sale') + ': https://nuvia.ie/report#terms (' + L('version') + ' ' + TERMS_VER + ')');
@@ -1719,8 +1742,8 @@ function renderFoot(){
     <p><b>${L('What you buy.')}</b> ${L('The full version of the Nuvia move-in and move-out report for one tenancy: your photos in the PDF with the time each was taken and its fingerprint, signing on the screen, and the move-out report compared with the move-in report. It covers the move-in report and the move-out report made from it. The free written report stays free.')}</p>
     <p><b>${L('How it works.')}</b> ${L('It runs in your web browser. It needs a browser from the last few years (Chrome, Safari, Edge, Firefox or Samsung Internet) and an internet connection for a moment to unlock. The unlock is linked to a random tenancy ID, not to an account. The report itself is kept on your device, so if you delete it or clear your browser data, it’s gone unless you kept the PDF.')}</p>
     <p><b>${L('Price.')}</b> ${L('{p} for one tenancy. That is the total price. There are no delivery charges or other costs.', {p:esc(PAY.price)})}</p>
-    <p><b>${L('Paying.')}</b> ${L('By card online through Stripe, when that is switched on, or in person for a Nuvia code.')} ${L('The full version is unlocked straight away once the payment is confirmed or the code is accepted.')}</p>
-    <p><b>${L('Your right to cancel.')}</b> ${L('If you buy online, you normally have 14 days to cancel. Because the full version is digital content, we only unlock it straight away if you ask us to and tick a box to say you understand that you lose the right to cancel once it is unlocked (Consumer Rights Act 2022, section 111). We then send you a confirmation of that. If you don’t tick the box, we can’t complete the sale online.')}</p>
+    <p><b>${L('Paying.')}</b> ${L('For now, by emailing us for a code (we reply with how to pay), or in person for a code card. Card payment online through Stripe will be added later.')} ${L('The full version is unlocked straight away once the payment is confirmed or the code is accepted.')}</p>
+    <p><b>${L('Your right to cancel.')}</b> ${L('If you buy online or by email, you normally have 14 days to cancel. If you bought a code by email and haven’t used it, you can cancel within 14 days of buying it for a full refund. Because the full version is digital content, it is only unlocked if you tick a box to say you want it straight away and you understand that you then lose the right to cancel (Consumer Rights Act 2022, section 111). We give you a confirmation of that, which you can save, and it is also printed at the end of the full PDF.')}</p>
     <p><b>${L('If something goes wrong.')}</b> ${L('The full version has to do what this page says. If it doesn’t work, email us. We will fix it within a reasonable time, and if we can’t, we will refund you within 14 days, to the same card. These terms don’t affect your statutory rights under the Consumer Rights Act 2022.')}</p>
     <p><b>${L('What the report is, and isn’t.')}</b> ${L('It is a record that you and the other side make yourselves. Nuvia doesn’t visit or inspect the property, doesn’t check what is written or photographed, and isn’t a party to your tenancy. It is information, not legal advice. Whether a deduction from a deposit is fair is for the landlord and tenant to agree, or for the RTB to decide if there is a dispute.')}</p>
     <p><b>${L('Complaints.')}</b> ${L('Email us first and we will reply within 5 working days. For information about your consumer rights, see the Competition and Consumer Protection Commission at ccpc.ie.')}</p>
