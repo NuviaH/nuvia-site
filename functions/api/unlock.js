@@ -22,10 +22,16 @@ export async function onRequestPost({ request, env }) {
   try {
     const origin = request.headers.get('origin');
     if (origin && !HOSTS.test(new URL(origin).hostname)) return json({ error: 'origin' }, 403);
-    if (!env.STATS) return json({ error: 'setup' }, 503);
     const text = await request.text();
     if (text.length > 1000) return json({ error: 'bad' }, 400);
     let body; try { body = JSON.parse(text); } catch (e) { return json({ error: 'bad' }, 400); }
+    // Demo code TEST-TEST-TEST: only on the test site (grants branch) and on a computer running it locally.
+    // It never works on nuvia.ie or nuvia-site.pages.dev, and nothing is stored for it.
+    const host = new URL(request.url).hostname;
+    if (body.code != null && norm(body.code) === 'TESTTESTTEST' && RID.test(String(body.rid || '')) && (host === 'grants.nuvia-site.pages.dev' || host === 'localhost' || host === '127.0.0.1')) {
+      return json({ ok: true, rid: String(body.rid), kind: 'code', at: new Date().toISOString(), demo: true });
+    }
+    if (!env.STATS) return json({ error: 'setup' }, 503);
     const db = env.STATS;
     if (!ready) { await db.prepare(TABLE).run(); ready = true; }
     const now = new Date().toISOString();
