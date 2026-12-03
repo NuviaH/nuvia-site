@@ -1,0 +1,2070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Move-in and move-out report | Nuvia</title>
+<meta name="description" content="Make a dated move-in and move-out condition report on your phone, room by room, with photos and signatures. Free written report; full version €3.99 per tenancy. Works offline and nothing leaves your phone.">
+<link rel="canonical" href="https://nuvia.ie/report">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nuvia">
+<meta property="og:title" content="Move-in and move-out report | Nuvia">
+<meta property="og:description" content="A dated, room-by-room record of the condition of a rented home, made on your phone. Built for Irish tenancies.">
+<meta property="og:url" content="https://nuvia.ie/report">
+<meta property="og:image" content="https://nuvia.ie/icons/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B2559">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:'Fira Sans';font-weight:400;font-display:swap;src:url(fonts/fira-sans-latin-400.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-weight:500;font-display:swap;src:url(fonts/fira-sans-latin-500.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-weight:600;font-display:swap;src:url(fonts/fira-sans-latin-600.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-weight:700;font-display:swap;src:url(fonts/fira-sans-latin-700.woff2) format('woff2')}
+:root{
+  --paper:#F2F5FA; --card:#FFFFFF; --ink:#1B2559; --ink-soft:#47527A; --line:#D5DCEA;
+  --brand:#1B2559; --brand-ink:#FFFFFF; --accent:#BBD64E; --accent-hover:#93AB2B; --accent-ink:#1B2559;
+  --brass:#2A93A2; --brass-deep:#17707E; --brick:#B5392B; --tint-a:#D6EEF2; --tint-b:#E6F4F7;
+  --ok:#1C7348; --ok-bg:#DCF1E4; --maybe:#8A5A00; --maybe-bg:#FBEBC8; --bad-bg:#F8DEDA;
+  --shadow:0 1px 2px rgba(27,37,89,.06), 0 6px 18px rgba(27,37,89,.06);
+  --font:'Fira Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1330; --card:#161D44; --ink:#EEF1FC; --ink-soft:#B2BBDD; --line:#2A3466;
+    --brand:#0A0E26; --brand-ink:#FFFFFF; --accent:#BBD64E; --accent-hover:#D5EA7C; --accent-ink:#0E1330;
+    --brass:#5CC0CE; --brass-deep:#7FD3DF; --brick:#F08A7B; --tint-a:#1B3C56; --tint-b:#17314B;
+    --ok:#7ADBA4; --ok-bg:#173B2B; --maybe:#F4C867; --maybe-bg:#3D3114; --bad-bg:#4A2320;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1330; --card:#161D44; --ink:#EEF1FC; --ink-soft:#B2BBDD; --line:#2A3466;
+  --brand:#0A0E26; --brand-ink:#FFFFFF; --accent:#BBD64E; --accent-hover:#D5EA7C; --accent-ink:#0E1330;
+  --brass:#5CC0CE; --brass-deep:#7FD3DF; --brick:#F08A7B; --tint-a:#1B3C56; --tint-b:#17314B;
+  --ok:#7ADBA4; --ok-bg:#173B2B; --maybe:#F4C867; --maybe-bg:#3D3114; --bad-bg:#4A2320; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5;font-size:1rem}
+a{color:var(--brass-deep)}
+.topbar{background:var(--brand);color:var(--brand-ink);padding-top:env(safe-area-inset-top,0px)}
+.topbar-in{max-width:760px;margin:0 auto;padding:.85rem 1rem;display:flex;align-items:center;gap:.8rem}
+.brandmark{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:1.02rem;color:inherit;text-decoration:none;border-radius:10px}
+.topbar-note{font-size:.82rem;opacity:.85;margin-left:auto;text-align:right}
+.langbtn{background:transparent;color:var(--brand-ink);border:1.5px solid rgba(255,255,255,.65);border-radius:99px;padding:.3rem .9rem;font:inherit;font-size:.85rem;font-weight:500;cursor:pointer;min-height:36px}
+.wrap{max-width:760px;margin:0 auto;padding:1.6rem 1rem 4rem}
+.kicker{display:inline-block;background:var(--tint-a);color:var(--brass-deep);font-weight:600;font-size:.78rem;letter-spacing:.04em;padding:.28rem .75rem;border-radius:99px}
+h1{font-size:clamp(1.8rem,6vw,2.5rem);font-weight:700;margin:.8rem 0 .6rem;line-height:1.12;max-width:18ch}
+h2{font-size:1.25rem;margin:0 0 .6rem;line-height:1.25}
+h3{font-size:1.05rem;margin:0 0 .4rem}
+.sub{color:var(--ink-soft);font-size:1.05rem;max-width:56ch;margin:0 0 1rem}
+.small{font-size:.9rem;color:var(--ink-soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.15rem;margin:0 0 1rem;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font:inherit;font-weight:600;font-size:1rem;border-radius:99px;padding:.75rem 1.3rem;min-height:46px;cursor:pointer;border:2px solid transparent;text-decoration:none;text-align:center}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.dark{background:var(--brand);color:var(--brand-ink)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.quiet{background:transparent;color:var(--ink);border-color:var(--line);font-weight:500;padding:.5rem .95rem;min-height:40px;font-size:.93rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.linkbtn{background:none;border:none;padding:.35rem 0;font:inherit;color:var(--brass-deep);text-decoration:underline;cursor:pointer;min-height:36px}
+.linkbtn.danger{color:var(--brick)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+label.f{display:block;font-size:.9rem;font-weight:500;color:var(--ink-soft);margin:0 0 .35rem}
+input[type=text],input[type=date],input[type=number],input[type=email],select,textarea{width:100%;padding:.75rem .9rem;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brass);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--brass) 25%,transparent)}
+.field{margin:0 0 .95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.2rem 1rem}
+fieldset{border:none;margin:0 0 .9rem;padding:0;min-width:0}
+legend{font-size:.9rem;font-weight:500;color:var(--ink-soft);padding:0;margin:0 0 .35rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:.4rem .85rem;border:2px solid var(--line);border-radius:99px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.chips input:checked+span{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.chips input:focus-visible+span{outline:3px solid var(--brass);outline-offset:2px}
+.chips .c-good:checked+span{background:var(--ok);border-color:var(--ok);color:#fff}
+.chips .c-fair:checked+span{background:var(--brass-deep);border-color:var(--brass-deep);color:#fff}
+.chips .c-poor:checked+span{background:var(--maybe);border-color:var(--maybe);color:#fff}
+.chips .c-dam:checked+span{background:var(--brick);border-color:var(--brick);color:#fff}
+:root[data-theme="dark"] .chips .c-good:checked+span,:root[data-theme="dark"] .chips .c-poor:checked+span{color:#0E1330}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chips .c-good:checked+span,:root:not([data-theme="light"]) .chips .c-fair:checked+span,:root:not([data-theme="light"]) .chips .c-poor:checked+span,:root:not([data-theme="light"]) .chips .c-dam:checked+span{color:#0E1330}}
+.steps{display:flex;gap:.35rem;overflow-x:auto;padding:.2rem .1rem .5rem;margin:0 0 1rem;scrollbar-width:thin}
+.steps button{flex:0 0 auto;font:inherit;font-size:.9rem;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:.45rem .85rem;min-height:40px;cursor:pointer;white-space:nowrap}
+.steps button[aria-current="step"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.steps button .n{display:inline-block;min-width:1.2em;font-weight:600;margin-right:.25rem}
+.topline{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .4rem}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.03em;padding:.2rem .6rem;border-radius:99px;background:var(--tint-a);color:var(--brass-deep)}
+.badge.paid{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--maybe-bg);color:var(--maybe)}
+.rooms{display:grid;gap:.6rem}
+.roomrow{display:flex;align-items:center;gap:.8rem;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.8rem 1rem}
+.roomrow .meta{font-size:.88rem;color:var(--ink-soft)}
+.roomrow .prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:.35rem;width:min(220px,50vw)}
+.roomrow .prog i{display:block;height:100%;background:var(--ok)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.95rem 1rem .6rem;margin:0 0 .75rem}
+.item>legend{float:left;width:100%;font-size:1.02rem;font-weight:600;color:var(--ink);margin:0 0 .55rem;padding:0}
+.item>legend+*{clear:both}
+.item .row{margin:0 0 .6rem}
+.item .lab{display:block;font-size:.84rem;color:var(--ink-soft);margin:0 0 .25rem}
+.was{background:var(--tint-b);border-radius:12px;padding:.55rem .75rem;margin:0 0 .7rem;font-size:.92rem}
+.was b{font-weight:600}
+.chg{font-weight:600}
+.chg.worse{color:var(--brick)}
+.chg.better{color:var(--ok)}
+.phrow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.3rem 0}
+.thumb{position:relative;width:68px;height:68px;border-radius:10px;overflow:hidden;border:1px solid var(--line);padding:0;background:var(--tint-b);cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .no{position:absolute;left:3px;top:3px;background:rgba(14,19,48,.75);color:#fff;font-size:.7rem;padding:0 .3rem;border-radius:6px}
+.lock{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;color:var(--ink-soft)}
+.note{background:var(--tint-b);border-radius:14px;padding:.8rem .95rem;margin:.4rem 0 1rem;font-size:.95rem}
+.note.warn{background:var(--maybe-bg)}
+.note.good{background:var(--ok-bg)}
+.legend{display:grid;gap:.25rem;font-size:.9rem;margin:.2rem 0 .8rem}
+.legend b{font-weight:600}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.8rem;margin:0 0 1rem}
+.plan .card{margin:0}
+.plan ul{margin:.3rem 0 0;padding-left:1.1rem}
+.plan li{margin:.25rem 0}
+.price{font-size:1.6rem;font-weight:700;margin:.1rem 0;line-height:1.35}
+.saved{display:grid;gap:.6rem}
+.sigpad{display:block;width:100%;height:160px;border:2px dashed var(--line);border-radius:14px;background:#fff;touch-action:none;cursor:crosshair}
+.sigbox{border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;margin:0 0 .8rem;background:var(--card)}
+.sigbox img{max-width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.status{min-height:1.4em;font-size:.88rem;color:var(--ink-soft);margin:.3rem 0}
+.err{color:var(--brick);font-weight:500}
+.srh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.navrow{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+details.info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.2rem 1rem;margin:0 0 .7rem}
+details.info summary{cursor:pointer;font-weight:600;padding:.7rem 0;min-height:44px}
+details.info>div{padding:0 0 .8rem}
+details.info p,details.info li{font-size:.95rem}
+dialog{border:none;border-radius:20px;padding:0;max-width:min(560px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,14,38,.55)}
+dialog .dlg{padding:1.2rem 1.2rem 1rem;max-height:calc(100vh - 40px);overflow:auto}
+.dlgtop{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
+.x{background:none;border:none;font:inherit;font-size:1.5rem;line-height:1;color:var(--ink);cursor:pointer;min-width:44px;min-height:44px}
+.photo-full{max-width:100%;max-height:60vh;display:block;margin:0 auto .6rem;border-radius:12px}
+.check{display:flex;gap:.6rem;align-items:flex-start;margin:.6rem 0;font-size:.95rem}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:.1rem}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em}
+.codein{text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em}
+.trader{font-size:.88rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:.8rem;padding-top:.6rem}
+footer{max-width:760px;margin:0 auto;padding:0 1rem 3rem;font-size:.86rem;color:var(--ink-soft)}
+footer nav{margin-top:.6rem}
+.keys .krow{display:grid;grid-template-columns:1fr 92px 44px;gap:.5rem;align-items:end;margin:0 0 .5rem}
+.meter{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.8rem}
+.meter:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.sumlist{margin:.3rem 0 .8rem;padding-left:1.1rem}
+.sumlist li{margin:.2rem 0}
+.hidden{display:none!important}
+@media (max-width:420px){.topbar-note{display:none}.btnrow .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="topbar" role="banner"><div class="topbar-in">
+  <a class="brandmark" href="./" aria-label="Nuvia home page"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#BBD64E"/><path d="M7 15.5 16 8l9 7.5V25a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z" fill="#1B2559"/></svg><span>Nuvia</span></a>
+  <span class="topbar-note" id="tbNote">Move-in and move-out report</span>
+  <button type="button" class="langbtn" id="langBtn" lang="ga">Gaeilge</button>
+</div></div>
+<main class="wrap" id="main">
+  <noscript><p>This page needs JavaScript to work.</p></noscript>
+  <div id="view"></div>
+  <p class="srh" id="live" aria-live="polite"></p>
+</main>
+<footer id="foot"></footer>
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+<script>
+'use strict';
+/* Nuvia move-in and move-out report.
+   Everything the person types, photographs or signs is kept in this browser (IndexedDB) and never sent anywhere.
+   The only network calls are: the anonymous daily totals (/api/count) and, when someone unlocks the full version,
+   /api/unlock with the random tenancy ID and either their code or their Stripe checkout ID. */
+
+/* ---- Seller details and price. Online card payment only switches on when PAY.link AND TRADER.phone are filled in,
+   because Irish consumer law (Consumer Rights Act 2022, Schedule 3) needs the seller's phone number before an online sale. ---- */
+const TRADER = {
+  name: 'Nuvia',
+  who: 'a Transition Year mini company run by students at St Clare’s College, Ballyjamesduff',
+  whoGa: 'mionchomhlacht Idirbhliana a reáchtálann daltaí i gColáiste San Clár, Béal Átha Shéamais',
+  address: 'St Clare’s College, Ballyjamesduff, Co. Cavan',
+  addressGa: 'Coláiste San Clár, Béal Átha Shéamais, Co. an Chabháin',
+  phone: '',
+  email: 'hello@nuvia.ie'
+};
+const PAY = { link: '', price: '€3.99', cents: 399 };
+const TERMS_VER = '2026-12-03';
+const ONLINE_PAY = !!(PAY.link && TRADER.phone);
+
+/* ---- language: shares the main site's choice ---- */
+let lang = (()=>{ try{ return localStorage.getItem('hn-lang') === 'ga' ? 'ga' : 'en'; }catch(e){ return 'en'; } })();
+function L(s, v){
+  let o = (lang === 'ga' && GA[s]) || s;
+  if(v) o = o.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m);
+  return o;
+}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+function rnd(n){
+  const a = 'abcdefghijklmnopqrstuvwxyz0123456789'; let out = '';
+  while(out.length < n){ const b = crypto.getRandomValues(new Uint8Array(n * 2)); for(const x of b){ if(x < 252 && out.length < n) out += a[x % 36]; } }
+  return out;
+}
+const nowIso = () => new Date().toISOString();
+function pad2(n){ return String(n).padStart(2, '0'); }
+function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+const MONTHS = {en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  ga:['Eanáir','Feabhra','Márta','Aibreán','Bealtaine','Meitheamh','Iúil','Lúnasa','Meán Fómhair','Deireadh Fómhair','Samhain','Nollaig']};
+function fmtDay(s){ // 'YYYY-MM-DD' or ISO
+  if(!s) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); if(!m) return s;
+  return (+m[3]) + ' ' + MONTHS[lang][+m[2] - 1] + ' ' + m[1];
+}
+function fmtStamp(iso){ // local date and time
+  if(!iso) return '';
+  const d = new Date(iso); if(isNaN(d)) return iso;
+  return d.getDate() + ' ' + MONTHS[lang][d.getMonth()] + ' ' + d.getFullYear() + ', ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function fmtLocal(s){ // 'YYYY-MM-DDTHH:MM:SS' (camera clock, no zone)
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s || ''); if(!m) return fmtStamp(s);
+  return (+m[3]) + ' ' + MONTHS[lang][+m[2] - 1] + ' ' + m[1] + ', ' + m[4] + ':' + m[5];
+}
+function say(msg){ const l = $('#live'); if(l){ l.textContent = ''; setTimeout(()=>{ l.textContent = msg; }, 30); } }
+
+/* ---- what goes in each room ---- */
+const COMMON = ['Door and handle','Walls','Ceiling','Floor and floor covering','Windows and frames','Curtains or blinds','Light fittings and switches','Sockets','Radiator or heater','Skirting boards'];
+const ROOMS = {
+  hall: {k:'Hall, stairs and landing', items:['Front door, locks and handle','Walls','Ceiling','Floor and floor covering','Stairs, banisters and handrail','Windows and frames','Light fittings and switches','Sockets','Radiator or heater'], f:['Coat hooks or hall table']},
+  living: {k:'Living room', items:COMMON, f:['Sofa','Armchair','Coffee table','TV unit','Shelves','Fireplace or stove']},
+  kitchen: {k:'Kitchen', items:['Door and handle','Walls','Ceiling','Floor and floor covering','Windows and frames','Blinds','Light fittings and switches','Sockets','Worktops','Cupboards and drawers','Sink and taps','Hob','Oven','Cooker hood or extractor fan','Fridge and freezer','Washing machine','Radiator or heater'], f:['Dishwasher','Microwave','Kettle and toaster','Table and chairs','Pots, pans and cutlery']},
+  dining: {k:'Dining room', items:COMMON, f:['Table','Chairs','Sideboard']},
+  bed: {k:'Bedroom', items:COMMON, f:['Bed frame','Mattress','Wardrobe','Chest of drawers','Bedside table','Desk and chair']},
+  bath: {k:'Bathroom', items:['Door and handle','Walls','Ceiling','Floor','Window','Light fittings and switches','Bath','Shower and shower head','Shower screen or curtain','Toilet and seat','Wash basin and taps','Mirror or cabinet','Tiles and grouting','Extractor fan','Towel rail or heater'], f:[]},
+  ensuite: {k:'En-suite', items:['Door and handle','Walls','Ceiling','Floor','Light fittings and switches','Shower and shower head','Shower screen or curtain','Toilet and seat','Wash basin and taps','Mirror or cabinet','Tiles and grouting','Extractor fan'], f:[]},
+  utility: {k:'Utility room', items:['Door and handle','Walls','Ceiling','Floor','Sink and taps','Light fittings and switches','Sockets','Boiler'], f:['Tumble dryer']},
+  outside: {k:'Outside', items:['Front garden','Back garden','Fences, walls and gates','Paths and driveway','Bins','Outside lights','Gutters and downpipes','Windows from outside'], f:['Shed','Garden furniture']},
+  other: {k:'Other room', items:COMMON, f:[]}
+};
+const ROOM_ORDER = ['hall','living','kitchen','dining','bed','bath','ensuite','utility','outside','other'];
+const CONDS = [['good','Good'],['fair','Fair'],['poor','Poor'],['dam','Damaged'],['na','Not there']];
+const CMEAN = {good:'Clean and working, with no marks you would notice.', fair:'Working, with light wear: small marks, scuffs or fading.', poor:'Worn, stained, loose or only partly working.', dam:'Broken, cracked, burnt, torn, holed or not working.', na:'The item isn’t in the property, or doesn’t apply.'};
+const CLEAN = [['clean','Clean'],['dirty','Needs cleaning']];
+const RANK = {good:0, fair:1, poor:2, dam:3};
+const SAFETY = [['smoke','Smoke alarms'],['heat','Heat alarm in the kitchen'],['co','Carbon monoxide alarm'],['blanket','Fire blanket'],['plan','Fire evacuation plan (apartments)'],['heating','Heating'],['hotwater','Hot water']];
+const SAFE_ST = [['ok','Works (tested)'],['seen','There, not tested'],['bad','Not working'],['none','Not there']];
+const METERS = [['elec','Electricity','MPRN (11 digits, starts with 10)','There is an electricity meter'],['gas','Gas','GPRN (7 digits)','There is a gas meter'],['oil','Oil tank','','There is an oil tank'],['other','Other meter','','Another meter']];
+const KEYS = ['Front door','Back door','Window keys','Post box','Fob or clicker'];
+const STEPS = [['details','Details'],['rooms','Rooms'],['meters','Meters and keys'],['safety','Safety'],['sign','Sign'],['download','Download']];
+
+function newId(p){ return (p || 'x') + rnd(8); }
+function blankReport(kind){
+  const id = 'r' + rnd(16);
+  const meters = {}; METERS.forEach(m => meters[m[0]] = {on: m[0] === 'elec', num:'', read:'', label:'', ph:[]});
+  const safety = {}; SAFETY.forEach(s => safety[s[0]] = {st:'', note:'', ph:[]});
+  return { app:'nuvia-report', v:1, id, tid:id, kind, made:nowIso(), upd:nowIso(), lang,
+    prop:{addr:'', eir:'', type:'', furn:'', beds:'', baths:''},
+    ten:{start:'', end:'', rtb:'', dep:'', rent:''},
+    insp:{date:todayStr(), who:''},
+    ll:{role:'landlord', name:''}, tens:[''],
+    rooms:[], meters, keys: KEYS.map(k => ({id:newId('k'), k, n:'', count:''})), safety,
+    comments:'', sigs:{}, unlock:null, base:null, consent:null };
+}
+function makeRoom(type, num, furnished){
+  const def = ROOMS[type] || ROOMS.other;
+  const names = def.items.concat(furnished ? def.f : []);
+  return {id:newId('m'), k:type, n:'', num:num || 0, note:'', ph:[], items: names.map(k => ({id:newId('i'), k, n:'', c:'', cl:'', note:'', ph:[]}))};
+}
+function setupRooms(R){
+  const p = R.prop, furn = p.furn === 'furn' || p.furn === 'part';
+  const beds = Math.max(0, Math.min(8, parseInt(p.beds, 10) || (p.type === 'room' ? 1 : 2)));
+  const baths = Math.max(0, Math.min(5, parseInt(p.baths, 10) || 1));
+  const rooms = [makeRoom('hall', 0, furn)];
+  if(p.type !== 'room') rooms.push(makeRoom('living', 0, furn));
+  rooms.push(makeRoom('kitchen', 0, furn));
+  for(let i = 1; i <= beds; i++) rooms.push(makeRoom('bed', beds > 1 ? i : 0, furn));
+  for(let i = 1; i <= baths; i++) rooms.push(makeRoom('bath', baths > 1 ? i : 0, furn));
+  if(p.type === 'house') rooms.push(makeRoom('outside', 0, furn));
+  R.rooms = rooms;
+}
+const roomName = r => r.n || (L((ROOMS[r.k] || ROOMS.other).k) + (r.num ? ' ' + r.num : ''));
+const itemName = it => it.n || L(it.k);
+const keyName = k => k.n || L(k.k);
+const condLabel = c => { const x = CONDS.find(z => z[0] === c); return x ? L(x[1]) : ''; };
+const cleanLabel = c => { const x = CLEAN.find(z => z[0] === c); return x ? L(x[1]) : ''; };
+const safeLabel = c => { const x = SAFE_ST.find(z => z[0] === c); return x ? L(x[1]) : ''; };
+function roomProgress(r){ const n = r.items.length, d = r.items.filter(i => i.c).length; return [d, n]; }
+function allProgress(R){ let d = 0, n = 0; R.rooms.forEach(r => { const p = roomProgress(r); d += p[0]; n += p[1]; }); return [d, n]; }
+function baseItem(R, it){
+  if(!R.base || !it.from) return null;
+  for(const r of R.base.rooms) for(const x of r.items) if(x.id === it.from) return x;
+  return null;
+}
+function compare(b, it){
+  if(!it.c) return 'unset';
+  if(!b) return 'new';
+  if(!b.c) return 'unknown';
+  if(it.c === 'na' && b.c !== 'na') return 'gone';
+  if(b.c === 'na' && it.c !== 'na') return 'new';
+  if(it.c === 'na' && b.c === 'na') return 'same';
+  const d = RANK[it.c] - RANK[b.c];
+  return d > 0 ? 'worse' : d < 0 ? 'better' : 'same';
+}
+const CHG = {same:'No change', worse:'Worse than at move-in', better:'Better than at move-in', gone:'Not there now', new:'Not in the move-in report', unknown:'No condition at move-in', unset:'Not checked yet'};
+function photoCount(R){
+  let n = 0; R.rooms.forEach(r => { n += r.ph.length; r.items.forEach(i => n += i.ph.length); });
+  Object.values(R.meters).forEach(m => n += m.ph.length); Object.values(R.safety).forEach(s => n += s.ph.length); return n;
+}
+function isUnlocked(R){ return !!(R && R.unlock && R.unlock.proof); }
+
+/* ---- storage on this device ---- */
+const DB = (()=>{
+  let dbp = null, mem = null;
+  const rq = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  function open(){
+    if(dbp) return dbp;
+    dbp = new Promise((res, rej) => {
+      let r; try{ r = indexedDB.open('nuvia-report', 1); }catch(e){ rej(e); return; }
+      r.onupgradeneeded = () => { const d = r.result;
+        if(!d.objectStoreNames.contains('reports')) d.createObjectStore('reports', {keyPath:'id'});
+        if(!d.objectStoreNames.contains('photos')){ const s = d.createObjectStore('photos', {keyPath:'id'}); s.createIndex('rid', 'rid'); } };
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error('blocked'));
+    }).catch(e => { mem = {reports:new Map(), photos:new Map()}; return null; });
+    return dbp;
+  }
+  async function store(name, mode){ const d = await open(); if(!d) return null; return d.transaction(name, mode).objectStore(name); }
+  return {
+    async ok(){ await open(); return !mem; },
+    async get(name, key){ const s = await store(name, 'readonly'); return s ? rq(s.get(key)) : mem[name].get(key); },
+    async put(name, val){ const s = await store(name, 'readwrite'); if(s) return rq(s.put(val)); mem[name].set(val.id, val); },
+    async del(name, key){ const s = await store(name, 'readwrite'); if(s) return rq(s.delete(key)); mem[name].delete(key); },
+    async all(name){ const s = await store(name, 'readonly'); return s ? rq(s.getAll()) : Array.from(mem[name].values()); },
+    async byRid(rid){ const s = await store('photos', 'readonly'); return s ? rq(s.index('rid').getAll(rid)) : Array.from(mem.photos.values()).filter(p => p.rid === rid); }
+  };
+})();
+
+/* ---- anonymous daily totals, same rules as the main site ---- */
+function nvSignal(){ try{ return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1'; }catch(e){ return false; } }
+function nvOff(){ try{ return localStorage.getItem('nv-nocount') === '1'; }catch(e){ return false; } }
+const NV_COUNT = /(^|\.)nuvia\.ie$|(^|\.)nuvia-site\.pages\.dev$|^localhost$|^127\.0\.0\.1$/;
+const nvSent = new Set();
+function nvCount(k){
+  if(nvSent.has(k)) return; nvSent.add(k);
+  if(!NV_COUNT.test(location.hostname) || nvSignal() || nvOff()) return;
+  try{ fetch('/api/count', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({k:[k]}), keepalive:true, credentials:'omit', referrerPolicy:'no-referrer'}).catch(()=>{}); }catch(e){}
+}
+
+/* ---- photos ---- */
+function exifDate(buf){
+  try{
+    const v = new DataView(buf); if(v.getUint16(0) !== 0xFFD8) return null;
+    let o = 2;
+    while(o + 4 < v.byteLength){
+      const mk = v.getUint16(o), len = v.getUint16(o + 2);
+      if(mk === 0xFFE1 && v.getUint32(o + 4) === 0x45786966){ // "Exif"
+        const t = o + 10, le = v.getUint16(t) === 0x4949;
+        const g16 = p => v.getUint16(t + p, le), g32 = p => v.getUint32(t + p, le);
+        const readIfd = (off, want) => { const n = g16(off); for(let i = 0; i < n; i++){ const e = off + 2 + i * 12; if(g16(e) === want) return e; } return -1; };
+        const str = e => { const cnt = g32(e + 4), p = cnt > 4 ? g32(e + 8) : e + 8; let s = ''; for(let i = 0; i < cnt - 1 && i < 30; i++) s += String.fromCharCode(v.getUint8(t + p + i)); return s; };
+        const ifd0 = g32(4); let ds = '';
+        const ex = readIfd(ifd0, 0x8769);
+        if(ex >= 0){ const sub = g32(ex + 8); const e = readIfd(sub, 0x9003); if(e >= 0) ds = str(e); }
+        if(!ds){ const e = readIfd(ifd0, 0x0132); if(e >= 0) ds = str(e); }
+        const m = /^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/.exec(ds);
+        return m && m[1] !== '0000' ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}` : null;
+      }
+      if((mk & 0xFF00) !== 0xFF00) break;
+      o += 2 + len;
+    }
+  }catch(e){}
+  return null;
+}
+async function decodeImage(file){
+  try{ return await createImageBitmap(file, {imageOrientation:'from-image'}); }catch(e){}
+  try{ return await createImageBitmap(file); }catch(e){}
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); res(im); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('decode')); }; im.src = u; });
+}
+function toJpeg(img, max, q){
+  const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+  const s = Math.min(1, max / Math.max(w0, h0)), w = Math.max(1, Math.round(w0 * s)), h = Math.max(1, Math.round(h0 * s));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+  return new Promise((res, rej) => c.toBlob(b => b ? res({blob:b, w, h}) : rej(new Error('encode')), 'image/jpeg', q));
+}
+async function sha256hex(buf){ const h = await crypto.subtle.digest('SHA-256', buf); return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join(''); }
+async function processPhoto(file, src){
+  const buf = await file.arrayBuffer();
+  const exif = exifDate(buf);
+  const img = await decodeImage(file);
+  const full = await toJpeg(img, 1600, 0.8), th = await toJpeg(img, 360, 0.7);
+  if(img.close) try{ img.close(); }catch(e){}
+  const sha = await sha256hex(await full.blob.arrayBuffer());
+  let taken = exif, tsrc = exif ? 'exif' : '';
+  if(!taken && file.lastModified){ const d = new Date(file.lastModified); taken = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); tsrc = 'file'; }
+  return {blob:full.blob, thumb:th.blob, w:full.w, h:full.h, taken, tsrc, added:nowIso(), src, sha};
+}
+const thumbUrls = new Map();
+async function thumbUrl(pid){
+  if(thumbUrls.has(pid)) return thumbUrls.get(pid);
+  const p = await DB.get('photos', pid); if(!p) return '';
+  const u = URL.createObjectURL(p.thumb || p.blob); thumbUrls.set(pid, u); return u;
+}
+async function hydrateThumbs(root){
+  for(const im of $$('img[data-pid]', root)){
+    if(im.getAttribute('src')) continue;
+    const u = await thumbUrl(im.dataset.pid); if(u) im.src = u; else { const b = im.closest('.thumb'); if(b) b.remove(); }
+  }
+}
+function blobToDataUrl(b){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(b); }); }
+function dataUrlToBlob(u){ const m = /^data:([^;]+);base64,(.*)$/.exec(u || ''); if(!m) return null; const bin = atob(m[2]); const a = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], {type:m[1]}); }
+
+/* Irish (Gaeilge). Keys are the English text. Anything missing falls back to English. */
+const GA = {
+"Move-out report": "Tuarascáil aistrithe amach",
+"Move-in report": "Tuarascáil aistrithe isteach",
+"Full version": "Leagan iomlán",
+"No address yet": "Gan seoladh fós",
+"{d} of {n} items checked": "{d} as {n} mír seiceáilte",
+"Open": "Oscail",
+"Delete": "Scrios",
+"MOVE-IN AND MOVE-OUT REPORT": "TUARASCÁIL AISTRITHE ISTEACH AGUS AMACH",
+"Protect your deposit with a proper record": "Cosain d’éarlais le taifead ceart",
+"Go room by room on your phone, rate the condition of everything, take photos and get a dated report that both sides can sign. The RTB recommends a signed and dated inventory with photos at the start of every tenancy.": "Téigh ó sheomra go seomra ar do ghuthán, rátáil riocht gach ruda, glac grianghraif agus faigh tuarascáil dhátaithe ar féidir leis an dá thaobh í a shíniú. Molann an RTB fardal sínithe dátaithe le grianghraif ag tús gach tionóntachta.",
+"This browser won’t keep your report after you close the page. Download the PDF before you leave.": "Ní choinneoidh an brabhsálaí seo do thuarascáil nuair a dhúnann tú an leathanach. Íoslódáil an PDF sula bhfágann tú.",
+"Start a move-in report": "Tosaigh tuarascáil aistrithe isteach",
+"Start a move-out report": "Tosaigh tuarascáil aistrithe amach",
+"Open a report PDF made with Nuvia": "Oscail PDF tuarascála a rinneadh le Nuvia",
+"Your reports on this device": "Do thuarascálacha ar an ngléas seo",
+"Free, or the full version": "Saor in aisce, nó an leagan iomlán",
+"Free": "Saor in aisce",
+"Room-by-room checklist with condition ratings and notes": "Seicliosta seomra ar sheomra le rátálacha riochta agus nótaí",
+"Meter readings, keys and alarms": "Léamha méadair, eochracha agus aláraim",
+"A written PDF report to print and sign with a pen": "Tuarascáil scríofa PDF le priontáil agus le síniú le peann",
+"Saved on this device and works without internet": "Sábháilte ar an ngléas seo agus oibríonn sé gan idirlíon",
+"per tenancy": "in aghaidh na tionóntachta",
+"Your photos in the PDF, numbered, with the time each one was taken and a fingerprint that shows it hasn’t been changed": "Do ghrianghraif sa PDF, uimhrithe, leis an am a glacadh gach ceann acu agus méarlorg a léiríonn nár athraíodh é",
+"Both sides sign on the screen": "Síníonn an dá thaobh ar an scáileán",
+"The move-out report is compared with the move-in report, with every change highlighted and the photos side by side": "Cuirtear an tuarascáil aistrithe amach i gcomparáid leis an tuarascáil aistrithe isteach, gach athrú aibhsithe agus na grianghraif taobh le taobh",
+"One payment covers the move-in and the move-out report for the same tenancy": "Clúdaíonn íocaíocht amháin an tuarascáil aistrithe isteach agus amach don tionóntacht chéanna",
+"Why a move-in report matters": "Cén fáth a bhfuil tuarascáil aistrithe isteach tábhachtach",
+"Arguments about deposits are one of the most common reasons people go to the RTB. In the last three months of 2024, deposit retention was in about one in five of all dispute cases.": "Tá argóintí faoi éarlaisí ar cheann de na cúiseanna is coitianta a dtéann daoine chuig an RTB. Sna trí mhí dheireanacha de 2024, bhí coinneáil éarlaise i gceann as gach cúig chás díospóide, nó thart air.",
+"At the end of a tenancy, the landlord has to show why any part of the deposit is kept. A dated record of how the home looked on day one helps both sides: the tenant can show a mark was already there, and the landlord can show it wasn’t.": "Ag deireadh tionóntachta, caithfidh an tiarna talún a thaispeáint cén fáth a gcoinnítear aon chuid den éarlais. Cabhraíonn taifead dátaithe ar an gcuma a bhí ar an teach ar an gcéad lá leis an dá thaobh: is féidir leis an tionónta a thaispeáint go raibh marc ann cheana, agus is féidir leis an tiarna talún a thaispeáint nach raibh.",
+"Source:": "Foinse:",
+"Good to know about deposits": "Eolas úsáideach faoi éarlaisí",
+"A landlord can’t ask for a deposit of more than one month’s rent.": "Ní féidir le tiarna talún éarlais níos mó ná cíos míosa a iarraidh.",
+"The deposit has to be returned as soon as possible when the tenancy ends, unless the landlord has a legal reason to keep some of it. It doesn’t have to be on the day you move out, because the landlord may need to inspect the home first.": "Caithfear an éarlais a thabhairt ar ais a luaithe is féidir nuair a chríochnaíonn an tionóntacht, mura bhfuil cúis dhlíthiúil ag an tiarna talún cuid di a choinneáil. Ní gá gur ar an lá a aistríonn tú amach a bheidh sé, mar b’fhéidir go mbeidh ar an tiarna talún an teach a iniúchadh ar dtús.",
+"A landlord can deduct rent that is owed, bills the tenant is responsible for under the tenancy agreement, the cost of damage beyond normal wear and tear, or an amount for not giving proper notice.": "Is féidir le tiarna talún cíos atá dlite, billí atá ar an tionónta faoin gcomhaontú tionóntachta, costas damáiste thar ghnáthchaitheamh, nó méid as gan fógra ceart a thabhairt, a bhaint den éarlais.",
+"Normal wear and tear depends on how long the tenancy lasted and how many people lived there. A landlord can’t pass on the cost of upgrading the home.": "Braitheann gnáthchaitheamh ar fhad na tionóntachta agus ar líon na ndaoine a bhí ina gcónaí ann. Ní féidir le tiarna talún costas uasghrádú an tí a chur ar an tionónta.",
+"The RTB recommends an inspection 3 to 4 weeks before the tenancy ends, so the tenant has time to fix anything beyond normal wear and tear.": "Molann an RTB iniúchadh 3 go 4 seachtaine roimh dheireadh na tionóntachta, ionas go mbeidh am ag an tionónta aon rud thar ghnáthchaitheamh a dheisiú.",
+"If you can’t agree, either side can apply to the RTB for dispute resolution.": "Mura féidir libh teacht ar chomhaontú, is féidir le ceachtar den dá thaobh iarratas a dhéanamh chuig an RTB ar réiteach díospóide.",
+"Sources:": "Foinsí:",
+"This is information, not legal advice.": "Is eolas é seo, ní comhairle dhlíthiúil.",
+"Your report stays on your phone": "Fanann do thuarascáil ar do ghuthán",
+"Nothing you type, photograph or sign is sent to Nuvia. It is kept in this browser on this device until you delete it. There’s no account and no sign-up.": "Ní sheoltar chuig Nuvia aon rud a chlóscríobhann tú, a ghlacann tú grianghraf de nó a shíníonn tú. Coinnítear é sa bhrabhsálaí seo ar an ngléas seo go dtí go scriosann tú é. Níl aon chuntas ná clárú ann.",
+"The PDF you download is yours to keep and share. If you change phone, open the PDF here again and carry on.": "Is leatsa an PDF a íoslódálann tú le coinneáil agus le roinnt. Má athraíonn tú guthán, oscail an PDF anseo arís agus lean ar aghaidh.",
+"For landlords and letting agents": "Do thiarnaí talún agus do ghníomhairí ligin",
+"The report is neutral. It records what both sides saw on the day, in the same words, and it can be signed by both. It works just as well for a landlord with one property as for a tenant.": "Tá an tuarascáil neodrach. Taifeadann sí an méid a chonaic an dá thaobh ar an lá, sna focail chéanna, agus is féidir leis an mbeirt í a shíniú. Oibríonn sí chomh maith céanna do thiarna talún le maoin amháin agus do thionónta.",
+"Report steps": "Céimeanna na tuarascála",
+"New report": "Tuarascáil nua",
+"All reports": "Gach tuarascáil",
+"This move-out report is compared with the move-in report from {d}.": "Cuirtear an tuarascáil aistrithe amach seo i gcomparáid leis an tuarascáil aistrithe isteach ó {d}.",
+"No move-in report is linked. You can still make a move-out report on its own, or link one now.": "Níl tuarascáil aistrithe isteach nasctha. Is féidir leat tuarascáil aistrithe amach a dhéanamh léi féin, nó ceann a nascadh anois.",
+"Link a move-in report": "Nasc tuarascáil aistrithe isteach",
+"Details": "Sonraí",
+"Address of the property": "Seoladh na maoine",
+"Eircode": "Éirchód",
+"Date of the move-out inspection": "Dáta an iniúchta aistrithe amach",
+"Date of the move-in inspection": "Dáta an iniúchta aistrithe isteach",
+"Type of home": "Cineál tí",
+"Choose…": "Roghnaigh…",
+"House": "Teach",
+"Apartment or flat": "Árasán",
+"Room in a shared home": "Seomra i dteach comhroinnte",
+"Other": "Eile",
+"Furnished?": "Feistithe?",
+"Furnished": "Feistithe",
+"Part furnished": "Leathfheistithe",
+"Unfurnished": "Gan troscán",
+"The rooms are set up. You can add, rename or remove rooms in the Rooms step.": "Tá na seomraí socraithe. Is féidir leat seomraí a chur leis, a athainmniú nó a bhaint sa chéim Seomraí.",
+"Bedrooms": "Seomraí leapa",
+"Bathrooms": "Seomraí folctha",
+"Who is at the inspection?": "Cé atá ag an iniúchadh?",
+"Landlord or agent and tenant together": "An tiarna talún nó an gníomhaire agus an tionónta le chéile",
+"Only the tenant": "An tionónta amháin",
+"Only the landlord or agent": "An tiarna talún nó an gníomhaire amháin",
+"People": "Daoine",
+"Landlord or letting agent?": "Tiarna talún nó gníomhaire ligin?",
+"Landlord": "Tiarna talún",
+"Letting agent": "Gníomhaire ligin",
+"Their name": "A n-ainm",
+"Tenant {n}": "Tionónta {n}",
+"Remove tenant {n}": "Bain tionónta {n}",
+"Add another tenant": "Cuir tionónta eile leis",
+"The tenancy": "An tionóntacht",
+"Date the tenancy ends": "An dáta a chríochnaíonn an tionóntacht",
+"Date the tenancy starts": "An dáta a thosaíonn an tionóntacht",
+"RTB registration number (if you have it)": "Uimhir chláraithe RTB (má tá sí agat)",
+"Monthly rent (€)": "Cíos míosúil (€)",
+"Deposit paid (€)": "Éarlais íoctha (€)",
+"Set up the rooms": "Socraigh na seomraí",
+"The RTB says a landlord can’t ask for a deposit of more than one month’s rent.": "Deir an RTB nach féidir le tiarna talún éarlais níos mó ná cíos míosa a iarraidh.",
+"What the ratings mean": "Brí na rátálacha",
+"Write down anything specific in the notes: where the mark is, how big, how many. Specific notes are much stronger evidence than a rating on its own.": "Scríobh aon rud sonrach sna nótaí: cá bhfuil an marc, cé chomh mór, cé mhéad. Is fianaise i bhfad níos láidre nótaí sonracha ná rátáil léi féin.",
+"Rooms": "Seomraí",
+"{p} photos": "{p} grianghraf",
+"No rooms yet. Fill in the type of home on the Details step and set up the rooms, or add rooms one by one below.": "Gan seomraí fós. Líon isteach an cineál tí sa chéim Sonraí agus socraigh na seomraí, nó cuir seomraí leis ceann ar cheann thíos.",
+"Open {r}": "Oscail {r}",
+"Check again": "Seiceáil arís",
+"Add a room": "Cuir seomra leis",
+"Type of room": "Cineál seomra",
+"Name (optional)": "Ainm (roghnach)",
+"For example: Box room": "Mar shampla: Seomra beag",
+"Add room": "Cuir seomra leis",
+"View photo": "Féach ar an ngrianghraf",
+"Take photo": "Glac grianghraf",
+"Add from photos": "Cuir leis ó ghrianghraif",
+"Not in the move-in report.": "Níl sé sa tuarascáil aistrithe isteach.",
+"Move-in photo": "Grianghraf aistrithe isteach",
+"At move-in:": "Ag aistriú isteach:",
+"Not rated": "Gan rátáil",
+"All rooms": "Gach seomra",
+"Rename room": "Athainmnigh an seomra",
+"Remove room": "Bain an seomra",
+"Condition": "Riocht",
+"Cleanliness": "Glaineacht",
+"Notes": "Nótaí",
+"For example: two small scuffs left of the door, about 3 cm": "Mar shampla: dhá scríobadh beaga ar chlé ón doras, thart ar 3 cm",
+"Remove this item": "Bain an mhír seo",
+"Add an item": "Cuir mír leis",
+"Name of the item": "Ainm na míre",
+"For example: Bookshelf": "Mar shampla: Seilf leabhar",
+"Add": "Cuir leis",
+"The room as a whole": "An seomra ina iomláine",
+"Notes about the room": "Nótaí faoin seomra",
+"Wide photos of the whole room, from each corner, are a good idea.": "Is maith an smaoineamh grianghraif leathana den seomra ar fad, ó gach cúinne.",
+"Mark the items I haven’t rated as Good": "Marcáil na míreanna nár rátáil mé mar Maith",
+"Meters and keys": "Méadair agus eochracha",
+"What it measures": "Cad a thomhaiseann sé",
+"Level (for example: about half full)": "Leibhéal (mar shampla: thart ar leathlán)",
+"Reading": "Léamh",
+"A clear photo of each meter, with the numbers readable, is the best proof of the reading.": "Is é grianghraf soiléir de gach méadar, ina bhfuil na huimhreacha inléite, an cruthúnas is fearr ar an léamh.",
+"Keys handed back": "Eochracha a tugadh ar ais",
+"Keys handed over": "Eochracha a tugadh",
+"Key": "Eochair",
+"How many": "Cé mhéad",
+"in: {n}": "isteach: {n}",
+"Remove {k}": "Bain {k}",
+"Add another key": "Cuir eochair eile leis",
+"Safety and services": "Sábháilteacht agus seirbhísí",
+"This is a record of what you saw on the day. It isn’t a safety inspection. Rented homes have to meet minimum standards, including fire safety.": "Is taifead é seo ar an méid a chonaic tú ar an lá. Ní iniúchadh sábháilteachta é. Caithfidh tithe ar cíos íoschaighdeáin a chomhlíonadh, sábháilteacht dóiteáin san áireamh.",
+"RTB leaflet on minimum standards": "Bileog an RTB ar íoschaighdeáin",
+"Tenant": "Tionónta",
+"We agree that this report is a true record of the condition of the property and its contents on {d}, apart from anything written in the comments.": "Aontaímid gur taifead fírinneach í an tuarascáil seo ar riocht na maoine agus a bhfuil inti ar {d}, seachas aon rud atá scríofa sna tráchtanna.",
+"Sign": "Sínigh",
+"What you’re signing:": "An méid atá á shíniú agat:",
+"Comments: anything either side disagrees with, or wants to add": "Tráchtanna: aon rud nach n-aontaíonn ceachtar taobh leis, nó ar mian leo a chur leis",
+"Signing on the screen is part of the full version. With the free version, print the PDF and sign it with a pen. A signed paper copy is just as good.": "Is cuid den leagan iomlán é síniú ar an scáileán. Leis an leagan saor in aisce, priontáil an PDF agus sínigh le peann é. Tá cóip pháipéir shínithe chomh maith céanna.",
+"Unlock the full version": "Díghlasáil an leagan iomlán",
+"Signs on the printed copy.": "Síníonn ar an gcóip phriontáilte.",
+"Signature of {n}": "Síniú {n}",
+"Signed {t}": "Sínithe {t}",
+"Sign again": "Sínigh arís",
+"Add their name on the Details step first.": "Cuir a n-ainm leis sa chéim Sonraí ar dtús.",
+"Signature box. Draw your signature with your finger.": "Bosca sínithe. Tarraing do shíniú le do mhéar.",
+"Clear": "Glan",
+"Save signature": "Sábháil an síniú",
+"If someone isn’t there to sign, give them a copy as soon as you can and ask them to add any comments in writing.": "Mura bhfuil duine éigin ann le síniú, tabhair cóip dóibh a luaithe is féidir agus iarr orthu aon tráchtanna a chur leis i scríbhinn.",
+"Add the address on the Details step.": "Cuir an seoladh leis sa chéim Sonraí.",
+"Add the date of the inspection.": "Cuir dáta an iniúchta leis.",
+"There are no rooms yet.": "Níl aon seomraí ann fós.",
+"{n} items haven’t been rated yet. They will show as “Not checked”.": "Níor rátáladh {n} mír fós. Taispeánfar iad mar “Gan seiceáil”.",
+"All {n} items are rated.": "Tá gach mír ({n}) rátáilte.",
+"No photos yet.": "Gan grianghraif fós.",
+"No move-in report is linked, so there is nothing to compare with.": "Níl tuarascáil aistrithe isteach nasctha, mar sin níl aon rud le comparáid a dhéanamh leis.",
+"Download": "Íoslódáil",
+"Written report": "Tuarascáil scríofa",
+"Free. Every room, rating and note, meters, keys and safety, with spaces to sign by hand.": "Saor in aisce. Gach seomra, rátáil agus nóta, méadair, eochracha agus sábháilteacht, le spásanna le síniú de láimh.",
+"Download the written report": "Íoslódáil an tuarascáil scríofa",
+"Full report": "Tuarascáil iomlán",
+"With your photos, signatures and the comparison with the move-in report.": "Le do ghrianghraif, na sínithe agus an chomparáid leis an tuarascáil aistrithe isteach.",
+"With your photos, the time each was taken, their fingerprints and the signatures.": "Le do ghrianghraif, an t-am a glacadh gach ceann, a méarloirg agus na sínithe.",
+"Download the full report": "Íoslódáil an tuarascáil iomlán",
+"Save your purchase confirmation": "Sábháil deimhniú do cheannaigh",
+"Photos in the PDF, signing on the screen and the move-out comparison. {p} for this tenancy, move-in and move-out.": "Grianghraif sa PDF, síniú ar an scáileán agus an chomparáid aistrithe amach. {p} don tionóntacht seo, isteach agus amach.",
+"Give a copy to the other side and keep one yourself. If the deposit isn’t returned and you can’t agree, the RTB deals with deposit disputes.": "Tabhair cóip don taobh eile agus coinnigh ceann tú féin. Mura dtugtar an éarlais ar ais agus mura féidir libh teacht ar chomhaontú, déileálann an RTB le díospóidí faoi éarlaisí.",
+"Give a copy to the other side and keep one yourself, for example with the tenancy agreement. When the tenancy ends, open this PDF here to start the move-out report.": "Tabhair cóip don taobh eile agus coinnigh ceann tú féin, mar shampla leis an gcomhaontú tionóntachta. Nuair a chríochnaíonn an tionóntacht, oscail an PDF seo anseo chun an tuarascáil aistrithe amach a thosú.",
+"Delete this report from this device": "Scrios an tuarascáil seo ón ngléas seo",
+"That doesn’t look like an Eircode. It should look like A65 F4E2.": "Ní cosúil gur Éirchód é sin. Ba chóir go mbeadh cuma A65 F4E2 air.",
+"An MPRN has 11 digits and starts with 10. Check the number on the meter or on a bill.": "Tá 11 dhigit in MPRN agus tosaíonn sé le 10. Seiceáil an uimhir ar an méadar nó ar bhille.",
+"A GPRN has 7 digits. Check the number on a bill.": "Tá 7 ndigit in GPRN. Seiceáil an uimhir ar bhille.",
+"Choose the type of home first.": "Roghnaigh an cineál tí ar dtús.",
+"{r} added": "{r} curtha leis",
+"New name": "Ainm nua",
+"Remove {r}?": "{r} a bhaint?",
+"Its ratings, notes and photos will be deleted from this report.": "Scriosfar a rátálacha, a nótaí agus a ghrianghraif ón tuarascáil seo.",
+"Remove {i}?": "{i} a bhaint?",
+"Its photos will be deleted too.": "Scriosfar a ghrianghraif freisin.",
+"Remove": "Bain",
+"Mark {n} items as Good?": "{n} mír a mharcáil mar Maith?",
+"Only do this if you have actually looked at them.": "Ná déan é seo ach amháin má d’fhéach tú orthu i ndáiríre.",
+"Mark as Good": "Marcáil mar Maith",
+"Something went wrong. Your report is saved. Try again.": "Chuaigh rud éigin mícheart. Tá do thuarascáil sábháilte. Bain triail eile as.",
+"Close": "Dún",
+"Cancel": "Cealaigh",
+"Save": "Sábháil",
+"Delete this report?": "An tuarascáil seo a scriosadh?",
+"It will be removed from this device, with its photos and signatures. Any PDF you downloaded is not affected. This can’t be undone.": "Bainfear den ghléas seo í, lena grianghraif agus lena sínithe. Ní dhéantar difear d’aon PDF a d’íoslódáil tú. Ní féidir é seo a chealú.",
+"Report deleted": "Tuarascáil scriosta",
+"Adding photo {a} of {n}…": "Grianghraf {a} as {n} á chur leis…",
+"{f} photo(s) couldn’t be read. Try taking the photo with the camera button instead.": "Níorbh fhéidir {f} grianghraf a léamh. Bain triail as an ngrianghraf a ghlacadh leis an gcnaipe ceamara ina ionad.",
+"{a} photo(s) added": "{a} grianghraf curtha leis",
+"Taken {t} (from the photo)": "Glactha {t} (ón ngrianghraf)",
+"File date {t}": "Dáta an chomhaid {t}",
+"No date in the photo": "Níl dáta sa ghrianghraf",
+"Photo": "Grianghraf",
+"Added to the report {t}": "Curtha leis an tuarascáil {t}",
+"Fingerprint": "Méarlorg",
+"Small copy from a PDF": "Cóip bheag ó PDF",
+"Delete photo": "Scrios an grianghraf",
+"Done": "Déanta",
+"Photo deleted": "Grianghraf scriosta",
+"Draw the signature in the box first.": "Tarraing an síniú sa bhosca ar dtús.",
+"Signature saved": "Síniú sábháilte",
+"Making your PDF…": "Do PDF á dhéanamh…",
+"Your PDF is downloading: {f}": "Tá do PDF á íoslódáil: {f}",
+"The PDF maker couldn’t load. Connect to the internet once and try again.": "Níorbh fhéidir an déantóir PDF a lódáil. Ceangail leis an idirlíon uair amháin agus bain triail eile as.",
+"The PDF couldn’t be made. Try again, and if it still fails, email hello@nuvia.ie.": "Níorbh fhéidir an PDF a dhéanamh. Bain triail eile as, agus má theipeann air arís, seol ríomhphost chuig hello@nuvia.ie.",
+"Seller": "Díoltóir",
+"Phone": "Fón",
+"Email": "Ríomhphost",
+"Terms of sale": "Téarmaí díolacháin",
+"Privacy": "Príobháideachas",
+"for this tenancy. This is the total price, with no other charges.": "don tionóntacht seo. Is é seo an praghas iomlán, gan aon táillí eile.",
+"Your photos in the PDF, numbered, with the time each one was taken and its fingerprint": "Do ghrianghraif sa PDF, uimhrithe, leis an am a glacadh gach ceann acu agus a mhéarlorg",
+"The move-out report compared with the move-in report, changes highlighted, photos side by side": "An tuarascáil aistrithe amach i gcomparáid leis an tuarascáil aistrithe isteach, athruithe aibhsithe, grianghraif taobh le taobh",
+"This covers this move-out report and the move-in report it is linked to.": "Clúdaíonn sé seo an tuarascáil aistrithe amach seo agus an tuarascáil aistrithe isteach atá nasctha léi.",
+"This covers this move-in report and the move-out report you make from it later.": "Clúdaíonn sé seo an tuarascáil aistrithe isteach seo agus an tuarascáil aistrithe amach a dhéanfaidh tú uaithi níos déanaí.",
+"It works in the browser on this device, and in the PDF on any device. You need internet for a moment to unlock.": "Oibríonn sé sa bhrabhsálaí ar an ngléas seo, agus sa PDF ar aon ghléas. Teastaíonn idirlíon uait ar feadh nóiméid chun díghlasáil.",
+"I have a Nuvia code": "Tá cód Nuvia agam",
+"Your 12-character code": "Do chód 12 charachtar",
+"Use code": "Úsáid an cód",
+"Pay online": "Íoc ar líne",
+"I want the full version unlocked straight away. I understand that once it is unlocked I lose my 14-day right to cancel.": "Teastaíonn uaim an leagan iomlán a dhíghlasáil láithreach. Tuigim go gcaillim mo cheart cealaithe 14 lá a luaithe a dhíghlasáiltear é.",
+"I have read the terms of sale.": "Léigh mé na téarmaí díolacháin.",
+"Pay {p} now": "Íoc {p} anois",
+"You pay on a secure Stripe page and come straight back here. Stripe emails you a receipt.": "Íocann tú ar leathanach slán Stripe agus tagann tú ar ais anseo láithreach. Seolann Stripe admháil chugat i ríomhphost.",
+"Paying by card online isn’t switched on yet. Until then, you can buy a code from Nuvia in person.": "Níl íoc le cárta ar líne ar siúl fós. Go dtí sin, is féidir leat cód a cheannach ó Nuvia go pearsanta.",
+"A code has 12 letters and numbers, like ABCD-2345-WXYZ.": "Tá 12 litir agus uimhir i gcód, mar ABCD-2345-WXYZ.",
+"Checking your code…": "Do chód á sheiceáil…",
+"You need internet to use a code. Your report is saved, so try again when you’re online.": "Teastaíonn idirlíon chun cód a úsáid. Tá do thuarascáil sábháilte, mar sin bain triail eile as nuair a bheidh tú ar líne.",
+"That code has already been used for a different tenancy.": "Úsáideadh an cód sin cheana do thionóntacht eile.",
+"That code isn’t right. Check each character and try again.": "Níl an cód sin ceart. Seiceáil gach carachtar agus bain triail eile as.",
+"Unlocking isn’t working right now. Your report is saved. Try again later, or email hello@nuvia.ie.": "Níl an díghlasáil ag obair faoi láthair. Tá do thuarascáil sábháilte. Bain triail eile as ar ball, nó seol ríomhphost chuig hello@nuvia.ie.",
+"Tick both boxes to continue.": "Cuir tic sa dá bhosca chun leanúint ar aghaidh.",
+"The full version is unlocked": "Tá an leagan iomlán díghlasáilte",
+"Thank you. Photos, signing on the screen and the move-out comparison are now switched on for this tenancy.": "Go raibh maith agat. Tá grianghraif, síniú ar an scáileán agus an chomparáid aistrithe amach ar siúl anois don tionóntacht seo.",
+"Keep a copy of your purchase confirmation. It is also added to the end of the full PDF.": "Coinnigh cóip de dheimhniú do cheannaigh. Cuirtear é le deireadh an PDF iomláin freisin.",
+"Nuvia: confirmation of your purchase": "Nuvia: deimhniú do cheannaigh",
+"Address": "Seoladh",
+"What you bought": "An méid a cheannaigh tú",
+"the full version of the Nuvia move-in and move-out report, for one tenancy": "leagan iomlán thuarascáil aistrithe isteach agus amach Nuvia, do thionóntacht amháin",
+"Tenancy ID": "Aitheantas na tionóntachta",
+"Property": "Maoin",
+"Price": "Praghas",
+"the total price, with no other charges": "an praghas iomlán, gan aon táillí eile",
+"How you paid": "Conas a d’íoc tú",
+"online by card, through Stripe": "ar líne le cárta, trí Stripe",
+"with a Nuvia code bought in person": "le cód Nuvia a ceannaíodh go pearsanta",
+"Unlocked": "Díghlasáilte",
+"Before paying, on {t}, you asked for the full version to be unlocked straight away and you acknowledged that once it is unlocked you lose your 14-day right to cancel (Consumer Rights Act 2022, section 111(e)). This is our confirmation of that, under section 109 of the Act.": "Sular íoc tú, ar {t}, d’iarr tú go ndíghlasálfaí an leagan iomlán láithreach agus d’admhaigh tú go gcaillfeá do cheart cealaithe 14 lá a luaithe a dhíghlasálfaí é (an tAcht um Chearta Tomhaltóirí 2022, alt 111(e)). Is é seo ár ndeimhniú air sin, faoi alt 109 den Acht.",
+"Your rights: the full version must work as described. If it doesn’t, contact us and we will fix it or refund you. Nothing in our terms affects your statutory rights.": "Do chearta: caithfidh an leagan iomlán oibriú mar a thuairiscítear. Mura n-oibríonn, déan teagmháil linn agus deiseoimid é nó tabharfaimid aisíocaíocht duit. Ní dhéanann aon rud inár dtéarmaí difear do do chearta reachtúla.",
+"version": "leagan",
+"Checking your payment…": "D’íocaíocht á seiceáil…",
+"This takes a few seconds.": "Tógann sé seo cúpla soicind.",
+"We couldn’t confirm the payment yet. If you were charged, email hello@nuvia.ie with the time of payment and we will sort it out.": "Níorbh fhéidir linn an íocaíocht a dhearbhú fós. Má gearradh táille ort, seol ríomhphost chuig hello@nuvia.ie le ham na híocaíochta agus réiteoimid é.",
+"A move-out report is strongest when it is compared with the move-in report. Which one should it use?": "Is láidre tuarascáil aistrithe amach nuair a chuirtear i gcomparáid leis an tuarascáil aistrithe isteach í. Cén ceann ar chóir di a úsáid?",
+"On this device": "Ar an ngléas seo",
+"Use this": "Úsáid é seo",
+"Open the move-in PDF made with Nuvia": "Oscail an PDF aistrithe isteach a rinneadh le Nuvia",
+"Start without a move-in report": "Tosaigh gan tuarascáil aistrithe isteach",
+"Move-in report linked": "Tuarascáil aistrithe isteach nasctha",
+"That file couldn’t be opened. Choose the PDF you downloaded from Nuvia.": "Níorbh fhéidir an comhad sin a oscailt. Roghnaigh an PDF a d’íoslódáil tú ó Nuvia.",
+"This PDF wasn’t made with Nuvia, so it can’t be opened here.": "Níor rinneadh an PDF seo le Nuvia, mar sin ní féidir é a oscailt anseo.",
+"That is a move-out report. Choose the move-in report instead.": "Is tuarascáil aistrithe amach í sin. Roghnaigh an tuarascáil aistrithe isteach ina háit.",
+"Report found": "Tuarascáil aimsithe",
+"No address": "Gan seoladh",
+"Start the move-out report from this": "Tosaigh an tuarascáil aistrithe amach uaidh seo",
+"Open a copy to view or edit": "Oscail cóip le féachaint uirthi nó í a chur in eagar",
+"This PDF has no photos inside it, so the copy won’t have photos.": "Níl grianghraif sa PDF seo, mar sin ní bheidh grianghraif sa chóip.",
+"This report is already on this device, so it has been opened.": "Tá an tuarascáil seo ar an ngléas seo cheana, mar sin osclaíodh í.",
+"Who we are.": "Cé sinn féin.",
+"{n} is {w}.": "{n}: {w}.",
+"What you buy.": "An méid a cheannaíonn tú.",
+"The full version of the Nuvia move-in and move-out report for one tenancy: your photos in the PDF with the time each was taken and its fingerprint, signing on the screen, and the move-out report compared with the move-in report. It covers the move-in report and the move-out report made from it. The free written report stays free.": "Leagan iomlán thuarascáil aistrithe isteach agus amach Nuvia do thionóntacht amháin: do ghrianghraif sa PDF leis an am a glacadh gach ceann agus a mhéarlorg, síniú ar an scáileán, agus an tuarascáil aistrithe amach i gcomparáid leis an tuarascáil aistrithe isteach. Clúdaíonn sé an tuarascáil aistrithe isteach agus an tuarascáil aistrithe amach a dhéantar uaithi. Fanann an tuarascáil scríofa saor in aisce.",
+"How it works.": "Conas a oibríonn sé.",
+"It runs in your web browser. It needs a browser from the last few years (Chrome, Safari, Edge, Firefox or Samsung Internet) and an internet connection for a moment to unlock. The unlock is linked to a random tenancy ID, not to an account. The report itself is kept on your device, so if you delete it or clear your browser data, it’s gone unless you kept the PDF.": "Ritheann sé i do bhrabhsálaí gréasáin. Teastaíonn brabhsálaí ó na blianta beaga anuas (Chrome, Safari, Edge, Firefox nó Samsung Internet) agus ceangal idirlín ar feadh nóiméid chun díghlasáil. Tá an díghlasáil nasctha le haitheantas randamach tionóntachta, ní le cuntas. Coinnítear an tuarascáil féin ar do ghléas, mar sin má scriosann tú í nó má ghlanann tú sonraí do bhrabhsálaí, beidh sí imithe mura gcoinnigh tú an PDF.",
+"Price.": "Praghas.",
+"{p} for one tenancy. That is the total price. There are no delivery charges or other costs.": "{p} do thionóntacht amháin. Is é sin an praghas iomlán. Níl aon táillí seachadta ná costais eile ann.",
+"Paying.": "Íoc.",
+"By card online through Stripe, when that is switched on, or in person for a Nuvia code.": "Le cárta ar líne trí Stripe, nuair a bheidh sé sin ar siúl, nó go pearsanta ar chód Nuvia.",
+"The full version is unlocked straight away once the payment is confirmed or the code is accepted.": "Díghlasáiltear an leagan iomlán láithreach a luaithe a dhearbhaítear an íocaíocht nó a nglactar leis an gcód.",
+"Your right to cancel.": "Do cheart cealaithe.",
+"If you buy online, you normally have 14 days to cancel. Because the full version is digital content, we only unlock it straight away if you ask us to and tick a box to say you understand that you lose the right to cancel once it is unlocked (Consumer Rights Act 2022, section 111). We then send you a confirmation of that. If you don’t tick the box, we can’t complete the sale online.": "Má cheannaíonn tú ar líne, bíonn 14 lá agat de ghnáth chun cealú. Toisc gur ábhar digiteach é an leagan iomlán, ní dhíghlasálaimid láithreach é ach amháin má iarrann tú orainn agus má chuireann tú tic i mbosca lena rá go dtuigeann tú go gcailleann tú an ceart cealaithe a luaithe a dhíghlasáiltear é (an tAcht um Chearta Tomhaltóirí 2022, alt 111). Seolaimid deimhniú air sin chugat ansin. Mura gcuireann tú tic sa bhosca, ní féidir linn an díolachán a chur i gcrích ar líne.",
+"If something goes wrong.": "Má théann rud éigin mícheart.",
+"The full version has to do what this page says. If it doesn’t work, email us. We will fix it within a reasonable time, and if we can’t, we will refund you within 14 days, to the same card. These terms don’t affect your statutory rights under the Consumer Rights Act 2022.": "Caithfidh an leagan iomlán an rud a deir an leathanach seo a dhéanamh. Mura n-oibríonn sé, seol ríomhphost chugainn. Deiseoimid é laistigh d’am réasúnta, agus mura féidir linn, tabharfaimid aisíocaíocht duit laistigh de 14 lá, chuig an gcárta céanna. Ní dhéanann na téarmaí seo difear do do chearta reachtúla faoin Acht um Chearta Tomhaltóirí 2022.",
+"What the report is, and isn’t.": "Cad is tuarascáil ann, agus cad nach ea.",
+"It is a record that you and the other side make yourselves. Nuvia doesn’t visit or inspect the property, doesn’t check what is written or photographed, and isn’t a party to your tenancy. It is information, not legal advice. Whether a deduction from a deposit is fair is for the landlord and tenant to agree, or for the RTB to decide if there is a dispute.": "Is taifead í a dhéanann tú féin agus an taobh eile. Ní thugann Nuvia cuairt ar an maoin ná ní iniúchann sí í, ní sheiceálann sí an méid a scríobhtar nó a ghlactar grianghraf de, agus ní páirtí i do thionóntacht í. Is eolas é, ní comhairle dhlíthiúil. Is faoin tiarna talún agus faoin tionónta é aontú an bhfuil asbhaint ón éarlais cóir, nó faoin RTB cinneadh a dhéanamh má bhíonn díospóid ann.",
+"Complaints.": "Gearáin.",
+"Email us first and we will reply within 5 working days. For information about your consumer rights, see the Competition and Consumer Protection Commission at ccpc.ie.": "Seol ríomhphost chugainn ar dtús agus freagróimid laistigh de 5 lá oibre. Le haghaidh eolais faoi do chearta mar thomhaltóir, féach an Coimisiún um Iomaíocht agus Cosaint Tomhaltóirí ag ccpc.ie.",
+"Law.": "Dlí.",
+"These terms are governed by Irish law.": "Is é dlí na hÉireann a rialaíonn na téarmaí seo.",
+"Version": "Leagan",
+"Privacy for this report": "Príobháideachas don tuarascáil seo",
+"What stays on your device.": "An méid a fhanann ar do ghléas.",
+"Everything you type, photograph and sign is stored in this browser on this device (in its IndexedDB storage). It is never sent to Nuvia. You can delete a report, with its photos, from the list of reports. Clearing your browser’s data for nuvia.ie also deletes it.": "Stóráiltear gach rud a chlóscríobhann tú, a ghlacann tú grianghraf de agus a shíníonn tú sa bhrabhsálaí seo ar an ngléas seo (ina stóras IndexedDB). Ní sheoltar chuig Nuvia é choíche. Is féidir leat tuarascáil, lena grianghraif, a scriosadh ón liosta tuarascálacha. Scriostar í freisin má ghlanann tú sonraí do bhrabhsálaí do nuvia.ie.",
+"Tip.": "Leid.",
+"Try not to photograph people, letters or documents with personal details. They aren’t needed for a condition report.": "Seachain grianghraif a ghlacadh de dhaoine, de litreacha nó de cháipéisí ina bhfuil sonraí pearsanta. Níl gá leo i dtuarascáil ar riocht.",
+"When you unlock the full version.": "Nuair a dhíghlasálann tú an leagan iomlán.",
+"We receive the random tenancy ID and either your code or the Stripe payment reference. We keep them so we can tell that the tenancy has been paid for, and as a record of the sale for our accounts, for up to 6 years. They don’t contain your name or anything from the report.": "Faighimid an t-aitheantas randamach tionóntachta agus do chód nó tagairt íocaíochta Stripe. Coinnímid iad ionas gur féidir linn a fheiceáil gur íocadh as an tionóntacht, agus mar thaifead ar an díolachán dár gcuntais, ar feadh suas le 6 bliana. Níl d’ainm ná aon rud ón tuarascáil iontu.",
+"Paying by card.": "Íoc le cárta.",
+"Stripe Payments Europe handles your card details under its own privacy notice. We don’t see your card number. Stripe shows us your name, email address and the amount paid, and we use these only to deal with refunds, complaints and our accounts.": "Láimhseálann Stripe Payments Europe sonraí do chárta faoina fhógra príobháideachais féin. Ní fheicimid uimhir do chárta. Taispeánann Stripe d’ainm, do sheoladh ríomhphoist agus an méid a íocadh dúinn, agus ní úsáidimid iad ach chun déileáil le haisíocaíochtaí, le gearáin agus lenár gcuntais.",
+"Counting.": "Comhaireamh.",
+"Like the rest of nuvia.ie, this page adds 1 to anonymous daily totals when it is opened and when a report is started, downloaded or unlocked. No cookies, no IP address, nothing you typed. If your browser sends Global Privacy Control or Do Not Track, nothing is counted.": "Cosúil leis an gcuid eile de nuvia.ie, cuireann an leathanach seo 1 le hiomláin laethúla gan ainm nuair a osclaítear é agus nuair a thosaítear, a íoslódáiltear nó a dhíghlasáiltear tuarascáil. Gan fianáin, gan seoladh IP, gan aon rud a chlóscríobh tú. Má sheolann do bhrabhsálaí Global Privacy Control nó Do Not Track, ní chomhairtear aon rud.",
+"Your rights.": "Do chearta.",
+"You can ask us for a copy of what we hold about you, or ask us to correct or delete it, by emailing hello@nuvia.ie. You can complain to the Data Protection Commission at dataprotection.ie.": "Is féidir leat cóip a iarraidh orainn den mhéid atá againn fút, nó iarraidh orainn é a cheartú nó a scriosadh, trí ríomhphost a sheoladh chuig hello@nuvia.ie. Is féidir leat gearán a dhéanamh leis an gCoimisiún um Chosaint Sonraí ag dataprotection.ie.",
+"Nuvia makes this tool. It doesn’t inspect the property and isn’t a party to your tenancy. Information, not legal advice.": "Is é Nuvia a dhéanann an uirlis seo. Ní iniúchann sí an mhaoin agus ní páirtí i do thionóntacht í. Eolas, ní comhairle dhlíthiúil.",
+"Links": "Naisc",
+"Nuvia home": "Baile Nuvia",
+"Move-in and move-out report": "Tuarascáil aistrithe isteach agus amach",
+"Nuvia home page": "Leathanach baile Nuvia",
+"Move-out condition report": "Tuarascáil ar riocht ag aistriú amach",
+"Move-in condition report": "Tuarascáil ar riocht ag aistriú isteach",
+"whole room": "an seomra ar fad",
+"taken {t}": "glactha {t}",
+"file date {t}": "dáta an chomhaid {t}",
+"no date in the photo": "níl dáta sa ghrianghraf",
+"Full report, compared with the move-in report": "Tuarascáil iomlán, i gcomparáid leis an tuarascáil aistrithe isteach",
+"Full report with photos": "Tuarascáil iomlán le grianghraif",
+"Not filled in": "Gan líonadh",
+"Who was at the inspection": "Cé a bhí ag an iniúchadh",
+"Tenants": "Tionóntaí",
+"RTB registration number": "Uimhir chláraithe RTB",
+"Monthly rent": "Cíos míosúil",
+"Deposit paid": "Éarlais íoctha",
+"Compared with": "I gcomparáid le",
+"Move-in report of {d}": "Tuarascáil aistrithe isteach ó {d}",
+"(comparison in the full version)": "(comparáid sa leagan iomlán)",
+"No move-in report linked": "Gan tuarascáil aistrithe isteach nasctha",
+"Report ID": "Aitheantas na tuarascála",
+"Report fingerprint": "Méarlorg na tuarascála",
+"PDF made": "PDF déanta",
+"Summary": "Achoimre",
+"{r} rooms, {d} of {n} items rated, {p} photos.": "{r} seomra, {d} as {n} mír rátáilte, {p} grianghraf.",
+"Photos were taken but are not part of this written report.": "Glacadh grianghraif ach níl siad mar chuid den tuarascáil scríofa seo.",
+"Items worse than at move-in, or no longer there:": "Míreanna atá níos measa ná ag aistriú isteach, nó nach bhfuil ann a thuilleadh:",
+"Items rated Poor or Damaged:": "Míreanna rátáilte Lag nó Damáistithe:",
+"No item is worse than at move-in.": "Níl aon mhír níos measa ná ag aistriú isteach.",
+"No item is rated Poor or Damaged.": "Níl aon mhír rátáilte Lag nó Damáistithe.",
+"Made with Nuvia. Nuvia doesn’t inspect the property and isn’t a party to the tenancy. This report is the parties’ own record. Information, not legal advice.": "Déanta le Nuvia. Ní iniúchann Nuvia an mhaoin agus ní páirtí sa tionóntacht í. Is é taifead na bpáirtithe féin an tuarascáil seo. Eolas, ní comhairle dhlíthiúil.",
+"Meter": "Méadar",
+"Number": "Uimhir",
+"At move-in": "Ag aistriú isteach",
+"At move-out": "Ag aistriú amach",
+"Used": "Úsáidte",
+"Photos": "Grianghraif",
+"Number (MPRN or GPRN)": "Uimhir (MPRN nó GPRN)",
+"No meters recorded.": "Gan méadair taifeadta.",
+"No keys recorded.": "Gan eochracha taifeadta.",
+"(file date)": "(dáta an chomhaid)",
+"Handed over at move-in": "Tugtha ag aistriú isteach",
+"Handed back": "Tugtha ar ais",
+"A record of what was seen on the day. It isn’t a safety inspection.": "Taifead ar an méid a chonacthas ar an lá. Ní iniúchadh sábháilteachta é.",
+"Item": "Mír",
+"What was seen": "An méid a chonacthas",
+"Not checked": "Gan seiceáil",
+"About the room: {n}": "Faoin seomra: {n}",
+"Change": "Athrú",
+"Agreement and signatures": "Comhaontú agus sínithe",
+"Comments": "Tráchtanna",
+"No comments.": "Gan tráchtanna.",
+"Write any comments here before signing:": "Scríobh aon tráchtanna anseo roimh shíniú:",
+"Signed on screen {t}": "Sínithe ar an scáileán {t}",
+"Signature": "Síniú",
+"Date": "Dáta",
+"Photo fingerprints": "Méarloirg na ngrianghraf",
+"Each photo’s fingerprint is a SHA-256 code worked out from the exact photo file stored in this PDF. If a photo is edited, even slightly, its fingerprint changes. To check a photo, save it out of this PDF and work out its SHA-256 code with any SHA-256 tool, then compare it with the list below. Times come from the phone that took or added the photo.": "Is cód SHA-256 é méarlorg gach grianghraif a oibrítear amach ón gcomhad grianghraif cruinn atá stóráilte sa PDF seo. Má chuirtear grianghraf in eagar, fiú beagán, athraíonn a mhéarlorg. Chun grianghraf a sheiceáil, sábháil amach as an PDF seo é agus oibrigh amach a chód SHA-256 le haon uirlis SHA-256, ansin cuir i gcomparáid é leis an liosta thíos. Tagann na hamanna ón nguthán a ghlac nó a chuir leis an grianghraf.",
+"Where": "Cén áit",
+"Taken": "Glactha",
+"Added to the report": "Curtha leis an tuarascáil",
+"Fingerprint (SHA-256)": "Méarlorg (SHA-256)",
+"Good to know": "Eolas úsáideach",
+"The RTB recommends that photos and a detailed inventory of the condition of the fixtures and furnishings are made at the start of a tenancy, signed and dated by both sides and attached to the lease.": "Molann an RTB grianghraif agus fardal mionsonraithe ar riocht na ndaingneán agus an troscáin a dhéanamh ag tús tionóntachta, iad a bheith sínithe agus dátaithe ag an dá thaobh agus ceangailte leis an léas.",
+"The deposit has to be returned as soon as possible when the tenancy ends, unless the landlord has a legal reason to keep some of it.": "Caithfear an éarlais a thabhairt ar ais a luaithe is féidir nuair a chríochnaíonn an tionóntacht, mura bhfuil cúis dhlíthiúil ag an tiarna talún cuid di a choinneáil.",
+"A landlord can deduct rent that is owed, bills the tenant is responsible for under the tenancy agreement, the cost of damage beyond normal wear and tear, or an amount for not giving proper notice. The landlord has to justify any amount kept.": "Is féidir le tiarna talún cíos atá dlite, billí atá ar an tionónta faoin gcomhaontú tionóntachta, costas damáiste thar ghnáthchaitheamh, nó méid as gan fógra ceart a thabhairt, a bhaint den éarlais. Caithfidh an tiarna talún aon mhéid a choinnítear a chosaint.",
+"If the two sides can’t agree, either can apply to the RTB for dispute resolution.": "Mura féidir leis an dá thaobh teacht ar chomhaontú, is féidir le ceachtar acu iarratas a dhéanamh chuig an RTB ar réiteach díospóide.",
+"This PDF has a copy of the report data inside it (nuvia-report.json), so it can be opened again at nuvia.ie/report, for example to make the move-out report.": "Tá cóip de shonraí na tuarascála taobh istigh den PDF seo (nuvia-report.json), ionas gur féidir é a oscailt arís ag nuvia.ie/report, mar shampla chun an tuarascáil aistrithe amach a dhéanamh.",
+"Purchase confirmation": "Deimhniú ceannaigh",
+"Page {a} of {b}": "Leathanach {a} as {b}",
+"fingerprint": "méarlorg",
+"Photos: move-in and move-out": "Grianghraif: aistriú isteach agus amach",
+"Move-in": "Isteach",
+"Move-out": "Amach",
+"Door and handle": "Doras agus hanla",
+"Walls": "Ballaí",
+"Ceiling": "Síleáil",
+"Floor and floor covering": "Urlár agus clúdach urláir",
+"Windows and frames": "Fuinneoga agus frámaí",
+"Curtains or blinds": "Cuirtíní nó dallóga",
+"Light fittings and switches": "Daingneáin solais agus lasca",
+"Sockets": "Soicéid",
+"Radiator or heater": "Radaitheoir nó téitheoir",
+"Skirting boards": "Cláir sciorta",
+"Hall, stairs and landing": "Halla, staighre agus léibheann",
+"Front door, locks and handle": "Doras tosaigh, glais agus hanla",
+"Stairs, banisters and handrail": "Staighre, balastair agus ráille láimhe",
+"Coat hooks or hall table": "Crúcaí cótaí nó bord halla",
+"Living room": "Seomra suí",
+"Sofa": "Tolg",
+"Armchair": "Cathaoir uilleach",
+"Coffee table": "Bord caife",
+"TV unit": "Aonad teilifíse",
+"Shelves": "Seilfeanna",
+"Fireplace or stove": "Teallach nó sorn",
+"Kitchen": "Cistin",
+"Blinds": "Dallóga",
+"Worktops": "Barraí oibre",
+"Cupboards and drawers": "Cófraí agus tarraiceáin",
+"Sink and taps": "Doirteal agus sconnaí",
+"Hob": "Barr cócaireachta",
+"Oven": "Oigheann",
+"Cooker hood or extractor fan": "Cochall cócaireachta nó gaothrán eastósctha",
+"Fridge and freezer": "Cuisneoir agus reoiteoir",
+"Washing machine": "Meaisín níocháin",
+"Dishwasher": "Miasniteoir",
+"Microwave": "Micreathonnán",
+"Kettle and toaster": "Citeal agus tóstaer",
+"Table and chairs": "Bord agus cathaoireacha",
+"Pots, pans and cutlery": "Potaí, friochtáin agus sceanra",
+"Dining room": "Seomra bia",
+"Table": "Bord",
+"Chairs": "Cathaoireacha",
+"Sideboard": "Taobhchlár",
+"Bedroom": "Seomra leapa",
+"Bed frame": "Fráma leapa",
+"Mattress": "Tocht",
+"Wardrobe": "Vardrús",
+"Chest of drawers": "Cófra tarraiceán",
+"Bedside table": "Bord cois leapa",
+"Desk and chair": "Deasc agus cathaoir",
+"Bathroom": "Seomra folctha",
+"Floor": "Urlár",
+"Window": "Fuinneog",
+"Bath": "Folcadán",
+"Shower and shower head": "Cithfholcadán agus ceann cithfholcadáin",
+"Shower screen or curtain": "Scáileán nó cuirtín cithfholcadáin",
+"Toilet and seat": "Leithreas agus suíochán",
+"Wash basin and taps": "Báisín níocháin agus sconnaí",
+"Mirror or cabinet": "Scáthán nó caibinéad",
+"Tiles and grouting": "Tíleanna agus grútáil",
+"Extractor fan": "Gaothrán eastósctha",
+"Towel rail or heater": "Ráille tuáillí nó téitheoir",
+"En-suite": "Seomra folctha en-suite",
+"Utility room": "Seomra áise",
+"Boiler": "Coire",
+"Tumble dryer": "Triomadóir rothlach",
+"Outside": "Lasmuigh",
+"Front garden": "Gairdín tosaigh",
+"Back garden": "Gairdín cúil",
+"Fences, walls and gates": "Fálta, ballaí agus geataí",
+"Paths and driveway": "Cosáin agus cabhsa",
+"Bins": "Boscaí bruscair",
+"Outside lights": "Soilse lasmuigh",
+"Gutters and downpipes": "Gáitéir agus píopaí anuas",
+"Windows from outside": "Fuinneoga ón taobh amuigh",
+"Shed": "Bothán",
+"Garden furniture": "Troscán gairdín",
+"Other room": "Seomra eile",
+"Good": "Maith",
+"Fair": "Measartha",
+"Poor": "Lag",
+"Damaged": "Damáistithe",
+"Not there": "Níl sé ann",
+"Clean": "Glan",
+"Needs cleaning": "Le glanadh",
+"Smoke alarms": "Aláraim deataigh",
+"Heat alarm in the kitchen": "Aláram teasa sa chistin",
+"Carbon monoxide alarm": "Aláram aonocsaíde charbóin",
+"Fire blanket": "Pluid dóiteáin",
+"Fire evacuation plan (apartments)": "Plean aslonnaithe dóiteáin (árasáin)",
+"Heating": "Téamh",
+"Hot water": "Uisce te",
+"Works (tested)": "Ag obair (tástáilte)",
+"There, not tested": "Ann, gan tástáil",
+"Not working": "Gan a bheith ag obair",
+"Electricity": "Leictreachas",
+"MPRN (11 digits, starts with 10)": "MPRN (11 dhigit, tosaíonn le 10)",
+"There is an electricity meter": "Tá méadar leictreachais ann",
+"Gas": "Gás",
+"GPRN (7 digits)": "GPRN (7 ndigit)",
+"There is a gas meter": "Tá méadar gáis ann",
+"Oil tank": "Umar ola",
+"There is an oil tank": "Tá umar ola ann",
+"Other meter": "Méadar eile",
+"Another meter": "Méadar eile",
+"Front door": "Doras tosaigh",
+"Back door": "Doras cúil",
+"Window keys": "Eochracha fuinneoige",
+"Post box": "Bosca poist",
+"Fob or clicker": "Fob nó cliceálaí",
+"Safety": "Sábháilteacht",
+"Clean and working, with no marks you would notice.": "Glan agus ag obair, gan aon mharc a thabharfá faoi deara.",
+"Working, with light wear: small marks, scuffs or fading.": "Ag obair, le caitheamh beag: marcanna beaga, scríobaí nó tréigean datha.",
+"Worn, stained, loose or only partly working.": "Caite, smálaithe, scaoilte nó gan a bheith ag obair ach i bpáirt.",
+"Broken, cracked, burnt, torn, holed or not working.": "Briste, scoilte, dóite, stróicthe, poll ann nó gan a bheith ag obair.",
+"The item isn’t in the property, or doesn’t apply.": "Níl an mhír sa mhaoin, nó ní bhaineann sí le hábhar.",
+"No change": "Gan athrú",
+"Worse than at move-in": "Níos measa ná ag aistriú isteach",
+"Better than at move-in": "Níos fearr ná ag aistriú isteach",
+"Not there now": "Níl sé ann anois",
+"Not in the move-in report": "Níl sé sa tuarascáil aistrithe isteach",
+"No condition at move-in": "Gan riocht ag aistriú isteach",
+"Not checked yet": "Gan seiceáil fós"
+};
+
+
+/* ================= the screens ================= */
+let R = null;                       // the report being edited
+const ui = {view:'home', step:'details', room:null};
+const view = $('#view');
+let saveT = null;
+function touch(){ if(!R) return; R.upd = nowIso(); clearTimeout(saveT); saveT = setTimeout(()=>{ DB.put('reports', R).catch(()=>{}); }, 300); }
+function saveNow(){ if(!R) return Promise.resolve(); clearTimeout(saveT); return DB.put('reports', R).catch(()=>{}); }
+addEventListener('pagehide', saveNow);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') saveNow(); });
+function storedUnlocks(){ try{ return JSON.parse(localStorage.getItem('nv-unlocks') || '{}') || {}; }catch(e){ return {}; } }
+function rememberUnlock(u){ try{ const m = storedUnlocks(); m[u.tid] = u; localStorage.setItem('nv-unlocks', JSON.stringify(m)); }catch(e){} }
+
+function kindLabel(r){ return r.kind === 'out' ? L('Move-out report') : L('Move-in report'); }
+function savedCard(r){
+  const p = allProgress(r);
+  return `<div class="roomrow"><div style="min-width:0"><div class="topline"><span class="badge">${esc(kindLabel(r))}</span>${isUnlocked(r) ? `<span class="badge paid">${L('Full version')}</span>` : ''}</div>
+    <b style="display:block;overflow-wrap:anywhere">${esc((r.prop.addr || '').split('\n')[0] || L('No address yet'))}</b>
+    <span class="meta">${esc(fmtDay(r.insp.date))} · ${L('{d} of {n} items checked', {d:p[0], n:p[1]})}</span></div>
+    <div style="display:flex;flex-direction:column;gap:.3rem;align-items:flex-end"><button class="btn quiet" data-act="open" data-id="${esc(r.id)}">${L('Open')}</button><button class="linkbtn danger" data-act="del-report" data-id="${esc(r.id)}">${L('Delete')}</button></div></div>`;
+}
+async function renderHome(){
+  await saveNow(); R = null; ui.view = 'home'; ui.room = null;
+  let reps = []; try{ reps = (await DB.all('reports')).sort((a, b) => (b.upd || '').localeCompare(a.upd || '')); }catch(e){}
+  const dbok = await DB.ok();
+  view.innerHTML = `
+  <span class="kicker">${L('MOVE-IN AND MOVE-OUT REPORT')}</span>
+  <h1>${L('Protect your deposit with a proper record')}</h1>
+  <p class="sub">${L('Go room by room on your phone, rate the condition of everything, take photos and get a dated report that both sides can sign. The RTB recommends a signed and dated inventory with photos at the start of every tenancy.')}</p>
+  ${dbok ? '' : `<div class="note warn">${L('This browser won’t keep your report after you close the page. Download the PDF before you leave.')}</div>`}
+  <div class="btnrow"><button class="btn primary" data-act="new-in">${L('Start a move-in report')}</button><button class="btn line" data-act="new-out">${L('Start a move-out report')}</button></div>
+  <div class="btnrow"><button class="btn quiet" data-act="open-pdf">${L('Open a report PDF made with Nuvia')}</button></div>
+  <input type="file" id="pdfIn" accept="application/pdf,.pdf" class="hidden" tabindex="-1" aria-hidden="true">
+  <p class="status" id="homeMsg" role="status"></p>
+  ${reps.length ? `<h2 style="margin-top:1.2rem">${L('Your reports on this device')}</h2><div class="saved">${reps.map(savedCard).join('')}</div>` : ''}
+  <h2 style="margin-top:1.8rem">${L('Free, or the full version')}</h2>
+  <div class="plan">
+    <div class="card"><h3>${L('Free')}</h3><p class="price">€0</p><ul>
+      <li>${L('Room-by-room checklist with condition ratings and notes')}</li>
+      <li>${L('Meter readings, keys and alarms')}</li>
+      <li>${L('A written PDF report to print and sign with a pen')}</li>
+      <li>${L('Saved on this device and works without internet')}</li></ul></div>
+    <div class="card" style="border-color:var(--accent)"><h3>${L('Full version')}</h3><p class="price">${esc(PAY.price)} <span class="small" style="font-weight:400">${L('per tenancy')}</span></p><ul>
+      <li>${L('Your photos in the PDF, numbered, with the time each one was taken and a fingerprint that shows it hasn’t been changed')}</li>
+      <li>${L('Both sides sign on the screen')}</li>
+      <li>${L('The move-out report is compared with the move-in report, with every change highlighted and the photos side by side')}</li>
+      <li>${L('One payment covers the move-in and the move-out report for the same tenancy')}</li></ul></div>
+  </div>
+  <details class="info"><summary>${L('Why a move-in report matters')}</summary><div>
+    <p>${L('Arguments about deposits are one of the most common reasons people go to the RTB. In the last three months of 2024, deposit retention was in about one in five of all dispute cases.')}</p>
+    <p>${L('At the end of a tenancy, the landlord has to show why any part of the deposit is kept. A dated record of how the home looked on day one helps both sides: the tenant can show a mark was already there, and the landlord can show it wasn’t.')}</p>
+    <p class="small">${L('Source:')} <a href="https://rtb.ie/images/uploads/old/general/RTB_Disputes_Summary_2024_Q4_Quarterly.pdf" target="_blank" rel="noopener">RTB Disputes Summary, Q4 2024</a></p></div></details>
+  <details class="info"><summary>${L('Good to know about deposits')}</summary><div><ul>
+    <li>${L('A landlord can’t ask for a deposit of more than one month’s rent.')}</li>
+    <li>${L('The deposit has to be returned as soon as possible when the tenancy ends, unless the landlord has a legal reason to keep some of it. It doesn’t have to be on the day you move out, because the landlord may need to inspect the home first.')}</li>
+    <li>${L('A landlord can deduct rent that is owed, bills the tenant is responsible for under the tenancy agreement, the cost of damage beyond normal wear and tear, or an amount for not giving proper notice.')}</li>
+    <li>${L('Normal wear and tear depends on how long the tenancy lasted and how many people lived there. A landlord can’t pass on the cost of upgrading the home.')}</li>
+    <li>${L('The RTB recommends an inspection 3 to 4 weeks before the tenancy ends, so the tenant has time to fix anything beyond normal wear and tear.')}</li>
+    <li>${L('If you can’t agree, either side can apply to the RTB for dispute resolution.')}</li></ul>
+    <p class="small">${L('Sources:')} <a href="https://www.rtb.ie/renting/rights-responsibilities/security-deposits/" target="_blank" rel="noopener">RTB: Security deposits</a> · <a href="https://rtb.ie/during-a-tenancy/wear-and-tear" target="_blank" rel="noopener">RTB: Wear and tear</a>. ${L('This is information, not legal advice.')}</p></div></details>
+  <details class="info"><summary>${L('Your report stays on your phone')}</summary><div>
+    <p>${L('Nothing you type, photograph or sign is sent to Nuvia. It is kept in this browser on this device until you delete it. There’s no account and no sign-up.')}</p>
+    <p>${L('The PDF you download is yours to keep and share. If you change phone, open the PDF here again and carry on.')}</p></div></details>
+  <details class="info"><summary>${L('For landlords and letting agents')}</summary><div>
+    <p>${L('The report is neutral. It records what both sides saw on the day, in the same words, and it can be signed by both. It works just as well for a landlord with one property as for a tenant.')}</p></div></details>`;
+}
+
+function stepNav(){
+  return `<nav class="steps" aria-label="${L('Report steps')}">${STEPS.map((s, i) => `<button type="button" data-act="step" data-step="${s[0]}"${ui.step === s[0] ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span>${L(s[1])}</button>`).join('')}</nav>`;
+}
+function renderEdit(focusTop){
+  ui.view = 'edit';
+  const title = (R.prop.addr || '').split('\n')[0] || L('New report');
+  let body = '';
+  switch(ui.step){
+    case 'details': body = stepDetails(); break;
+    case 'rooms': body = ui.room ? stepRoom() : stepRooms(); break;
+    case 'meters': body = stepMeters(); break;
+    case 'safety': body = stepSafety(); break;
+    case 'sign': body = stepSign(); break;
+    default: body = stepDownload();
+  }
+  view.innerHTML = `<div class="btnrow" style="margin-top:0"><button class="btn quiet" data-act="home">← ${L('All reports')}</button></div>
+    <div class="topline"><span class="badge">${esc(kindLabel(R))}</span>${isUnlocked(R) ? `<span class="badge paid">${L('Full version')}</span>` : ''}</div>
+    <h1 style="font-size:1.6rem;max-width:none;margin:.3rem 0 .8rem;overflow-wrap:anywhere">${esc(title)}</h1>
+    ${stepNav()}<div id="stepBody">${body}</div>`;
+  hydrateThumbs(view);
+  if(ui.step === 'sign') initPads();
+  if(focusTop){ window.scrollTo(0, 0); const h = $('#stepBody h2'); if(h){ h.setAttribute('tabindex', '-1'); h.focus({preventScroll:true}); } }
+}
+function navRow(prev, next){
+  return `<div class="navrow">${prev ? `<button class="btn line" data-act="step" data-step="${prev}">← ${L(STEPS.find(s => s[0] === prev)[1])}</button>` : '<span></span>'}${next ? `<button class="btn primary" data-act="step" data-step="${next}">${L(STEPS.find(s => s[0] === next)[1])} →</button>` : ''}</div>`;
+}
+function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`; }
+function inp(path, label, val, type, extra){
+  const id = 'f_' + path.replace(/\W/g, '_');
+  return `<div class="field"><label class="f" for="${id}">${label}</label><input type="${type || 'text'}" id="${id}" data-p="${path}" value="${esc(val)}"${extra || ''}></div>`;
+}
+function stepDetails(){
+  const p = R.prop, t = R.ten, out = R.kind === 'out';
+  const baseNote = out ? (R.base
+    ? `<div class="note good">${L('This move-out report is compared with the move-in report from {d}.', {d:esc(fmtDay(R.base.date))})}</div>`
+    : `<div class="note">${L('No move-in report is linked. You can still make a move-out report on its own, or link one now.')}<div class="btnrow"><button class="btn quiet" data-act="link-base">${L('Link a move-in report')}</button></div></div>`) : '';
+  return `<h2>${L('Details')}</h2>${baseNote}
+  <div class="field"><label class="f" for="f_addr">${L('Address of the property')}</label><textarea id="f_addr" data-p="prop.addr" rows="2" autocomplete="street-address">${esc(p.addr)}</textarea></div>
+  <div class="grid2">${inp('prop.eir', L('Eircode'), p.eir, 'text', ' autocomplete="postal-code" maxlength="8" style="text-transform:uppercase"')}
+    ${inp('insp.date', out ? L('Date of the move-out inspection') : L('Date of the move-in inspection'), R.insp.date, 'date')}</div>
+  <p class="status err" id="eirMsg"></p>
+  <div class="grid2">
+    <div class="field"><label class="f" for="f_type">${L('Type of home')}</label><select id="f_type" data-p="prop.type">${opt('', L('Choose…'), p.type)}${opt('house', L('House'), p.type)}${opt('apt', L('Apartment or flat'), p.type)}${opt('room', L('Room in a shared home'), p.type)}${opt('other', L('Other'), p.type)}</select></div>
+    <div class="field"><label class="f" for="f_furn">${L('Furnished?')}</label><select id="f_furn" data-p="prop.furn">${opt('', L('Choose…'), p.furn)}${opt('furn', L('Furnished'), p.furn)}${opt('part', L('Part furnished'), p.furn)}${opt('unf', L('Unfurnished'), p.furn)}</select></div>
+  </div>
+  ${R.rooms.length ? `<p class="small">${L('The rooms are set up. You can add, rename or remove rooms in the Rooms step.')}</p>` : `<div class="grid2">${inp('prop.beds', L('Bedrooms'), p.beds, 'number', ' min="0" max="8" inputmode="numeric"')}${inp('prop.baths', L('Bathrooms'), p.baths, 'number', ' min="0" max="5" inputmode="numeric"')}</div>`}
+  <div class="field"><label class="f" for="f_who">${L('Who is at the inspection?')}</label><select id="f_who" data-p="insp.who">${opt('', L('Choose…'), R.insp.who)}${opt('both', L('Landlord or agent and tenant together'), R.insp.who)}${opt('tenant', L('Only the tenant'), R.insp.who)}${opt('landlord', L('Only the landlord or agent'), R.insp.who)}</select></div>
+  <h3 style="margin-top:1rem">${L('People')}</h3>
+  <div class="grid2"><div class="field"><label class="f" for="f_llrole">${L('Landlord or letting agent?')}</label><select id="f_llrole" data-p="ll.role">${opt('landlord', L('Landlord'), R.ll.role)}${opt('agent', L('Letting agent'), R.ll.role)}</select></div>
+    ${inp('ll.name', L('Their name'), R.ll.name, 'text', ' autocomplete="off"')}</div>
+  ${R.tens.map((n, i) => `<div class="field"><label class="f" for="f_ten${i}">${L('Tenant {n}', {n:i + 1})}</label><div style="display:flex;gap:.5rem"><input type="text" id="f_ten${i}" data-ten="${i}" value="${esc(n)}" autocomplete="off">${R.tens.length > 1 ? `<button class="btn quiet" data-act="del-tenant" data-i="${i}" aria-label="${L('Remove tenant {n}', {n:i + 1})}">✕</button>` : ''}</div></div>`).join('')}
+  ${R.tens.length < 6 ? `<button class="linkbtn" data-act="add-tenant">+ ${L('Add another tenant')}</button>` : ''}
+  <h3 style="margin-top:1rem">${L('The tenancy')}</h3>
+  <div class="grid2">${out ? inp('ten.end', L('Date the tenancy ends'), t.end, 'date') : inp('ten.start', L('Date the tenancy starts'), t.start, 'date')}
+    ${inp('ten.rtb', L('RTB registration number (if you have it)'), t.rtb, 'text', ' autocomplete="off"')}
+    ${inp('ten.rent', L('Monthly rent (€)'), t.rent, 'number', ' min="0" step="1" inputmode="decimal"')}
+    ${inp('ten.dep', L('Deposit paid (€)'), t.dep, 'number', ' min="0" step="1" inputmode="decimal"')}</div>
+  <p class="status" id="depMsg">${depNote()}</p>
+  ${R.rooms.length ? '' : `<div class="btnrow"><button class="btn primary" data-act="setup-rooms">${L('Set up the rooms')}</button></div>`}
+  ${R.rooms.length ? navRow(null, 'rooms') : ''}`;
+}
+function depNote(){
+  const rent = parseFloat(R.ten.rent), dep = parseFloat(R.ten.dep);
+  return rent > 0 && dep > rent ? L('The RTB says a landlord can’t ask for a deposit of more than one month’s rent.') : '';
+}
+function eirOk(v){ v = (v || '').toUpperCase().replace(/\s+/g, ''); return !v || /^([AC-FHKNPRTV-Y]\d{2}|D6W)[0-9AC-FHKNPRTV-Y]{4}$/.test(v); }
+
+function legendHtml(){
+  return `<details class="info"><summary>${L('What the ratings mean')}</summary><div class="legend">${CONDS.map(c => `<div><b>${L(c[1])}:</b> ${L(CMEAN[c[0]])}</div>`).join('')}<p class="small" style="margin:.4rem 0 0">${L('Write down anything specific in the notes: where the mark is, how big, how many. Specific notes are much stronger evidence than a rating on its own.')}</p></div></details>`;
+}
+function stepRooms(){
+  const [d, n] = allProgress(R);
+  return `<h2>${L('Rooms')}</h2><p class="small">${L('{d} of {n} items checked', {d, n})} · ${L('{p} photos', {p:photoCount(R)})}</p>
+  ${R.rooms.length ? '' : `<div class="note">${L('No rooms yet. Fill in the type of home on the Details step and set up the rooms, or add rooms one by one below.')}</div>`}
+  <div class="rooms">${R.rooms.map(r => { const [a, b] = roomProgress(r); const pc = b ? Math.round(a / b * 100) : 0;
+    return `<div class="roomrow"><div style="min-width:0"><b>${esc(roomName(r))}</b><div class="meta">${L('{d} of {n} items checked', {d:a, n:b})}</div><div class="prog" aria-hidden="true"><i style="width:${pc}%"></i></div></div>
+    <button class="btn quiet" data-act="room" data-id="${r.id}" aria-label="${esc(L('Open {r}', {r:roomName(r)}))}">${a === b && b ? L('Check again') : L('Open')}</button></div>`; }).join('')}</div>
+  <h3 style="margin-top:1.2rem">${L('Add a room')}</h3>
+  <div class="grid2"><div class="field"><label class="f" for="addRoomType">${L('Type of room')}</label><select id="addRoomType">${ROOM_ORDER.map(k => opt(k, L(ROOMS[k].k), 'bed')).join('')}</select></div>
+  <div class="field"><label class="f" for="addRoomName">${L('Name (optional)')}</label><input type="text" id="addRoomName" placeholder="${esc(L('For example: Box room'))}"></div></div>
+  <button class="btn quiet" data-act="add-room">+ ${L('Add room')}</button>
+  ${navRow('details', 'meters')}`;
+}
+function condChips(name, cur, attrs){
+  return `<div class="chips">${CONDS.map(c => `<label><input type="radio" class="c-${c[0]}" name="${name}" value="${c[0]}"${cur === c[0] ? ' checked' : ''} ${attrs}><span>${L(c[1])}</span></label>`).join('')}</div>`;
+}
+function photoTarget(t){ return 'ph_' + t.replace(/[^a-z0-9]/gi, '_'); }
+function phrow(target, ph){
+  return `<div class="phrow" id="${photoTarget(target)}">${ph.map(pid => `<button type="button" class="thumb" data-act="photo" data-pid="${pid}" data-t="${target}" aria-label="${esc(L('View photo'))}"><img data-pid="${pid}" alt=""></button>`).join('')}
+    <button type="button" class="btn quiet" data-act="cam" data-t="${target}">📷 ${L('Take photo')}</button><button type="button" class="btn quiet" data-act="lib" data-t="${target}">${L('Add from photos')}</button><span class="status" aria-live="polite"></span></div>`;
+}
+function wasLine(it){
+  if(R.kind !== 'out' || !R.base) return '';
+  const b = baseItem(R, it);
+  if(!b) return `<div class="was">${L('Not in the move-in report.')}</div>`;
+  const th = (b.ph || []).map(pid => R.base.thumbs && R.base.thumbs[pid] ? `<img src="${R.base.thumbs[pid]}" alt="${esc(L('Move-in photo'))}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;margin:.3rem .3rem 0 0">` : '').join('');
+  const ch = compare(b, it);
+  return `<div class="was"><b>${L('At move-in:')}</b> ${esc(condLabel(b.c) || L('Not rated'))}${b.cl ? ', ' + esc(cleanLabel(b.cl)).toLowerCase() : ''}${b.note ? ` — “${esc(b.note)}”` : ''}${th ? `<div>${th}</div>` : ''}
+    <div class="chg ${ch}" data-chg="${it.id}">${it.c ? esc(L(CHG[ch])) : ''}</div></div>`;
+}
+function stepRoom(){
+  const r = R.rooms.find(x => x.id === ui.room); if(!r){ ui.room = null; return stepRooms(); }
+  const i = R.rooms.indexOf(r), prev = R.rooms[i - 1], next = R.rooms[i + 1];
+  return `<div class="btnrow" style="margin-top:0"><button class="btn quiet" data-act="rooms-back">← ${L('All rooms')}</button></div>
+  <h2>${esc(roomName(r))}</h2>
+  <div class="btnrow" style="margin-top:0"><button class="linkbtn" data-act="ren-room" data-id="${r.id}">${L('Rename room')}</button><button class="linkbtn danger" data-act="del-room" data-id="${r.id}">${L('Remove room')}</button></div>
+  ${legendHtml()}
+  ${r.items.map(it => `<fieldset class="item" id="it_${it.id}"><legend>${esc(itemName(it))}</legend>
+    ${wasLine(it)}
+    <div class="row"><span class="lab" id="cl_${it.id}">${L('Condition')}</span>${condChips('c_' + it.id, it.c, `data-it="${r.id}:${it.id}" data-f="c" aria-describedby="cl_${it.id}"`)}</div>
+    <div class="row"><span class="lab">${L('Cleanliness')}</span><div class="chips">${CLEAN.map(c => `<label><input type="radio" name="cl_${it.id}" value="${c[0]}"${it.cl === c[0] ? ' checked' : ''} data-it="${r.id}:${it.id}" data-f="cl"><span>${L(c[1])}</span></label>`).join('')}</div></div>
+    <div class="row"><label class="lab" for="n_${it.id}">${L('Notes')}</label><textarea id="n_${it.id}" rows="2" data-it="${r.id}:${it.id}" data-f="note" placeholder="${esc(L('For example: two small scuffs left of the door, about 3 cm'))}">${esc(it.note)}</textarea></div>
+    ${phrow('item:' + r.id + ':' + it.id, it.ph)}
+    <button class="linkbtn danger" data-act="del-item" data-room="${r.id}" data-item="${it.id}">${L('Remove this item')}</button>
+  </fieldset>`).join('')}
+  <div class="card"><h3>${L('Add an item')}</h3><div style="display:flex;gap:.5rem"><label class="srh" for="addItem">${L('Name of the item')}</label><input type="text" id="addItem" placeholder="${esc(L('For example: Bookshelf'))}"><button class="btn quiet" data-act="add-item" data-room="${r.id}">${L('Add')}</button></div></div>
+  <div class="card"><h3>${L('The room as a whole')}</h3><label class="lab" for="rn_${r.id}">${L('Notes about the room')}</label><textarea id="rn_${r.id}" data-rm="${r.id}" data-f="note" rows="2">${esc(r.note)}</textarea>
+    <p class="small" style="margin:.6rem 0 .2rem">${L('Wide photos of the whole room, from each corner, are a good idea.')}</p>${phrow('room:' + r.id, r.ph)}</div>
+  ${r.items.some(x => !x.c) ? `<div class="btnrow"><button class="btn quiet" data-act="rest-good" data-id="${r.id}">${L('Mark the items I haven’t rated as Good')}</button></div>` : ''}
+  <div class="navrow">${prev ? `<button class="btn line" data-act="room" data-id="${prev.id}">← ${esc(roomName(prev))}</button>` : `<button class="btn line" data-act="rooms-back">← ${L('All rooms')}</button>`}
+  ${next ? `<button class="btn primary" data-act="room" data-id="${next.id}">${esc(roomName(next))} →</button>` : `<button class="btn primary" data-act="step" data-step="meters">${L('Meters and keys')} →</button>`}</div>`;
+}
+function stepMeters(){
+  const out = R.kind === 'out', bm = R.base && R.base.meters, bk = R.base ? R.base.keys : null;
+  return `<h2>${L('Meters and keys')}</h2>
+  <div class="card">${METERS.map(([k, name, hint, onLabel]) => { const m = R.meters[k];
+    const was = out && bm && bm[k] && bm[k].on && bm[k].read ? `<div class="was"><b>${L('At move-in:')}</b> ${esc(bm[k].read)}</div>` : '';
+    return `<div class="meter"><label class="check"><input type="checkbox" data-m="${k}" data-f="on"${m.on ? ' checked' : ''}><span><b>${L(onLabel)}</b></span></label>
+    ${m.on ? `${was}<div class="grid2">${k === 'other' ? `<div class="field"><label class="f" for="mt_${k}_l">${L('What it measures')}</label><input type="text" id="mt_${k}_l" data-m="${k}" data-f="label" value="${esc(m.label)}"></div>` : ''}
+      ${hint ? `<div class="field"><label class="f" for="mt_${k}_n">${L(hint)}</label><input type="text" id="mt_${k}_n" data-m="${k}" data-f="num" value="${esc(m.num)}" inputmode="numeric" autocomplete="off"></div>` : ''}
+      <div class="field"><label class="f" for="mt_${k}_r">${k === 'oil' ? L('Level (for example: about half full)') : L('Reading')}</label><input type="text" id="mt_${k}_r" data-m="${k}" data-f="read" value="${esc(m.read)}"${k === 'oil' ? '' : ' inputmode="decimal"'}></div></div>
+      <p class="status err" id="mtMsg_${k}"></p>${phrow('meter:' + k, m.ph)}` : ''}</div>`; }).join('')}
+    <p class="small" style="margin:.8rem 0 0">${L('A clear photo of each meter, with the numbers readable, is the best proof of the reading.')}</p></div>
+  <div class="card keys"><h3>${out ? L('Keys handed back') : L('Keys handed over')}</h3>
+    ${R.keys.map(k => { const b = bk && k.from ? bk.find(x => x.id === k.from) : null;
+      return `<div class="krow"><div><label class="f" for="kn_${k.id}">${L('Key')}</label><input type="text" id="kn_${k.id}" data-key="${k.id}" data-f="n" value="${esc(keyName(k))}"></div>
+      <div><label class="f" for="kc_${k.id}">${L('How many')}${b && b.count !== '' ? ` <span class="small">(${L('in: {n}', {n:esc(b.count)})})</span>` : ''}</label><input type="number" id="kc_${k.id}" data-key="${k.id}" data-f="count" min="0" max="50" inputmode="numeric" value="${esc(k.count)}"></div>
+      <button class="btn quiet" data-act="del-key" data-id="${k.id}" aria-label="${esc(L('Remove {k}', {k:keyName(k)}))}">✕</button></div>`; }).join('')}
+    <button class="linkbtn" data-act="add-key">+ ${L('Add another key')}</button></div>
+  ${navRow('rooms', 'safety')}`;
+}
+function stepSafety(){
+  const bs = R.kind === 'out' && R.base ? R.base.safety : null;
+  return `<h2>${L('Safety and services')}</h2>
+  <div class="note">${L('This is a record of what you saw on the day. It isn’t a safety inspection. Rented homes have to meet minimum standards, including fire safety.')} <a href="https://www.rtb.ie/images/uploads/general/Minimum_Standards_and_Fire_Safety_Leaflet_v3_2021_Final.pdf" target="_blank" rel="noopener">${L('RTB leaflet on minimum standards')}</a></div>
+  ${SAFETY.map(([k, name]) => { const s = R.safety[k];
+    return `<fieldset class="item"><legend>${L(name)}</legend>
+    ${bs && bs[k] && bs[k].st ? `<div class="was"><b>${L('At move-in:')}</b> ${esc(safeLabel(bs[k].st))}</div>` : ''}
+    <div class="chips">${SAFE_ST.map(c => `<label><input type="radio" name="sf_${k}" value="${c[0]}"${s.st === c[0] ? ' checked' : ''} data-s="${k}" data-f="st"><span>${L(c[1])}</span></label>`).join('')}</div>
+    <div class="row" style="margin-top:.6rem"><label class="lab" for="sn_${k}">${L('Notes')}</label><input type="text" id="sn_${k}" data-s="${k}" data-f="note" value="${esc(s.note)}"></div>
+    ${phrow('safety:' + k, s.ph)}</fieldset>`; }).join('')}
+  ${navRow('meters', 'sign')}`;
+}
+function signers(){
+  const list = [{key:'ll', role: R.ll.role === 'agent' ? L('Letting agent') : L('Landlord'), name:R.ll.name}];
+  R.tens.forEach((n, i) => list.push({key:'t' + i, role: R.tens.length > 1 ? L('Tenant {n}', {n:i + 1}) : L('Tenant'), name:n}));
+  return list;
+}
+function declText(){
+  return L('We agree that this report is a true record of the condition of the property and its contents on {d}, apart from anything written in the comments.', {d:fmtDay(R.insp.date)});
+}
+function stepSign(){
+  const un = isUnlocked(R);
+  return `<h2>${L('Sign')}</h2>
+  <div class="note"><b>${L('What you’re signing:')}</b> ${esc(declText())}</div>
+  <div class="field"><label class="f" for="f_comments">${L('Comments: anything either side disagrees with, or wants to add')}</label><textarea id="f_comments" data-p="comments" rows="3">${esc(R.comments)}</textarea></div>
+  ${un ? '' : `<div class="note warn">${L('Signing on the screen is part of the full version. With the free version, print the PDF and sign it with a pen. A signed paper copy is just as good.')}<div class="btnrow"><button class="btn primary" data-act="unlock">${L('Unlock the full version')} · ${esc(PAY.price)}</button></div></div>`}
+  ${signers().map(s => { const sig = R.sigs[s.key];
+    return `<div class="sigbox"><h3>${esc(s.role)}${s.name ? ': ' + esc(s.name) : ''}</h3>
+    ${!un ? `<p class="small">${L('Signs on the printed copy.')}</p>` :
+      sig ? `<img src="${sig.img}" alt="${esc(L('Signature of {n}', {n:s.name || s.role}))}"><p class="small">${L('Signed {t}', {t:esc(fmtStamp(sig.at))})}</p><button class="linkbtn" data-act="sig-redo" data-k="${s.key}">${L('Sign again')}</button>` :
+      `${s.name ? '' : `<p class="small err">${L('Add their name on the Details step first.')}</p>`}<canvas class="sigpad" data-k="${s.key}" aria-label="${esc(L('Signature box. Draw your signature with your finger.'))}" role="img"></canvas>
+       <div class="btnrow"><button class="btn quiet" data-act="sig-clear" data-k="${s.key}">${L('Clear')}</button><button class="btn dark" data-act="sig-save" data-k="${s.key}"${s.name ? '' : ' disabled'}>${L('Save signature')}</button></div>`}</div>`; }).join('')}
+  <p class="small">${L('If someone isn’t there to sign, give them a copy as soon as you can and ask them to add any comments in writing.')}</p>
+  ${navRow('safety', 'download')}`;
+}
+function checks(){
+  const out = [], [d, n] = allProgress(R);
+  if(!R.prop.addr.trim()) out.push(['warn', L('Add the address on the Details step.')]);
+  if(!R.insp.date) out.push(['warn', L('Add the date of the inspection.')]);
+  if(n === 0) out.push(['warn', L('There are no rooms yet.')]);
+  else if(d < n) out.push(['warn', L('{n} items haven’t been rated yet. They will show as “Not checked”.', {n:n - d})]);
+  else out.push(['ok', L('All {n} items are rated.', {n})]);
+  const ph = photoCount(R); out.push([ph ? 'ok' : 'warn', ph ? L('{p} photos', {p:ph}) : L('No photos yet.')]);
+  if(R.kind === 'out' && !R.base) out.push(['warn', L('No move-in report is linked, so there is nothing to compare with.')]);
+  return out;
+}
+function stepDownload(){
+  const un = isUnlocked(R), out = R.kind === 'out';
+  return `<h2>${L('Download')}</h2>
+  <ul class="sumlist">${checks().map(c => `<li class="${c[0] === 'warn' ? 'err' : ''}">${esc(c[1])}</li>`).join('')}</ul>
+  <div class="plan">
+    <div class="card"><h3>${L('Written report')}</h3><p class="small">${L('Free. Every room, rating and note, meters, keys and safety, with spaces to sign by hand.')}</p>
+      <button class="btn line" data-act="dl-free">${L('Download the written report')}</button></div>
+    <div class="card" style="border-color:var(--accent)"><h3>${L('Full report')}</h3>
+      ${un ? `<p class="small">${out && R.base ? L('With your photos, signatures and the comparison with the move-in report.') : L('With your photos, the time each was taken, their fingerprints and the signatures.')}</p>
+        <button class="btn primary" data-act="dl-full">${L('Download the full report')}</button>
+        <button class="linkbtn" data-act="save-conf">${L('Save your purchase confirmation')}</button>`
+      : `<p class="small">${L('Photos in the PDF, signing on the screen and the move-out comparison. {p} for this tenancy, move-in and move-out.', {p:esc(PAY.price)})}</p>
+        <button class="btn primary" data-act="unlock">${L('Unlock the full version')}</button>`}</div></div>
+  <p class="status" id="dlMsg" role="status"></p>
+  <div class="note">${out ? L('Give a copy to the other side and keep one yourself. If the deposit isn’t returned and you can’t agree, the RTB deals with deposit disputes.') : L('Give a copy to the other side and keep one yourself, for example with the tenancy agreement. When the tenancy ends, open this PDF here to start the move-out report.')}</div>
+  ${navRow('sign', null)}
+  <p style="margin-top:2rem"><button class="linkbtn danger" data-act="del-report" data-id="${R.id}">${L('Delete this report from this device')}</button></p>`;
+}
+
+
+/* ================= reacting to taps and typing ================= */
+function setPath(obj, path, val){ const ks = path.split('.'); let o = obj; for(let i = 0; i < ks.length - 1; i++) o = o[ks[i]]; o[ks[ks.length - 1]] = val; }
+function findItem(ref){ const [rid, iid] = ref.split(':'); const r = R.rooms.find(x => x.id === rid); return r ? [r, r.items.find(x => x.id === iid)] : [null, null]; }
+function onField(e){
+  const el = e.target; if(!R || !el.closest('#view')) return;
+  const v = el.type === 'checkbox' ? el.checked : el.value;
+  if(el.dataset.p){
+    setPath(R, el.dataset.p, el.dataset.p === 'prop.eir' ? v.toUpperCase() : v); touch();
+    if(el.dataset.p === 'ten.rent' || el.dataset.p === 'ten.dep'){ const m = $('#depMsg'); if(m) m.textContent = depNote(); }
+    if(el.dataset.p === 'prop.eir' && e.type === 'change'){ const m = $('#eirMsg'); if(m) m.textContent = eirOk(v) ? '' : L('That doesn’t look like an Eircode. It should look like A65 F4E2.'); }
+    return;
+  }
+  if(el.dataset.it){
+    const [, it] = findItem(el.dataset.it); if(!it) return;
+    it[el.dataset.f] = v; touch();
+    if(el.dataset.f === 'c'){ const c = $(`[data-chg="${it.id}"]`); if(c){ const ch = compare(baseItem(R, it), it); c.className = 'chg ' + ch; c.textContent = L(CHG[ch]); } }
+    return;
+  }
+  if(el.dataset.rm){ const r = R.rooms.find(x => x.id === el.dataset.rm); if(r){ r[el.dataset.f] = v; touch(); } return; }
+  if(el.dataset.ten != null){ R.tens[+el.dataset.ten] = v; touch(); return; }
+  if(el.dataset.key){ const k = R.keys.find(x => x.id === el.dataset.key); if(k){ if(el.dataset.f === 'n'){ k.n = v; } else k.count = v; touch(); } return; }
+  if(el.dataset.m){
+    const m = R.meters[el.dataset.m]; m[el.dataset.f] = v; touch();
+    if(el.dataset.f === 'on' && e.type === 'change') renderEdit();
+    if(el.dataset.f === 'num' && e.type === 'change'){ const msg = $('#mtMsg_' + el.dataset.m); const d = v.replace(/\s/g, '');
+      if(msg) msg.textContent = !d ? '' : el.dataset.m === 'elec' && !/^10\d{9}$/.test(d) ? L('An MPRN has 11 digits and starts with 10. Check the number on the meter or on a bill.') : el.dataset.m === 'gas' && !/^\d{7}$/.test(d) ? L('A GPRN has 7 digits. Check the number on a bill.') : ''; }
+    return;
+  }
+  if(el.dataset.s){ R.safety[el.dataset.s][el.dataset.f] = v; touch(); return; }
+}
+document.addEventListener('input', e => { if(e.target.type !== 'radio' && e.target.type !== 'checkbox') onField(e); });
+document.addEventListener('change', e => onField(e));
+
+function goStep(s){ ui.step = s; if(s !== 'rooms') ui.room = null; renderEdit(true); }
+async function openReport(id, step){
+  const r = await DB.get('reports', id); if(!r) return renderHome();
+  R = r; if(!R.unlock){ const u = storedUnlocks()[R.tid]; if(u){ R.unlock = u; touch(); } }
+  ui.step = step || (R.rooms.length ? 'rooms' : 'details'); ui.room = null; renderEdit(true);
+  try{ history.replaceState(null, '', location.pathname + '#' + R.id); }catch(e){}
+}
+async function newReport(kind){
+  R = blankReport(kind); await saveNow(); ui.step = 'details'; ui.room = null;
+  nvCount(kind === 'out' ? 'rep:start-out' : 'rep:start-in');
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  renderEdit(true); try{ history.replaceState(null, '', location.pathname + '#' + R.id); }catch(e){}
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const a = b.dataset.act;
+  try{
+    switch(a){
+      case 'home': await renderHome(); try{ history.replaceState(null, '', location.pathname); }catch(x){} window.scrollTo(0, 0); break;
+      case 'new-in': await newReport('in'); break;
+      case 'new-out': await chooseBase(true); break;
+      case 'open-pdf': { const f = $('#pdfIn') || pdfInput(); f.value = ''; f.click(); break; }
+      case 'open': await openReport(b.dataset.id); break;
+      case 'del-report': await askDelete(b.dataset.id); break;
+      case 'step': goStep(b.dataset.step); break;
+      case 'setup-rooms':
+        if(!R.prop.type){ say(L('Choose the type of home first.')); const t = $('#f_type'); if(t) t.focus(); break; }
+        setupRooms(R); touch(); goStep('rooms'); break;
+      case 'room': ui.room = b.dataset.id; renderEdit(true); break;
+      case 'rooms-back': ui.room = null; renderEdit(true); break;
+      case 'add-room': {
+        const t = $('#addRoomType').value, nm = $('#addRoomName').value.trim();
+        const same = R.rooms.filter(x => x.k === t && !x.n).length;
+        const r = makeRoom(t, 0, R.prop.furn === 'furn' || R.prop.furn === 'part'); if(nm) r.n = nm; else if(same && (t === 'bed' || t === 'bath')){ R.rooms.filter(x => x.k === t && !x.n).forEach((x, i) => { if(!x.num) x.num = i + 1; }); r.num = same + 1; }
+        R.rooms.push(r); touch(); ui.room = r.id; renderEdit(true); say(L('{r} added', {r:roomName(r)})); break; }
+      case 'ren-room': { const r = R.rooms.find(x => x.id === b.dataset.id); const nm = await askText(L('Rename room'), L('New name'), roomName(r)); if(nm){ r.n = nm; touch(); renderEdit(); } break; }
+      case 'del-room': { const r = R.rooms.find(x => x.id === b.dataset.id);
+        if(await askYes(L('Remove {r}?', {r:roomName(r)}), L('Its ratings, notes and photos will be deleted from this report.'), L('Remove room'))){
+          await dropPhotos(r.ph.concat(...r.items.map(i => i.ph))); R.rooms = R.rooms.filter(x => x !== r); ui.room = null; touch(); renderEdit(true); } break; }
+      case 'add-item': { const inpEl = $('#addItem'), nm = inpEl.value.trim(); if(!nm){ inpEl.focus(); break; }
+        const r = R.rooms.find(x => x.id === b.dataset.room); const it = {id:newId('i'), k:'', n:nm, c:'', cl:'', note:'', ph:[]}; r.items.push(it); touch(); renderEdit();
+        const f = $('#it_' + it.id); if(f){ f.scrollIntoView({block:'center'}); const first = f.querySelector('input'); if(first) first.focus({preventScroll:true}); } break; }
+      case 'del-item': { const r = R.rooms.find(x => x.id === b.dataset.room), it = r.items.find(x => x.id === b.dataset.item);
+        if(await askYes(L('Remove {i}?', {i:itemName(it)}), it.ph.length ? L('Its photos will be deleted too.') : '', L('Remove'))){ await dropPhotos(it.ph); r.items = r.items.filter(x => x !== it); touch(); renderEdit(); } break; }
+      case 'rest-good': { const r = R.rooms.find(x => x.id === b.dataset.id); const n = r.items.filter(x => !x.c).length;
+        if(await askYes(L('Mark {n} items as Good?', {n}), L('Only do this if you have actually looked at them.'), L('Mark as Good'))){ r.items.forEach(x => { if(!x.c) x.c = 'good'; }); touch(); renderEdit(); } break; }
+      case 'add-tenant': R.tens.push(''); touch(); renderEdit(); { const f = $('#f_ten' + (R.tens.length - 1)); if(f) f.focus(); } break;
+      case 'del-tenant': R.tens.splice(+b.dataset.i, 1); touch(); renderEdit(); break;
+      case 'add-key': R.keys.push({id:newId('k'), k:'', n:'', count:''}); touch(); renderEdit(); { const k = R.keys[R.keys.length - 1]; const f = $('#kn_' + k.id); if(f) f.focus(); } break;
+      case 'del-key': R.keys = R.keys.filter(x => x.id !== b.dataset.id); touch(); renderEdit(); break;
+      case 'cam': case 'lib': pickPhotos(b.dataset.t, a === 'cam', b); break;
+      case 'photo': showPhoto(b.dataset.pid, b.dataset.t); break;
+      case 'sig-clear': clearPad(b.dataset.k); break;
+      case 'sig-save': savePad(b.dataset.k); break;
+      case 'sig-redo': delete R.sigs[b.dataset.k]; touch(); renderEdit(); break;
+      case 'dl-free': await download(false, b); break;
+      case 'dl-full': await download(true, b); break;
+      case 'unlock': openUnlock(); break;
+      case 'use-code': await useCode(); break;
+      case 'pay': await payOnline(); break;
+      case 'save-conf': saveConfirmation(R); break;
+      case 'link-base': await chooseBase(false); break;
+      case 'pick-base': await useBase(b.dataset.id); break;
+      case 'base-pdf': { closeDlg(); const f = $('#pdfIn') || pdfInput(); f.value = ''; f.dataset.mode = 'base'; f.click(); break; }
+      case 'base-none': closeDlg(); await newReport('out'); break;
+      case 'imp-out': await importStartOut(); break;
+      case 'imp-open': await importOpen(); break;
+      case 'close-dlg': closeDlg(); break;
+      case 'lang': break;
+    }
+  }catch(err){ console.error(err); say(L('Something went wrong. Your report is saved. Try again.')); }
+});
+function pdfInput(){ const f = document.createElement('input'); f.type = 'file'; f.accept = 'application/pdf,.pdf'; f.id = 'pdfIn'; f.className = 'hidden'; document.body.appendChild(f); return f; }
+document.addEventListener('change', e => { if(e.target.id === 'pdfIn' && e.target.files && e.target.files[0]){ const mode = e.target.dataset.mode || ''; e.target.dataset.mode = ''; importPdf(e.target.files[0], mode); } });
+
+/* ---- dialogs ---- */
+const dlg = $('#dlg'), dlgBody = $('#dlgBody');
+let dlgReturn = null;
+function openDlg(html, labelId){
+  dlgReturn = document.activeElement; dlgBody.innerHTML = html;
+  dlg.setAttribute('aria-labelledby', labelId || 'dlgTitle');
+  if(typeof dlg.showModal === 'function'){ if(!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+  hydrateThumbs(dlgBody);
+  const f = dlgBody.querySelector('[autofocus]') || dlgBody.querySelector('h2'); if(f){ if(f.tagName === 'H2') f.setAttribute('tabindex', '-1'); f.focus(); }
+}
+function closeDlg(){ if(dlg.open){ if(typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); } }
+dlg.addEventListener('close', () => { dlgBody.innerHTML = ''; if(dlgReturn && document.contains(dlgReturn)) try{ dlgReturn.focus(); }catch(e){} });
+dlg.addEventListener('click', e => { if(e.target === dlg) closeDlg(); });
+const dlgHead = t => `<div class="dlgtop"><h2 id="dlgTitle">${esc(t)}</h2><button class="x" data-act="close-dlg" aria-label="${esc(L('Close'))}">×</button></div>`;
+function askYes(title, text, yes){
+  return new Promise(res => {
+    openDlg(`${dlgHead(title)}${text ? `<p>${esc(text)}</p>` : ''}<div class="btnrow"><button class="btn dark" id="dlgYes">${esc(yes)}</button><button class="btn quiet" id="dlgNo" autofocus>${L('Cancel')}</button></div>`);
+    let done = false; const fin = v => { if(done) return; done = true; closeDlg(); res(v); };
+    $('#dlgYes').onclick = () => fin(true); $('#dlgNo').onclick = () => fin(false);
+    dlg.addEventListener('close', () => fin(false), {once:true});
+  });
+}
+function askText(title, label, val){
+  return new Promise(res => {
+    openDlg(`${dlgHead(title)}<div class="field"><label class="f" for="dlgIn">${esc(label)}</label><input type="text" id="dlgIn" value="${esc(val)}" autofocus></div><div class="btnrow"><button class="btn dark" id="dlgYes">${L('Save')}</button><button class="btn quiet" id="dlgNo">${L('Cancel')}</button></div>`);
+    let done = false; const fin = v => { if(done) return; done = true; closeDlg(); res(v); };
+    $('#dlgYes').onclick = () => fin($('#dlgIn').value.trim()); $('#dlgNo').onclick = () => fin(null);
+    $('#dlgIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); fin($('#dlgIn').value.trim()); } });
+    dlg.addEventListener('close', () => fin(null), {once:true});
+  });
+}
+async function askDelete(id){
+  const r = id === (R && R.id) ? R : await DB.get('reports', id); if(!r) return;
+  if(!await askYes(L('Delete this report?'), L('It will be removed from this device, with its photos and signatures. Any PDF you downloaded is not affected. This can’t be undone.'), L('Delete'))) return;
+  const ps = await DB.byRid(r.id); for(const p of ps){ await DB.del('photos', p.id); if(thumbUrls.has(p.id)){ URL.revokeObjectURL(thumbUrls.get(p.id)); thumbUrls.delete(p.id); } }
+  await DB.del('reports', r.id); if(R && R.id === r.id) R = null; await renderHome(); say(L('Report deleted'));
+}
+
+/* ---- photos ---- */
+function targetList(t){
+  const p = t.split(':');
+  if(p[0] === 'item'){ const [, it] = findItem(p[1] + ':' + p[2]); return it ? it.ph : null; }
+  if(p[0] === 'room'){ const r = R.rooms.find(x => x.id === p[1]); return r ? r.ph : null; }
+  if(p[0] === 'meter') return R.meters[p[1]].ph;
+  if(p[0] === 'safety') return R.safety[p[1]].ph;
+  return null;
+}
+function refreshRow(t){
+  const row = document.getElementById(photoTarget(t)), list = targetList(t); if(!row || !list) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = phrow(t, list); row.replaceWith(tmp.firstElementChild); hydrateThumbs(view);
+}
+function pickPhotos(t, camera, btn){
+  const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
+  if(camera) f.setAttribute('capture', 'environment'); else f.multiple = true;
+  f.className = 'hidden'; document.body.appendChild(f);
+  f.addEventListener('change', async () => {
+    const files = Array.from(f.files || []); f.remove(); if(!files.length) return;
+    const row = document.getElementById(photoTarget(t)), st = row && row.querySelector('.status');
+    let added = 0, failed = 0;
+    for(const file of files){
+      if(st) st.textContent = L('Adding photo {a} of {n}…', {a:added + failed + 1, n:files.length});
+      try{
+        const p = await processPhoto(file, camera ? 'camera' : 'library');
+        const pid = newId('p'); await DB.put('photos', Object.assign({id:pid, rid:R.id}, p));
+        const list = targetList(t); list.push(pid); added++;
+      }catch(err){ failed++; }
+    }
+    touch(); await saveNow(); refreshRow(t);
+    const st2 = document.getElementById(photoTarget(t)); const s2 = st2 && st2.querySelector('.status');
+    const msg = failed ? L('{f} photo(s) couldn’t be read. Try taking the photo with the camera button instead.', {f:failed}) : L('{a} photo(s) added', {a:added});
+    if(s2) s2.textContent = msg; say(msg);
+  }, {once:true});
+  f.click();
+}
+async function dropPhotos(list){ for(const pid of list){ try{ await DB.del('photos', pid); }catch(e){} if(thumbUrls.has(pid)){ URL.revokeObjectURL(thumbUrls.get(pid)); thumbUrls.delete(pid); } } }
+async function showPhoto(pid, t){
+  const p = await DB.get('photos', pid); if(!p) return;
+  const u = URL.createObjectURL(p.blob);
+  const when = p.taken ? (p.tsrc === 'exif' ? L('Taken {t} (from the photo)', {t:fmtLocal(p.taken)}) : L('File date {t}', {t:fmtLocal(p.taken)})) : L('No date in the photo');
+  openDlg(`${dlgHead(L('Photo'))}<img class="photo-full" src="${u}" alt="">
+    <p class="small">${esc(when)}<br>${esc(L('Added to the report {t}', {t:fmtStamp(p.added)}))}<br>${L('Fingerprint')}: <span class="mono" style="font-size:.8rem;overflow-wrap:anywhere">${esc(p.sha)}</span>${p.low ? '<br>' + esc(L('Small copy from a PDF')) : ''}</p>
+    <div class="btnrow"><button class="btn quiet" id="phDel">${L('Delete photo')}</button><button class="btn dark" data-act="close-dlg" autofocus>${L('Done')}</button></div>`);
+  dlg.addEventListener('close', () => URL.revokeObjectURL(u), {once:true});
+  $('#phDel').onclick = async () => { const list = targetList(t); if(list){ const i = list.indexOf(pid); if(i >= 0) list.splice(i, 1); } await dropPhotos([pid]); touch(); closeDlg(); refreshRow(t); say(L('Photo deleted')); };
+}
+
+/* ---- signatures ---- */
+function initPads(){
+  $$('canvas.sigpad').forEach(c => {
+    const ratio = Math.max(1, window.devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * ratio); c.height = Math.round(h * ratio);
+    const x = c.getContext('2d'); x.scale(ratio, ratio); x.lineWidth = 2.4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#1B2559';
+    let down = false, last = null;
+    const pt = ev => { const r = c.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+    c.addEventListener('pointerdown', ev => { down = true; last = pt(ev); c.setPointerCapture(ev.pointerId); x.beginPath(); x.arc(last[0], last[1], 1.1, 0, Math.PI * 2); x.fillStyle = '#1B2559'; x.fill(); c.dataset.ink = '1'; ev.preventDefault(); });
+    c.addEventListener('pointermove', ev => { if(!down) return; const p = pt(ev); x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(p[0], p[1]); x.stroke(); last = p; ev.preventDefault(); });
+    const up = () => { down = false; }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  });
+}
+function clearPad(k){ const c = $(`canvas.sigpad[data-k="${k}"]`); if(!c) return; c.getContext('2d').clearRect(0, 0, c.width, c.height); delete c.dataset.ink; }
+function savePad(k){
+  const c = $(`canvas.sigpad[data-k="${k}"]`); if(!c) return;
+  if(!c.dataset.ink){ say(L('Draw the signature in the box first.')); return; }
+  const s = signers().find(x => x.key === k);
+  R.sigs[k] = {img:c.toDataURL('image/png'), name:s ? s.name : '', role:s ? s.role : '', at:nowIso()}; touch(); renderEdit(); say(L('Signature saved'));
+}
+
+/* ---- downloads ---- */
+function fileName(full){
+  const base = (R.kind === 'out' ? 'move-out-report' : 'move-in-report');
+  const tag = (R.prop.eir || '').replace(/\s/g, '').toUpperCase() || R.insp.date || '';
+  return base + (tag ? '-' + tag : '') + (full ? '' : '-written') + '.pdf';
+}
+function browserSave(name, data, type){
+  try{ const blob = data instanceof Blob ? data : new Blob([data], {type:type || 'application/octet-stream'}); const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 8000); return true; }catch(e){ return false; }
+}
+let pdfLibP = null;
+function getPdfLib(){
+  if(window.PDFLib) return Promise.resolve(window.PDFLib);
+  if(!pdfLibP){ pdfLibP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'forms/pdf-lib.min.js';
+    s.onload = () => window.PDFLib ? res(window.PDFLib) : rej(new Error('pdf-lib')); s.onerror = () => { s.remove(); rej(new Error('pdf-lib')); }; document.head.appendChild(s); });
+    pdfLibP.catch(() => { pdfLibP = null; }); }
+  return pdfLibP;
+}
+async function download(full, btn){
+  if(full && !isUnlocked(R)) return openUnlock();
+  await saveNow();
+  const msg = $('#dlMsg'), orig = btn.textContent; btn.disabled = true; btn.textContent = L('Making your PDF…');
+  try{
+    const PDFLib = await getPdfLib();
+    const bytes = await buildPdf(PDFLib, R, full);
+    browserSave(fileName(full), new Blob([bytes], {type:'application/pdf'}));
+    nvCount(full ? 'rep:pdf-full' : 'rep:pdf-free');
+    if(msg){ msg.className = 'status'; msg.textContent = L('Your PDF is downloading: {f}', {f:fileName(full)}); }
+  }catch(err){
+    console.error(err);
+    if(msg){ msg.className = 'status err'; msg.textContent = /pdf-lib/.test(String(err && err.message)) ? L('The PDF maker couldn’t load. Connect to the internet once and try again.') : L('The PDF couldn’t be made. Try again, and if it still fails, email hello@nuvia.ie.'); }
+  }finally{ btn.disabled = false; btn.textContent = orig; }
+}
+
+/* ---- the full version ---- */
+function traderHtml(){
+  return `<div class="trader"><b>${L('Seller')}:</b> ${esc(TRADER.name)}, ${esc(lang === 'ga' ? TRADER.whoGa : TRADER.who)}. ${esc(lang === 'ga' ? TRADER.addressGa : TRADER.address)}. ${TRADER.phone ? esc(L('Phone')) + ': ' + esc(TRADER.phone) + '. ' : ''}${L('Email')}: <a href="mailto:${esc(TRADER.email)}">${esc(TRADER.email)}</a>.
+    <br><a href="#terms" data-open="terms">${L('Terms of sale')}</a> · <a href="#privacy" data-open="privacy">${L('Privacy')}</a></div>`;
+}
+function openUnlock(){
+  nvCount('rep:unlock-open');
+  const out = R.kind === 'out';
+  openDlg(`${dlgHead(L('Unlock the full version'))}
+  <p class="price">${esc(PAY.price)} <span class="small" style="font-weight:400">${L('for this tenancy. This is the total price, with no other charges.')}</span></p>
+  <ul class="sumlist"><li>${L('Your photos in the PDF, numbered, with the time each one was taken and its fingerprint')}</li><li>${L('Both sides sign on the screen')}</li><li>${L('The move-out report compared with the move-in report, changes highlighted, photos side by side')}</li></ul>
+  <p class="small">${out ? L('This covers this move-out report and the move-in report it is linked to.') : L('This covers this move-in report and the move-out report you make from it later.')} ${L('It works in the browser on this device, and in the PDF on any device. You need internet for a moment to unlock.')}</p>
+  <h3 style="margin-top:1rem">${L('I have a Nuvia code')}</h3>
+  <div class="field"><label class="f" for="codeIn">${L('Your 12-character code')}</label><input type="text" id="codeIn" class="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="XXXX-XXXX-XXXX"></div>
+  <button class="btn dark" data-act="use-code">${L('Use code')}</button>
+  <p class="status" id="codeMsg" role="status"></p>
+  <h3 style="margin-top:1rem">${L('Pay online')}</h3>
+  ${ONLINE_PAY ? `<label class="check"><input type="checkbox" id="payNow"><span>${L('I want the full version unlocked straight away. I understand that once it is unlocked I lose my 14-day right to cancel.')}</span></label>
+    <label class="check"><input type="checkbox" id="payTerms"><span>${L('I have read the terms of sale.')} <a href="#terms" data-open="terms">${L('Terms of sale')}</a></span></label>
+    <button class="btn primary" data-act="pay">${L('Pay {p} now', {p:esc(PAY.price)})}</button><p class="status" id="payMsg" role="status"></p>
+    <p class="small">${L('You pay on a secure Stripe page and come straight back here. Stripe emails you a receipt.')}</p>`
+  : `<p class="small">${L('Paying by card online isn’t switched on yet. Until then, you can buy a code from Nuvia in person.')}</p>`}
+  ${traderHtml()}`);
+}
+function normCode(s){ return String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/[IL]/g, '1').replace(/O/g, '0').replace(/U/g, 'V'); }
+async function callUnlock(body){
+  const r = await fetch('/api/unlock', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body), credentials:'omit'});
+  let j = {}; try{ j = await r.json(); }catch(e){}
+  return {status:r.status, ...j};
+}
+async function useCode(){
+  const msg = $('#codeMsg'), code = normCode($('#codeIn').value);
+  const fail = t => { msg.className = 'status err'; msg.textContent = t; $('#codeIn').focus(); };
+  if(code.length !== 12) return fail(L('A code has 12 letters and numbers, like ABCD-2345-WXYZ.'));
+  msg.className = 'status'; msg.textContent = L('Checking your code…');
+  let res; try{ res = await callUnlock({rid:R.tid, code}); }catch(e){ return fail(L('You need internet to use a code. Your report is saved, so try again when you’re online.')); }
+  if(res.ok) return applyUnlock({kind:'code', proof:code, at:res.at || nowIso(), tid:R.tid});
+  if(res.error === 'used') return fail(L('That code has already been used for a different tenancy.'));
+  if(res.error === 'invalid' || res.status === 404) return fail(L('That code isn’t right. Check each character and try again.'));
+  return fail(L('Unlocking isn’t working right now. Your report is saved. Try again later, or email hello@nuvia.ie.'));
+}
+async function payOnline(){
+  const msg = $('#payMsg');
+  if(!$('#payNow').checked || !$('#payTerms').checked){ msg.className = 'status err'; msg.textContent = L('Tick both boxes to continue.'); return; }
+  R.consent = {at:nowIso(), terms:TERMS_VER, waiver:true}; await saveNow();
+  try{ localStorage.setItem('nv-pay', JSON.stringify({id:R.id, tid:R.tid, at:R.consent.at})); }catch(e){}
+  nvCount('rep:pay-start');
+  location.href = PAY.link + (PAY.link.indexOf('?') >= 0 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(R.tid);
+}
+async function applyUnlock(u){
+  rememberUnlock(u);
+  for(const r of await DB.all('reports')){ if(r.tid === u.tid && !isUnlocked(r)){ r.unlock = u; if(R && r.id === R.id) R = r; await DB.put('reports', r); } }
+  if(R && R.tid === u.tid){ R.unlock = u; await saveNow(); }
+  nvCount('rep:unlock');
+  openDlg(`${dlgHead(L('The full version is unlocked'))}<div class="note good">${L('Thank you. Photos, signing on the screen and the move-out comparison are now switched on for this tenancy.')}</div>
+    <p>${L('Keep a copy of your purchase confirmation. It is also added to the end of the full PDF.')}</p>
+    <div class="btnrow"><button class="btn dark" data-act="save-conf" autofocus>${L('Save your purchase confirmation')}</button><button class="btn quiet" data-act="close-dlg">${L('Done')}</button></div>`);
+  if(u.kind === 'stripe') saveConfirmation(R);
+  renderEdit();
+}
+function confText(r){
+  const u = r.unlock || {}, ga = lang === 'ga', lines = [];
+  lines.push(L('Nuvia: confirmation of your purchase'), '');
+  lines.push(L('Seller') + ': ' + TRADER.name + ', ' + (ga ? TRADER.whoGa : TRADER.who));
+  lines.push(L('Address') + ': ' + (ga ? TRADER.addressGa : TRADER.address));
+  if(TRADER.phone) lines.push(L('Phone') + ': ' + TRADER.phone);
+  lines.push(L('Email') + ': ' + TRADER.email, '');
+  lines.push(L('What you bought') + ': ' + L('the full version of the Nuvia move-in and move-out report, for one tenancy'));
+  lines.push(L('Tenancy ID') + ': ' + r.tid);
+  if(r.prop.addr) lines.push(L('Property') + ': ' + r.prop.addr.replace(/\n/g, ', '));
+  lines.push(L('Price') + ': ' + PAY.price + ' (' + L('the total price, with no other charges') + ')');
+  lines.push(L('How you paid') + ': ' + (u.kind === 'stripe' ? L('online by card, through Stripe') : L('with a Nuvia code bought in person') + ' (' + String(u.proof || '').replace(/(.{4})(?=.)/g, '$1-') + ')'));
+  lines.push(L('Unlocked') + ': ' + fmtStamp(u.at), '');
+  if(u.kind === 'stripe' && r.consent) lines.push(L('Before paying, on {t}, you asked for the full version to be unlocked straight away and you acknowledged that once it is unlocked you lose your 14-day right to cancel (Consumer Rights Act 2022, section 111(e)). This is our confirmation of that, under section 109 of the Act.', {t:fmtStamp(r.consent.at)}), '');
+  lines.push(L('Your rights: the full version must work as described. If it doesn’t, contact us and we will fix it or refund you. Nothing in our terms affects your statutory rights.'));
+  lines.push(L('Terms of sale') + ': https://nuvia.ie/report#terms (' + L('version') + ' ' + TERMS_VER + ')');
+  return lines.join('\n');
+}
+function saveConfirmation(r){ if(!r || !isUnlocked(r)) return; browserSave('nuvia-purchase-confirmation-' + r.tid + '.txt', confText(r), 'text/plain;charset=utf-8'); }
+async function stripeReturn(){
+  const q = new URLSearchParams(location.search), sid = q.get('paid'); if(!sid) return false;
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  let pend = null; try{ pend = JSON.parse(localStorage.getItem('nv-pay') || 'null'); }catch(e){}
+  view.innerHTML = `<h1>${L('Checking your payment…')}</h1><p class="status" role="status">${L('This takes a few seconds.')}</p>`;
+  let res = null;
+  for(let i = 0; i < 4 && !(res && res.ok); i++){ try{ res = await callUnlock({session:sid}); }catch(e){ res = null; } if(!(res && res.ok)) await new Promise(r => setTimeout(r, 1500)); }
+  if(res && res.ok && res.rid){
+    const u = {kind:'stripe', proof:sid, at:res.at || nowIso(), tid:res.rid};
+    const mine = (await DB.all('reports')).find(r => r.tid === res.rid) || (pend && await DB.get('reports', pend.id));
+    if(mine){ R = mine; ui.step = 'download'; ui.room = null; renderEdit(true); }
+    try{ localStorage.removeItem('nv-pay'); }catch(e){}
+    await applyUnlock(u); return true;
+  }
+  await renderHome();
+  const m = $('#homeMsg'); if(m){ m.className = 'status err'; m.textContent = L('We couldn’t confirm the payment yet. If you were charged, email hello@nuvia.ie with the time of payment and we will sort it out.'); }
+  return true;
+}
+
+/* ---- move-out from a move-in report ---- */
+async function chooseBase(fresh){
+  const ins = (await DB.all('reports')).filter(r => r.kind === 'in' && (!R || r.id !== R.id)).sort((a, b) => (b.upd || '').localeCompare(a.upd || ''));
+  openDlg(`${dlgHead(fresh ? L('Start a move-out report') : L('Link a move-in report'))}
+    <p>${L('A move-out report is strongest when it is compared with the move-in report. Which one should it use?')}</p>
+    ${ins.length ? `<h3>${L('On this device')}</h3><div class="saved">${ins.map(r => `<div class="roomrow"><div style="min-width:0"><b style="overflow-wrap:anywhere">${esc(r.prop.addr.split('\n')[0] || L('No address yet'))}</b><div class="meta">${esc(fmtDay(r.insp.date))}</div></div><button class="btn quiet" data-act="pick-base" data-id="${r.id}">${L('Use this')}</button></div>`).join('')}</div>` : ''}
+    <div class="btnrow"><button class="btn dark" data-act="base-pdf">${L('Open the move-in PDF made with Nuvia')}</button></div>
+    ${fresh ? `<div class="btnrow"><button class="btn quiet" data-act="base-none">${L('Start without a move-in report')}</button></div>` : ''}`);
+}
+async function thumbsFor(r){
+  const out = {}, meta = {};
+  const ps = await DB.byRid(r.id);
+  for(const p of ps){ try{ out[p.id] = await blobToDataUrl(p.thumb || p.blob); meta[p.id] = {taken:p.taken, tsrc:p.tsrc, sha:p.sha, added:p.added}; }catch(e){} }
+  return [out, meta];
+}
+function stripForBase(src, thumbs, meta){
+  const clean = JSON.parse(JSON.stringify({rooms:src.rooms, meters:src.meters, keys:src.keys, safety:src.safety}));
+  return Object.assign(clean, {id:src.id, kind:'in', date:src.insp.date, made:src.made, sigs:Object.keys(src.sigs || {}), thumbs:thumbs || {}, meta:meta || {}});
+}
+function makeOut(src, thumbs, meta, into){
+  const o = into || blankReport('out');
+  o.tid = src.tid || src.id; o.unlock = o.unlock || src.unlock || storedUnlocks()[o.tid] || null;
+  if(!into){ o.prop = Object.assign({}, src.prop); o.ten = Object.assign({}, src.ten, {end:''}); o.ll = Object.assign({}, src.ll); o.tens = (src.tens || ['']).slice(); }
+  o.base = stripForBase(src, thumbs, meta);
+  if(!o.rooms.length || !into){
+    o.rooms = src.rooms.map(r => ({id:newId('m'), k:r.k, n:r.n, num:r.num, note:'', ph:[], from:r.id, items:r.items.map(i => ({id:newId('i'), k:i.k, n:i.n, c:'', cl:'', note:'', ph:[], from:i.id}))}));
+    o.keys = src.keys.map(k => ({id:newId('k'), k:k.k, n:k.n, count:'', from:k.id}));
+    Object.keys(o.meters).forEach(k => { const m = src.meters[k]; if(m){ o.meters[k].on = m.on; o.meters[k].num = m.num; o.meters[k].label = m.label || ''; } });
+  }
+  return o;
+}
+async function useBase(id){
+  const src = await DB.get('reports', id); if(!src) return;
+  const [th, meta] = await thumbsFor(src);
+  closeDlg();
+  if(R && R.kind === 'out'){ makeOut(src, th, meta, R); touch(); renderEdit(true); say(L('Move-in report linked')); return; }
+  R = makeOut(src, th, meta); await saveNow(); nvCount('rep:start-out'); ui.step = 'details'; renderEdit(true);
+}
+
+/* ---- opening a PDF made here ----
+   A PDF can be edited by anyone, so everything read from it is rebuilt field by field:
+   only known fields, known values, plain-text strings and genuine image data are kept. */
+let imported = null;
+const IDRE = /^[a-z][a-z0-9]{1,24}$/, RIDRE = /^r[a-z0-9]{16}$/, DAYRE = /^\d{4}-\d{2}-\d{2}$/;
+const cstr = (v, n) => (typeof v === 'string' || typeof v === 'number') ? String(v).slice(0, n || 2000) : '';
+const oneOf = (v, list) => list.indexOf(v) >= 0 ? v : '';
+const cid = (v, p) => typeof v === 'string' && IDRE.test(v) ? v : newId(p);
+const cids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && IDRE.test(x)).slice(0, 60) : [];
+const cday = v => typeof v === 'string' && DAYRE.test(v) ? v : '';
+const arr = (a, n) => Array.isArray(a) ? a.slice(0, n) : [];
+function cleanRooms(rooms){
+  return arr(rooms, 40).filter(r => r && typeof r === 'object').map(r => ({id:cid(r.id, 'm'), k:ROOMS[r.k] ? r.k : 'other', n:cstr(r.n, 80), num:Math.max(0, Math.min(20, parseInt(r.num, 10) || 0)), note:cstr(r.note, 2000), ph:cids(r.ph), from: typeof r.from === 'string' && IDRE.test(r.from) ? r.from : undefined,
+    items:arr(r.items, 80).filter(i => i && typeof i === 'object').map(i => ({id:cid(i.id, 'i'), k:cstr(i.k, 80), n:cstr(i.n, 80), c:oneOf(i.c, CONDS.map(c => c[0])), cl:oneOf(i.cl, CLEAN.map(c => c[0])), note:cstr(i.note, 2000), ph:cids(i.ph), from: typeof i.from === 'string' && IDRE.test(i.from) ? i.from : undefined}))}));
+}
+function cleanMeters(m){ const o = {}; METERS.forEach(([k]) => { const x = m && typeof m === 'object' && m[k] && typeof m[k] === 'object' ? m[k] : {}; o[k] = {on:x.on === true, num:cstr(x.num, 20), read:cstr(x.read, 30), label:cstr(x.label, 60), ph:cids(x.ph)}; }); return o; }
+function cleanKeys(a){ return arr(a, 20).filter(k => k && typeof k === 'object').map(k => ({id:cid(k.id, 'k'), k:cstr(k.k, 60), n:cstr(k.n, 60), count:cstr(k.count, 4).replace(/[^0-9]/g, ''), from: typeof k.from === 'string' && IDRE.test(k.from) ? k.from : undefined})); }
+function cleanSafety(sf){ const o = {}; SAFETY.forEach(([k]) => { const x = sf && typeof sf === 'object' && sf[k] && typeof sf[k] === 'object' ? sf[k] : {}; o[k] = {st:oneOf(x.st, SAFE_ST.map(c => c[0])), note:cstr(x.note, 300), ph:cids(x.ph)}; }); return o; }
+function cleanThumbs(t){ const o = {}; if(t && typeof t === 'object') for(const [k, v] of Object.entries(t)) if(IDRE.test(k) && typeof v === 'string' && v.length < 700000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)) o[k] = v; return o; }
+function cleanMeta(t){ const o = {}; if(t && typeof t === 'object') for(const [k, v] of Object.entries(t)) if(IDRE.test(k) && v && typeof v === 'object') o[k] = {taken:cstr(v.taken, 25), tsrc:oneOf(v.tsrc, ['exif', 'file']), sha:/^[0-9a-f]{64}$/.test(v.sha || '') ? v.sha : '', added:cstr(v.added, 40)}; return o; }
+function cleanUnlock(u, tid){
+  if(!u || typeof u !== 'object') return null;
+  const kind = oneOf(u.kind, ['code', 'stripe']), proof = String(u.proof || '');
+  if(kind === 'code' && !/^[0-9A-Z]{12}$/.test(proof)) return null;
+  if(kind === 'stripe' && !/^cs_(test|live)_[A-Za-z0-9]{10,240}$/.test(proof)) return null;
+  return kind ? {kind, proof, at:cstr(u.at, 40), tid} : null;
+}
+function cleanReport(x){
+  if(!x || typeof x !== 'object' || !Array.isArray(x.rooms)) return null;
+  const r = blankReport(x.kind === 'out' ? 'out' : 'in');
+  if(typeof x.id === 'string' && RIDRE.test(x.id)) r.id = x.id;
+  r.tid = typeof x.tid === 'string' && RIDRE.test(x.tid) ? x.tid : r.id;
+  r.made = cstr(x.made, 40) || r.made;
+  const p = x.prop || {}, t = x.ten || {}, i = x.insp || {}, l = x.ll || {};
+  r.prop = {addr:cstr(p.addr, 500), eir:cstr(p.eir, 10), type:oneOf(p.type, ['house', 'apt', 'room', 'other']), furn:oneOf(p.furn, ['furn', 'part', 'unf']), beds:cstr(p.beds, 2), baths:cstr(p.baths, 2)};
+  r.ten = {start:cday(t.start), end:cday(t.end), rtb:cstr(t.rtb, 40), dep:cstr(t.dep, 12), rent:cstr(t.rent, 12)};
+  r.insp = {date:cday(i.date), who:oneOf(i.who, ['both', 'tenant', 'landlord'])};
+  r.ll = {role:l.role === 'agent' ? 'agent' : 'landlord', name:cstr(l.name, 120)};
+  r.tens = arr(x.tens, 6).map(n => cstr(n, 120)); if(!r.tens.length) r.tens = [''];
+  r.rooms = cleanRooms(x.rooms); r.meters = cleanMeters(x.meters); r.keys = cleanKeys(x.keys); r.safety = cleanSafety(x.safety);
+  r.comments = cstr(x.comments, 4000);
+  r.sigs = {};
+  if(x.sigs && typeof x.sigs === 'object') for(const [k, v] of Object.entries(x.sigs)) if(/^(ll|t[0-5])$/.test(k) && v && typeof v.img === 'string' && v.img.length < 500000 && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(v.img)) r.sigs[k] = {img:v.img, name:cstr(v.name, 120), role:cstr(v.role, 60), at:cstr(v.at, 40)};
+  r.unlock = cleanUnlock(x.unlock, r.tid);
+  r.consent = x.consent && typeof x.consent === 'object' ? {at:cstr(x.consent.at, 40), terms:cstr(x.consent.terms, 20), waiver:x.consent.waiver === true} : null;
+  if(x.base && typeof x.base === 'object' && Array.isArray(x.base.rooms)){
+    const b = x.base;
+    r.base = {id: typeof b.id === 'string' && RIDRE.test(b.id) ? b.id : '', kind:'in', date:cday(b.date), made:cstr(b.made, 40), rooms:cleanRooms(b.rooms), meters:cleanMeters(b.meters), keys:cleanKeys(b.keys), safety:cleanSafety(b.safety), sigs:[], thumbs:cleanThumbs(b.thumbs), meta:cleanMeta(b.meta)};
+  }
+  return r;
+}
+async function readAttachment(PDFLib, bytes){
+  const {PDFDocument, PDFName, PDFDict, PDFArray, decodePDFRawStream} = PDFLib;
+  const doc = await PDFDocument.load(bytes, {ignoreEncryption:true, updateMetadata:false});
+  const names = doc.catalog.lookup(PDFName.of('Names'), PDFDict); if(!names) return null;
+  const ef = names.lookup(PDFName.of('EmbeddedFiles'), PDFDict); if(!ef) return null;
+  const arr = ef.lookup(PDFName.of('Names'), PDFArray); if(!arr) return null;
+  for(let i = 0; i + 1 < arr.size(); i += 2){
+    const nm = arr.lookup(i); if(!nm || nm.decodeText() !== 'nuvia-report.json') continue;
+    const spec = arr.lookup(i + 1, PDFDict), efd = spec.lookup(PDFName.of('EF'), PDFDict), st = efd.lookup(PDFName.of('F'));
+    return JSON.parse(new TextDecoder().decode(decodePDFRawStream(st).decode()));
+  }
+  return null;
+}
+async function importPdf(file, mode){
+  const m = $('#homeMsg');
+  const fail = t => { if(dlg.open) closeDlg(); if(m){ m.className = 'status err'; m.textContent = t; } else say(t); };
+  let data = null, PDFLib;
+  try{ PDFLib = await getPdfLib(); }catch(e){ return fail(L('The PDF maker couldn’t load. Connect to the internet once and try again.')); }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if(!(bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46)) return fail(L('That file couldn’t be opened. Choose the PDF you downloaded from Nuvia.'));
+  try{ data = await readAttachment(PDFLib, bytes); }catch(e){ data = null; }
+  const clean = data && data.app === 'nuvia-report' ? cleanReport(data.report) : null;
+  if(!clean) return fail(L('This PDF wasn’t made with Nuvia, so it can’t be opened here.'));
+  data = {app:'nuvia-report', report:clean, thumbs:cleanThumbs(data.thumbs), meta:cleanMeta(data.meta)};
+  const r = data.report;
+  if(r.unlock && r.unlock.proof && navigator.onLine){
+    try{ const chk = await callUnlock(r.unlock.kind === 'stripe' ? {session:r.unlock.proof} : {rid:r.tid, code:r.unlock.proof});
+      if(!chk.ok && (chk.error === 'used' || chk.error === 'invalid' || chk.error === 'unpaid')) r.unlock = null; else if(chk.ok) rememberUnlock(r.unlock); }catch(e){}
+  }
+  imported = data;
+  if(mode === 'base' || (R && R.kind === 'out' && !R.base && mode === 'base')){
+    if(r.kind !== 'in') return fail(L('That is a move-out report. Choose the move-in report instead.'));
+    return importStartOut();
+  }
+  openDlg(`${dlgHead(L('Report found'))}<p><b>${esc(r.kind === 'out' ? L('Move-out report') : L('Move-in report'))}</b>: ${esc((r.prop.addr || '').split('\n')[0] || L('No address'))}, ${esc(fmtDay(r.insp && r.insp.date))}.</p>
+    <div class="btnrow">${r.kind === 'in' ? `<button class="btn primary" data-act="imp-out" autofocus>${L('Start the move-out report from this')}</button>` : ''}<button class="btn quiet" data-act="imp-open">${L('Open a copy to view or edit')}</button></div>
+    ${data.thumbs && Object.keys(data.thumbs).length ? '' : `<p class="small">${L('This PDF has no photos inside it, so the copy won’t have photos.')}</p>`}`);
+}
+async function importStartOut(){
+  const d = imported; if(!d) return; closeDlg();
+  if(R && R.kind === 'out' && ui.view === 'edit'){ makeOut(d.report, d.thumbs, d.meta, R); touch(); renderEdit(true); say(L('Move-in report linked')); return; }
+  R = makeOut(d.report, d.thumbs, d.meta); await saveNow(); nvCount('rep:start-out'); ui.step = 'details'; ui.room = null; renderEdit(true);
+}
+async function importOpen(){
+  const d = imported; if(!d) return; closeDlg();
+  const existing = await DB.get('reports', d.report.id);
+  if(existing){ await openReport(existing.id); say(L('This report is already on this device, so it has been opened.')); return; }
+  const r = d.report; r.upd = nowIso();
+  const have = new Set();
+  for(const [pid, url] of Object.entries(d.thumbs || {})){ const b = dataUrlToBlob(url); if(!b) continue; const meta = (d.meta || {})[pid] || {};
+    await DB.put('photos', {id:pid, rid:r.id, blob:b, thumb:b, taken:meta.taken || null, tsrc:meta.tsrc || '', added:meta.added || nowIso(), src:'pdf', sha:meta.sha || '', low:true}); have.add(pid); }
+  const keep = l => l.filter(p => have.has(p));
+  r.rooms.forEach(x => { x.ph = keep(x.ph || []); x.items.forEach(i => i.ph = keep(i.ph || [])); });
+  Object.values(r.meters || {}).forEach(m => m.ph = keep(m.ph || [])); Object.values(r.safety || {}).forEach(s => s.ph = keep(s.ph || []));
+  if(r.unlock) rememberUnlock(r.unlock);
+  await DB.put('reports', r); await openReport(r.id);
+}
+
+/* ---- footer: terms of sale and privacy ---- */
+function renderFoot(){
+  const ga = lang === 'ga';
+  $('#foot').innerHTML = `
+  <details class="info" id="terms"><summary>${L('Terms of sale')}</summary><div>
+    <p><b>${L('Who we are.')}</b> ${L('{n} is {w}.', {n:esc(TRADER.name), w:esc(ga ? TRADER.whoGa : TRADER.who)})} ${L('Address')}: ${esc(ga ? TRADER.addressGa : TRADER.address)}. ${TRADER.phone ? L('Phone') + ': ' + esc(TRADER.phone) + '. ' : ''}${L('Email')}: <a href="mailto:${esc(TRADER.email)}">${esc(TRADER.email)}</a>.</p>
+    <p><b>${L('What you buy.')}</b> ${L('The full version of the Nuvia move-in and move-out report for one tenancy: your photos in the PDF with the time each was taken and its fingerprint, signing on the screen, and the move-out report compared with the move-in report. It covers the move-in report and the move-out report made from it. The free written report stays free.')}</p>
+    <p><b>${L('How it works.')}</b> ${L('It runs in your web browser. It needs a browser from the last few years (Chrome, Safari, Edge, Firefox or Samsung Internet) and an internet connection for a moment to unlock. The unlock is linked to a random tenancy ID, not to an account. The report itself is kept on your device, so if you delete it or clear your browser data, it’s gone unless you kept the PDF.')}</p>
+    <p><b>${L('Price.')}</b> ${L('{p} for one tenancy. That is the total price. There are no delivery charges or other costs.', {p:esc(PAY.price)})}</p>
+    <p><b>${L('Paying.')}</b> ${L('By card online through Stripe, when that is switched on, or in person for a Nuvia code.')} ${L('The full version is unlocked straight away once the payment is confirmed or the code is accepted.')}</p>
+    <p><b>${L('Your right to cancel.')}</b> ${L('If you buy online, you normally have 14 days to cancel. Because the full version is digital content, we only unlock it straight away if you ask us to and tick a box to say you understand that you lose the right to cancel once it is unlocked (Consumer Rights Act 2022, section 111). We then send you a confirmation of that. If you don’t tick the box, we can’t complete the sale online.')}</p>
+    <p><b>${L('If something goes wrong.')}</b> ${L('The full version has to do what this page says. If it doesn’t work, email us. We will fix it within a reasonable time, and if we can’t, we will refund you within 14 days, to the same card. These terms don’t affect your statutory rights under the Consumer Rights Act 2022.')}</p>
+    <p><b>${L('What the report is, and isn’t.')}</b> ${L('It is a record that you and the other side make yourselves. Nuvia doesn’t visit or inspect the property, doesn’t check what is written or photographed, and isn’t a party to your tenancy. It is information, not legal advice. Whether a deduction from a deposit is fair is for the landlord and tenant to agree, or for the RTB to decide if there is a dispute.')}</p>
+    <p><b>${L('Complaints.')}</b> ${L('Email us first and we will reply within 5 working days. For information about your consumer rights, see the Competition and Consumer Protection Commission at ccpc.ie.')}</p>
+    <p><b>${L('Law.')}</b> ${L('These terms are governed by Irish law.')} ${L('Version')} ${TERMS_VER}.</p></div></details>
+  <details class="info" id="privacy"><summary>${L('Privacy for this report')}</summary><div>
+    <p><b>${L('What stays on your device.')}</b> ${L('Everything you type, photograph and sign is stored in this browser on this device (in its IndexedDB storage). It is never sent to Nuvia. You can delete a report, with its photos, from the list of reports. Clearing your browser’s data for nuvia.ie also deletes it.')}</p>
+    <p><b>${L('Tip.')}</b> ${L('Try not to photograph people, letters or documents with personal details. They aren’t needed for a condition report.')}</p>
+    <p><b>${L('When you unlock the full version.')}</b> ${L('We receive the random tenancy ID and either your code or the Stripe payment reference. We keep them so we can tell that the tenancy has been paid for, and as a record of the sale for our accounts, for up to 6 years. They don’t contain your name or anything from the report.')}</p>
+    <p><b>${L('Paying by card.')}</b> ${L('Stripe Payments Europe handles your card details under its own privacy notice. We don’t see your card number. Stripe shows us your name, email address and the amount paid, and we use these only to deal with refunds, complaints and our accounts.')}</p>
+    <p><b>${L('Counting.')}</b> ${L('Like the rest of nuvia.ie, this page adds 1 to anonymous daily totals when it is opened and when a report is started, downloaded or unlocked. No cookies, no IP address, nothing you typed. If your browser sends Global Privacy Control or Do Not Track, nothing is counted.')}</p>
+    <p><b>${L('Your rights.')}</b> ${L('You can ask us for a copy of what we hold about you, or ask us to correct or delete it, by emailing hello@nuvia.ie. You can complain to the Data Protection Commission at dataprotection.ie.')}</p></div></details>
+  <p>${L('Nuvia makes this tool. It doesn’t inspect the property and isn’t a party to your tenancy. Information, not legal advice.')}</p>
+  <nav aria-label="${esc(L('Links'))}"><a href="./">${L('Nuvia home')}</a> · <a href="#terms" data-open="terms">${L('Terms of sale')}</a> · <a href="#privacy" data-open="privacy">${L('Privacy')}</a></nav>`;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-open]'); if(!a) return;
+  e.preventDefault(); if(dlg.open) closeDlg();
+  const d = document.getElementById(a.dataset.open); if(d){ d.open = true; d.scrollIntoView({block:'start'}); const s = d.querySelector('summary'); if(s) s.focus({preventScroll:true}); }
+});
+
+/* ---- language ---- */
+function applyLang(){
+  document.documentElement.lang = lang === 'ga' ? 'ga' : 'en';
+  $('#langBtn').textContent = lang === 'ga' ? 'English' : 'Gaeilge';
+  $('#langBtn').setAttribute('lang', lang === 'ga' ? 'en' : 'ga');
+  $('#langBtn').setAttribute('aria-label', lang === 'ga' ? 'Switch to English' : 'Athraigh go Gaeilge');
+  $('#tbNote').textContent = L('Move-in and move-out report');
+  document.title = L('Move-in and move-out report') + ' | Nuvia';
+  $('.brandmark').setAttribute('aria-label', L('Nuvia home page'));
+  renderFoot();
+}
+$('#langBtn').addEventListener('click', () => {
+  lang = lang === 'ga' ? 'en' : 'ga'; try{ localStorage.setItem('hn-lang', lang); }catch(e){}
+  if(lang === 'ga') nvCount('lang:ga');
+  applyLang(); if(ui.view === 'edit' && R) renderEdit(); else renderHome();
+});
+
+/* ---- start ---- */
+(async function start(){
+  applyLang();
+  nvCount('rep:open');
+  // work offline after the first visit, like the rest of nuvia.ie (not inside the claude.ai preview)
+  try{ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {}); }catch(e){}
+  // fetch the PDF maker in the background once, so the service worker keeps it for making PDFs offline
+  if(navigator.onLine) setTimeout(() => { try{ fetch('forms/pdf-lib.min.js').catch(() => {}); }catch(e){} }, 2500);
+  if(await stripeReturn()) return;
+  const h = location.hash.slice(1);
+  if(/^r[a-z0-9]{16}$/.test(h) && await DB.get('reports', h)) return openReport(h);
+  await renderHome();
+  if(h === 'terms' || h === 'privacy'){ const d = document.getElementById(h); if(d){ d.open = true; d.scrollIntoView(); } }
+})();
+
+
+/* ================= the PDF ================= */
+async function buildPdf(PDFLib, R, full){
+  const {PDFDocument, StandardFonts, rgb} = PDFLib;
+  const doc = await PDFDocument.create();
+  const fr = await doc.embedFont(StandardFonts.Helvetica), fb = await doc.embedFont(StandardFonts.HelveticaBold), fm = await doc.embedFont(StandardFonts.Courier);
+  const out = R.kind === 'out', cmp = out && !!R.base && full;
+  const title = out ? L('Move-out condition report') : L('Move-in condition report');
+  doc.setTitle(title + (R.prop.addr ? ' – ' + R.prop.addr.split('\n')[0] : '')); doc.setCreator('Nuvia (nuvia.ie)'); doc.setProducer('Nuvia'); doc.setSubject(title);
+  doc.setLanguage(lang === 'ga' ? 'ga' : 'en-IE'); doc.setCreationDate(new Date()); doc.setModificationDate(new Date());
+  const C = {navy:rgb(.106,.145,.349), soft:rgb(.29,.33,.47), line:rgb(.82,.85,.91), lime:rgb(.733,.839,.306), red:rgb(.68,.2,.15), green:rgb(.1,.42,.26), amber:rgb(.53,.34,0), tint:rgb(.91,.96,.97), redbg:rgb(.99,.92,.91), white:rgb(1,1,1)};
+  const W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, TOP = H - 46, BOT = 60;
+  let page, y;
+  const okc = new Map();
+  function safe(s){
+    s = String(s == null ? '' : s).replace(/\t/g, ' ').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').replace(/[→⇒]/g, '>').replace(/…/g, '...');
+    let o = '';
+    for(const ch of s){
+      if(ch === '\n'){ o += ch; continue; }
+      if(!okc.has(ch)){ let ok = true; try{ fr.widthOfTextAtSize(ch, 10); fb.widthOfTextAtSize(ch, 10); }catch(e){ ok = false; } okc.set(ch, ok); }
+      if(okc.get(ch)) o += ch; else { const b = ch.normalize('NFD').replace(/[̀-ͯ]/g, ''); let ok = !!b; try{ fr.widthOfTextAtSize(b, 10); }catch(e){ ok = false; } o += ok ? b : '?'; }
+    }
+    return o;
+  }
+  function wrap(font, s, size, width){
+    const lines = [];
+    for(const para of safe(s).split('\n')){
+      const words = para.split(/ +/); let cur = '';
+      for(let w of words){
+        while(font.widthOfTextAtSize(w, size) > width){ // very long word: break it
+          let k = w.length; while(k > 1 && font.widthOfTextAtSize((cur ? cur + ' ' : '') + w.slice(0, k), size) > width) k--;
+          if(k <= 1 && cur){ lines.push(cur); cur = ''; continue; }
+          lines.push((cur ? cur + ' ' : '') + w.slice(0, k)); cur = ''; w = w.slice(k);
+        }
+        const t = cur ? cur + ' ' + w : w;
+        if(font.widthOfTextAtSize(t, size) <= width) cur = t; else { if(cur) lines.push(cur); cur = w; }
+      }
+      lines.push(cur);
+    }
+    return lines;
+  }
+  function newPage(){ page = doc.addPage([W, H]); y = TOP; }
+  function need(h){ if(y - h < BOT){ newPage(); return true; } return false; }
+  function text(s, o){
+    o = o || {}; const font = o.font || (o.bold ? fb : fr), size = o.size || 9.5, lh = o.lh || size * 1.4, x = o.x || M, width = o.width || CW, color = o.color || C.navy;
+    for(const ln of wrap(font, s, size, width)){ need(lh); page.drawText(ln, {x, y:y - size, size, font, color}); y -= lh; }
+    y -= o.after != null ? o.after : 3;
+  }
+  function h2(s){ need(60); y -= 10; page.drawRectangle({x:M, y:y - 3, width:26, height:3.2, color:C.lime}); y -= 9; text(s, {bold:true, size:14, lh:18, after:6}); }
+  function h3(s){ need(40); y -= 4; text(s, {bold:true, size:11, lh:15, after:3}); }
+  function table(cols, rows, o){
+    o = o || {}; const size = o.size || 8.6, lh = size * 1.32, pad = 4.5;
+    const ws = cols.map(c => c.w * CW);
+    const head = () => { const hh = lh + pad * 2; need(hh + lh * 2 + pad * 2);
+      page.drawRectangle({x:M, y:y - hh, width:CW, height:hh, color:C.tint});
+      let x = M; cols.forEach((c, i) => { page.drawText(safe(c.label), {x:x + pad, y:y - pad - size, size, font:fb, color:C.navy}); x += ws[i]; }); y -= hh; };
+    head();
+    for(const row of rows){
+      const cells = row.cells.map((c, i) => { const v = typeof c === 'object' && c ? c : {t:c}; const font = v.font || (v.bold ? fb : fr); return Object.assign({}, v, {font, lines:wrap(font, v.t == null ? '' : v.t, size, ws[i] - pad * 2)}); });
+      const rh = Math.max(...cells.map(c => c.lines.length)) * lh + pad * 2;
+      if(y - rh < BOT){ newPage(); head(); }
+      if(row.bg) page.drawRectangle({x:M, y:y - rh, width:CW, height:rh, color:row.bg});
+      let x = M;
+      cells.forEach((c, i) => { let yy = y - pad - size; for(const ln of c.lines){ page.drawText(ln, {x:x + pad, y:yy, size, font:c.font, color:c.color || C.navy}); yy -= lh; } x += ws[i]; });
+      y -= rh; page.drawLine({start:{x:M, y}, end:{x:M + CW, y}, thickness:.6, color:C.line});
+    }
+    y -= 8;
+  }
+  function pairs(list){
+    const size = 9.2, lh = size * 1.38;
+    for(const [k, v] of list){ if(v == null || v === '') continue;
+      const lines = wrap(fr, v, size, CW * .66), hh = lines.length * lh + 3; need(hh);
+      page.drawText(safe(k), {x:M, y:y - size, size, font:fb, color:C.soft});
+      let yy = y - size; for(const ln of lines){ page.drawText(ln, {x:M + CW * .32, y:yy, size, font:fr, color:C.navy}); yy -= lh; }
+      y -= hh; }
+    y -= 4;
+  }
+  const embedded = new Map();
+  async function jpg(key, src){ if(embedded.has(key)) return embedded.get(key); const im = await doc.embedJpg(src); embedded.set(key, im); return im; }
+
+  /* photos on this device, numbered in the order they appear */
+  const photos = new Map(); for(const p of await DB.byRid(R.id)) photos.set(p.id, p);
+  const order = []; const num = new Map();
+  const addPh = (list, where) => (list || []).forEach(pid => { if(photos.has(pid) && !num.has(pid)){ order.push({pid, where}); num.set(pid, order.length); } });
+  Object.keys(R.meters).forEach(k => { const m = R.meters[k]; if(m.on) addPh(m.ph, L(METERS.find(x => x[0] === k)[1])); });
+  SAFETY.forEach(([k, n]) => addPh(R.safety[k].ph, L(n)));
+  R.rooms.forEach(r => { r.items.forEach(it => addPh(it.ph, roomName(r) + ' – ' + itemName(it))); addPh(r.ph, roomName(r) + ' – ' + L('whole room')); });
+  const refs = list => full ? (list || []).filter(p => num.has(p)).map(p => '#' + num.get(p)).join(' ') : '';
+  const takenTxt = p => p.taken ? (p.tsrc === 'exif' ? L('taken {t}', {t:fmtLocal(p.taken)}) : L('file date {t}', {t:fmtLocal(p.taken)})) : L('no date in the photo');
+
+  /* data kept inside the PDF so it can be opened here again */
+  const repCopy = JSON.parse(JSON.stringify(R));
+  if(!full){ repCopy.sigs = {}; }
+  const fpr = (await sha256hex(new TextEncoder().encode(JSON.stringify(repCopy)))).slice(0, 16).toUpperCase().replace(/(.{4})(?=.)/g, '$1 ');
+
+  /* ---- cover ---- */
+  newPage();
+  page.drawRectangle({x:M, y:TOP - 20, width:20, height:20, color:C.lime});
+  page.drawText('Nuvia', {x:M + 27, y:TOP - 15, size:13, font:fb, color:C.navy});
+  page.drawText('nuvia.ie/report', {x:W - M - fr.widthOfTextAtSize('nuvia.ie/report', 9), y:TOP - 14, size:9, font:fr, color:C.soft});
+  y = TOP - 48;
+  text(title, {bold:true, size:22, lh:27, after:2});
+  text(full ? (cmp ? L('Full report, compared with the move-in report') : L('Full report with photos')) : L('Written report'), {size:11, color:C.soft, after:12});
+  const llRole = R.ll.role === 'agent' ? L('Letting agent') : L('Landlord');
+  const who = {both:L('Landlord or agent and tenant together'), tenant:L('Only the tenant'), landlord:L('Only the landlord or agent')}[R.insp.who] || '';
+  const tType = {house:L('House'), apt:L('Apartment or flat'), room:L('Room in a shared home'), other:L('Other')}[R.prop.type] || '';
+  const tFurn = {furn:L('Furnished'), part:L('Part furnished'), unf:L('Unfurnished')}[R.prop.furn] || '';
+  pairs([
+    [L('Property'), [R.prop.addr.trim(), R.prop.eir].filter(Boolean).join('\n') || L('Not filled in')],
+    [L('Type of home'), [tType, tFurn].filter(Boolean).join(', ')],
+    [out ? L('Date of the move-out inspection') : L('Date of the move-in inspection'), fmtDay(R.insp.date)],
+    [L('Who was at the inspection'), who],
+    [out ? L('Date the tenancy ends') : L('Date the tenancy starts'), fmtDay(out ? R.ten.end : R.ten.start)],
+    [llRole, R.ll.name],
+    [R.tens.filter(Boolean).length > 1 ? L('Tenants') : L('Tenant'), R.tens.filter(Boolean).join(', ')],
+    [L('RTB registration number'), R.ten.rtb],
+    [L('Monthly rent'), R.ten.rent ? '€' + R.ten.rent : ''],
+    [L('Deposit paid'), R.ten.dep ? '€' + R.ten.dep : ''],
+    [L('Compared with'), out ? (R.base ? L('Move-in report of {d}', {d:fmtDay(R.base.date)}) + (full ? '' : ' ' + L('(comparison in the full version)')) : L('No move-in report linked')) : ''],
+    [L('Report ID'), R.id],
+    [L('Report fingerprint'), fpr],
+    [L('PDF made'), fmtStamp(nowIso())]
+  ]);
+  /* summary */
+  const [rd, rn] = allProgress(R);
+  h3(L('Summary'));
+  text(L('{r} rooms, {d} of {n} items rated, {p} photos.', {r:R.rooms.length, d:rd, n:rn, p:full ? order.length : 0}) + (!full && photoCount(R) ? ' ' + L('Photos were taken but are not part of this written report.') : ''), {after:4});
+  const flagged = [];
+  R.rooms.forEach(r => r.items.forEach(it => {
+    if(cmp){ const ch = compare(baseItem(R, it), it); if(ch === 'worse' || ch === 'gone') flagged.push(roomName(r) + ': ' + itemName(it) + ' (' + L(CHG[ch]).toLowerCase() + ')'); }
+    else if(it.c === 'poor' || it.c === 'dam') flagged.push(roomName(r) + ': ' + itemName(it) + ' (' + condLabel(it.c).toLowerCase() + ')');
+  }));
+  if(flagged.length){ text(cmp ? L('Items worse than at move-in, or no longer there:') : L('Items rated Poor or Damaged:'), {bold:true, after:2}); flagged.forEach(f => text('•  ' + f, {x:M + 8, width:CW - 8, after:1})); y -= 4; }
+  else text(cmp ? L('No item is worse than at move-in.') : L('No item is rated Poor or Damaged.'), {after:6});
+  h3(L('What the ratings mean'));
+  CONDS.forEach(c => text(L(c[1]) + ': ' + L(CMEAN[c[0]]), {size:8.8, after:1}));
+  y -= 4;
+  text(L('Made with Nuvia. Nuvia doesn’t inspect the property and isn’t a party to the tenancy. This report is the parties’ own record. Information, not legal advice.'), {size:8, color:C.soft});
+
+  /* ---- meters, keys, safety ---- */
+  newPage();
+  h2(L('Meters and keys'));
+  const bm = R.base && R.base.meters;
+  const mrows = METERS.filter(m => R.meters[m[0]].on).map(([k, name]) => { const m = R.meters[k];
+    const was = cmp && bm && bm[k] && bm[k].read ? bm[k].read : '';
+    const used = was && /^\d+(\.\d+)?$/.test(String(was).trim()) && /^\d+(\.\d+)?$/.test(String(m.read).trim()) ? String(Math.round((parseFloat(m.read) - parseFloat(was)) * 10) / 10) : '';
+    const cells = cmp ? [k === 'other' && m.label ? m.label : L(name), m.num, was, m.read || L('Not filled in'), used] : [k === 'other' && m.label ? m.label : L(name), m.num, m.read || L('Not filled in')];
+    if(full) cells.push(refs(m.ph)); return {cells}; });
+  const mcols = cmp ? [{label:L('Meter'), w:.18}, {label:L('Number'), w:.2}, {label:L('At move-in'), w:.16}, {label:L('At move-out'), w:.16}, {label:L('Used'), w:.14}, {label:L('Photos'), w:.16}]
+    : [{label:L('Meter'), w:.22}, {label:L('Number (MPRN or GPRN)'), w:.28}, {label:L('Reading'), w:.34}, {label:L('Photos'), w:.16}];
+  if(!full){ mcols.pop(); const extra = mcols.reduce((a, c) => a + c.w, 0); mcols.forEach(c => c.w = c.w / extra); }
+  if(mrows.length) table(mcols, mrows);
+  else text(L('No meters recorded.'), {after:6});
+  const bk = R.base ? R.base.keys : null;
+  const krows = R.keys.filter(k => k.count !== '' && k.count != null).map(k => { const b = cmp && bk && k.from ? bk.find(x => x.id === k.from) : null;
+    const short = b && b.count !== '' && k.count !== '' && +k.count < +b.count;
+    return {cells: cmp ? [keyName(k) || L('Key'), b ? b.count : '', k.count] : [keyName(k) || L('Key'), k.count], bg: short ? C.redbg : null}; });
+  h3(out ? L('Keys handed back') : L('Keys handed over'));
+  if(!krows.length) text(L('No keys recorded.'), {after:6});
+  else table(cmp ? [{label:L('Key'), w:.5}, {label:L('Handed over at move-in'), w:.25}, {label:L('Handed back'), w:.25}] : [{label:L('Key'), w:.6}, {label:L('How many'), w:.4}], krows);
+  h2(L('Safety and services'));
+  text(L('A record of what was seen on the day. It isn’t a safety inspection.'), {size:8.6, color:C.soft, after:4});
+  const bs = R.base && R.base.safety;
+  const scols = cmp ? [{label:L('Item'), w:.28}, {label:L('At move-in'), w:.2}, {label:L('At move-out'), w:.2}, {label:L('Notes'), w:.22}, {label:L('Photos'), w:.1}] : full ? [{label:L('Item'), w:.32}, {label:L('What was seen'), w:.24}, {label:L('Notes'), w:.32}, {label:L('Photos'), w:.12}] : [{label:L('Item'), w:.34}, {label:L('What was seen'), w:.26}, {label:L('Notes'), w:.4}];
+  table(scols, SAFETY.map(([k, n]) => { const s = R.safety[k];
+      const cells = cmp ? [L(n), bs && bs[k] ? safeLabel(bs[k].st) : '', safeLabel(s.st) || L('Not checked'), s.note] : [L(n), safeLabel(s.st) || L('Not checked'), s.note];
+      if(full) cells.push(refs(s.ph)); return {cells, bg: s.st === 'bad' ? C.redbg : null}; }));
+  if(full){ const extra = order.filter(o => photos.has(o.pid) && (Object.values(R.meters).some(m => m.on && m.ph.includes(o.pid)) || Object.values(R.safety).some(s => s.ph.includes(o.pid))));
+    if(extra.length){ h3(L('Photos')); await photoGrid(extra.map(o => o.pid)); } }
+
+  /* ---- rooms ---- */
+  const condCell = (c, cl, note) => [c ? condLabel(c) : L('Not checked'), cl ? cleanLabel(cl).toLowerCase() : ''].filter(Boolean).join(', ') + (note ? '\n' + note : '');
+  newPage(); let firstRoom = true;
+  for(const r of R.rooms){
+    if(!firstRoom) need(170); firstRoom = false;
+    h2(roomName(r));
+    if(r.note) text(L('About the room: {n}', {n:r.note}), {after:6});
+    if(cmp){
+      table([{label:L('Item'), w:.2}, {label:L('At move-in'), w:.27}, {label:L('At move-out'), w:.27}, {label:L('Change'), w:.14}, {label:L('Photos'), w:.12}],
+        r.items.map(it => { const b = baseItem(R, it), ch = compare(b, it), bad = ch === 'worse' || ch === 'gone';
+          return {cells:[{t:itemName(it), bold:true}, b ? condCell(b.c, b.cl, b.note) : '–', condCell(it.c, it.cl, it.note), {t:L(CHG[ch]), color: bad ? C.red : ch === 'better' ? C.green : C.navy, bold:bad}, refs(it.ph)], bg: bad ? C.redbg : null}; }));
+    } else {
+      table(full ? [{label:L('Item'), w:.25}, {label:L('Condition'), w:.15}, {label:L('Cleanliness'), w:.15}, {label:L('Notes'), w:.33}, {label:L('Photos'), w:.12}] : [{label:L('Item'), w:.27}, {label:L('Condition'), w:.16}, {label:L('Cleanliness'), w:.17}, {label:L('Notes'), w:.4}],
+        r.items.map(it => { const bad = it.c === 'poor' || it.c === 'dam';
+          const cells = [{t:itemName(it), bold:true}, {t:it.c ? condLabel(it.c) : L('Not checked'), color: it.c === 'dam' ? C.red : it.c === 'poor' ? C.amber : it.c ? C.navy : C.soft, bold:bad}, cleanLabel(it.cl), it.note];
+          if(full) cells.push(refs(it.ph)); return {cells, bg: it.c === 'dam' ? C.redbg : null}; }));
+    }
+    if(full){
+      if(cmp) await comparePhotos(r);
+      else { const list = []; r.items.forEach(it => it.ph.forEach(p => list.push(p))); r.ph.forEach(p => list.push(p)); const ok = list.filter(p => photos.has(p)); if(ok.length){ h3(L('Photos')); await photoGrid(ok); } }
+    }
+  }
+
+  /* ---- agreement and signatures ---- */
+  newPage(); h2(L('Agreement and signatures'));
+  text(declText(), {size:10.5, lh:15, after:8});
+  h3(L('Comments'));
+  if(R.comments.trim()) text(R.comments, {after:8});
+  else { text(full ? L('No comments.') : L('Write any comments here before signing:'), {color:C.soft, after:4}); if(!full){ for(let i = 0; i < 4; i++){ need(22); y -= 20; page.drawLine({start:{x:M, y}, end:{x:M + CW, y}, thickness:.6, color:C.line}); } y -= 8; } }
+  for(const s of signers()){
+    need(110); y -= 8;
+    text(s.role + (s.name ? ': ' + s.name : ''), {bold:true, size:10.5, after:4});
+    const sig = full && R.sigs[s.key];
+    if(sig){
+      try{ const im = await doc.embedPng(sig.img); const sc = Math.min(220 / im.width, 70 / im.height); const w = im.width * sc, h = im.height * sc;
+        need(h + 24); page.drawImage(im, {x:M, y:y - h, width:w, height:h}); y -= h + 4;
+        page.drawLine({start:{x:M, y}, end:{x:M + 240, y}, thickness:.6, color:C.line}); y -= 4;
+        text(L('Signed on screen {t}', {t:fmtStamp(sig.at)}), {size:8.6, color:C.soft, after:6}); }catch(e){}
+    } else {
+      y -= 30; page.drawLine({start:{x:M, y}, end:{x:M + 260, y}, thickness:.8, color:C.navy}); page.drawLine({start:{x:M + 300, y}, end:{x:M + CW, y}, thickness:.8, color:C.navy});
+      y -= 4; page.drawText(safe(L('Signature')), {x:M, y:y - 8, size:8, font:fr, color:C.soft}); page.drawText(safe(L('Date')), {x:M + 300, y:y - 8, size:8, font:fr, color:C.soft}); y -= 18;
+    }
+  }
+
+  /* ---- photo fingerprints ---- */
+  if(full && order.length){
+    newPage(); h2(L('Photo fingerprints'));
+    text(L('Each photo’s fingerprint is a SHA-256 code worked out from the exact photo file stored in this PDF. If a photo is edited, even slightly, its fingerprint changes. To check a photo, save it out of this PDF and work out its SHA-256 code with any SHA-256 tool, then compare it with the list below. Times come from the phone that took or added the photo.'), {size:8.8, after:8});
+    table([{label:'#', w:.06}, {label:L('Where'), w:.27}, {label:L('Taken'), w:.21}, {label:L('Added to the report'), w:.18}, {label:L('Fingerprint (SHA-256)'), w:.28}],
+      order.map(o => { const p = photos.get(o.pid); return {cells:['#' + num.get(o.pid), o.where, p.taken ? fmtLocal(p.taken) + (p.tsrc === 'exif' ? '' : ' ' + L('(file date)')) : L('No date in the photo'), fmtStamp(p.added), {t:p.sha || '', font:fm}]}; }), {size:7.6});
+  }
+
+  /* ---- good to know ---- */
+  newPage(); h2(L('Good to know'));
+  [L('The RTB recommends that photos and a detailed inventory of the condition of the fixtures and furnishings are made at the start of a tenancy, signed and dated by both sides and attached to the lease.'),
+   L('A landlord can’t ask for a deposit of more than one month’s rent.'),
+   L('The deposit has to be returned as soon as possible when the tenancy ends, unless the landlord has a legal reason to keep some of it.'),
+   L('A landlord can deduct rent that is owed, bills the tenant is responsible for under the tenancy agreement, the cost of damage beyond normal wear and tear, or an amount for not giving proper notice. The landlord has to justify any amount kept.'),
+   L('Normal wear and tear depends on how long the tenancy lasted and how many people lived there. A landlord can’t pass on the cost of upgrading the home.'),
+   L('If the two sides can’t agree, either can apply to the RTB for dispute resolution.')].forEach(t => text('•  ' + t, {x:M + 6, width:CW - 6, after:3}));
+  y -= 6;
+  text(L('Sources:'), {bold:true, size:8.6, after:2});
+  ['https://rtb.ie/during-a-tenancy/wear-and-tear', 'https://www.rtb.ie/renting/rights-responsibilities/security-deposits/'].forEach(u => text(u, {size:8.4, color:C.soft, after:1}));
+  y -= 6;
+  text(L('This PDF has a copy of the report data inside it (nuvia-report.json), so it can be opened again at nuvia.ie/report, for example to make the move-out report.'), {size:8.4, color:C.soft});
+
+  /* ---- purchase confirmation ---- */
+  if(full && isUnlocked(R)){ newPage(); h2(L('Purchase confirmation')); confText(R).split('\n').forEach(l => l ? text(l, {size:9, after:2}) : (y -= 6)); }
+
+  /* ---- page footers ---- */
+  const pages = doc.getPages(), foot = safe('Nuvia · ' + title + ' · ' + R.id);
+  pages.forEach((p, i) => { p.drawLine({start:{x:M, y:40}, end:{x:W - M, y:40}, thickness:.5, color:C.line});
+    p.drawText(foot, {x:M, y:28, size:7.6, font:fr, color:C.soft});
+    const pg = safe(L('Page {a} of {b}', {a:i + 1, b:pages.length})); p.drawText(pg, {x:W - M - fr.widthOfTextAtSize(pg, 7.6), y:28, size:7.6, font:fr, color:C.soft}); });
+
+  /* ---- data for reopening ---- */
+  const data = {app:'nuvia-report', v:1, made:nowIso(), full, report:repCopy, thumbs:{}, meta:{}};
+  for(const [pid, p] of photos){ data.meta[pid] = {taken:p.taken, tsrc:p.tsrc, sha:p.sha, added:p.added}; if(full){ try{ data.thumbs[pid] = await blobToDataUrl(p.thumb || p.blob); }catch(e){} } }
+  await doc.attach(new TextEncoder().encode(JSON.stringify(data)), 'nuvia-report.json', {mimeType:'application/json', description:'Nuvia report data', creationDate:new Date(), modificationDate:new Date()});
+  return doc.save();
+
+  /* ---- helpers that draw photos ---- */
+  async function photoGrid(pids){
+    const gap = 12, cw = (CW - gap) / 2, maxH = 190;
+    for(let i = 0; i < pids.length; i += 2){
+      const row = []; for(const pid of pids.slice(i, i + 2)){ const p = photos.get(pid); try{ const im = await jpg(pid, await p.blob.arrayBuffer()); const sc = Math.min(cw / im.width, maxH / im.height); row.push({pid, p, im, w:im.width * sc, h:im.height * sc}); }catch(e){} }
+      if(!row.length) continue;
+      const capH = 3 * 10.5, rh = Math.max(...row.map(c => c.h)) + capH + 10;
+      need(rh);
+      row.forEach((c, j) => { const x = M + j * (cw + gap);
+        page.drawImage(c.im, {x, y:y - c.h, width:c.w, height:c.h});
+        let yy = y - c.h - 10;
+        const cap = wrap(fr, '#' + num.get(c.pid) + ' · ' + (order.find(o => o.pid === c.pid) || {}).where + ' · ' + takenTxt(c.p) + ' · ' + L('fingerprint') + ' ' + (c.p.sha || '').slice(0, 12) + '…', 7.6, cw);
+        cap.slice(0, 3).forEach(l => { page.drawText(l, {x, y:yy, size:7.6, font:fr, color:C.soft}); yy -= 10; }); });
+      y -= rh;
+    }
+  }
+  async function comparePhotos(r){
+    const thumbs = (R.base && R.base.thumbs) || {};
+    let first = true;
+    for(const it of r.items){
+      const b = baseItem(R, it), before = (b && b.ph || []).filter(p => thumbs[p]), after = it.ph.filter(p => photos.has(p));
+      if(!before.length && !after.length) continue;
+      if(first){ h3(L('Photos: move-in and move-out')); first = false; }
+      const ch = compare(b, it);
+      need(150);
+      text(itemName(it) + ': ' + (b ? (condLabel(b.c) || L('Not checked')) : '–') + ' / ' + (condLabel(it.c) || L('Not checked')) + ' (' + L(CHG[ch]).toLowerCase() + ')', {bold:true, size:9, after:4, color: ch === 'worse' || ch === 'gone' ? C.red : C.navy});
+      const cells = before.map(p => ({k:'b' + p, src:thumbs[p], lab:L('Move-in')})).concat(after.map(p => ({k:p, pid:p, lab:L('Move-out') + ' #' + num.get(p)})));
+      const gap = 10, cw = (CW - 2 * gap) / 3, maxH = 130;
+      for(let i = 0; i < cells.length; i += 3){
+        const row = [];
+        for(const c of cells.slice(i, i + 3)){ try{ const im = await jpg(c.k, c.src || await photos.get(c.pid).blob.arrayBuffer()); const sc = Math.min(cw / im.width, maxH / im.height); row.push(Object.assign(c, {im, w:im.width * sc, h:im.height * sc})); }catch(e){} }
+        if(!row.length) continue;
+        const rh = Math.max(...row.map(c => c.h)) + 22; need(rh);
+        row.forEach((c, j) => { const x = M + j * (cw + gap); page.drawImage(c.im, {x, y:y - c.h, width:c.w, height:c.h}); page.drawText(safe(c.lab), {x, y:y - c.h - 10, size:7.6, font:fb, color:C.soft}); });
+        y -= rh;
+      }
+      y -= 4;
+    }
+  }
+}
+
+</script>
+</body>
+</html>

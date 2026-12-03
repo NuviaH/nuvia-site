@@ -3,7 +3,7 @@
 // Only (day, name, number) is stored: no IP address, cookie, identifier, time of day or answer.
 // Needs a D1 database bound to the Pages project as STATS. Without it, requests are accepted and ignored.
 
-const OK = /^(visit|lang:ga|rtc:estimate|results:[a-z]{2,15}|county:[a-z0-9-]{2,30}|tool:[a-z0-9]{2,8}|dl:[a-z0-9-]{2,24})$/;
+const OK = /^(visit|lang:ga|rtc:estimate|results:[a-z]{2,15}|county:[a-z0-9-]{2,30}|tool:[a-z0-9]{2,8}|dl:[a-z0-9-]{2,24}|rep:[a-z-]{2,14})$/;
 const HOSTS = /(^|\.)nuvia\.ie$|(^|\.)nuvia-site\.pages\.dev$|^localhost$|^127\.0\.0\.1$/;
 const TABLE = 'CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, k))';
 let ready = false;

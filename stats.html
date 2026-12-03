@@ -47,6 +47,27 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .foot{color:var(--soft);font-size:.85rem;margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
 .grid2 .card{margin:0}
+.codes-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0 0 12px}
+.codes-form div{flex:1 1 140px}
+.codes-form input{width:100%;font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.ctab{width:100%;border-collapse:collapse;font-size:.92rem}
+.ctab th,.ctab td{text-align:left;padding:.4rem .3rem;border-bottom:1px solid var(--line)}
+.ctab td.c{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.05em;white-space:nowrap}
+.ctabw{max-height:360px;overflow:auto}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:grid!important;grid-template-columns:85mm 85mm;grid-auto-rows:55mm;width:170mm;margin:11mm auto 0;gap:0}
+  .pcard{box-sizing:border-box;border:.2mm dashed #999;padding:4.5mm 5mm;color:#1B2559;font-family:'Fira Sans',system-ui,sans-serif;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid}
+  .pcard .t{display:flex;align-items:center;gap:2mm;font-weight:700;font-size:9.5pt}
+  .pcard .t i{display:inline-block;width:4mm;height:4mm;border-radius:1mm;background:#BBD64E}
+  .pcard .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15pt;font-weight:700;letter-spacing:.06em}
+  .pcard .h{font-size:7.4pt;line-height:1.3}
+  .pcard .s{font-size:6pt;color:#4A5372;line-height:1.25}
+  .pcard:nth-child(10n){break-after:page}
+}
 </style>
 </head>
 <body>
@@ -81,15 +102,30 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
       <section class="card"><h2>Tools opened</h2><ul class="rows" id="tools"></ul></section>
       <section class="card"><h2>Forms and sheets saved</h2><ul class="rows" id="dls"></ul></section>
       <section class="card"><h2>Counties</h2><ul class="rows" id="counties"></ul></section>
+      <section class="card"><h2>Move-in report</h2><ul class="rows" id="reps"></ul></section>
     </div>
+    <section class="card" style="margin-top:14px" id="codesCard"><h2>Report codes</h2>
+      <p class="sub" style="margin:0 0 .8rem;font-size:.92rem">Codes unlock the full move-in and move-out report for one tenancy. Sell them in person, for example at a market stall. Each code works once, for one tenancy.</p>
+      <p id="codeSum" style="margin:0 0 .8rem"></p>
+      <form class="codes-form" id="codeForm">
+        <div><label for="codeN">How many</label><input type="number" id="codeN" min="1" max="200" value="10" required></div>
+        <div><label for="codeB">Batch name</label><input type="text" id="codeB" maxlength="40" value="market-dec-2026"></div>
+        <button type="submit">Make codes</button>
+      </form>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button type="button" class="ghost" id="printCodes">Print unused codes as cards</button></div>
+      <p class="msg" id="codeMsg" role="alert"></p>
+      <div class="ctabw"><table class="ctab"><thead><tr><th>Code</th><th>Batch</th><th>Made</th><th>Used</th></tr></thead><tbody id="codeRows"></tbody></table></div>
+    </section>
     <div class="foot"><span id="range"></span><button type="button" class="ghost" id="forget">Forget key on this device</button></div>
   </div>
 </main>
+<div id="printArea" aria-hidden="true"></div>
 <script>
 (function(){
   const PATHS = {homeless:'Homeless or about to lose a home', renting:'Renting privately', withfamily:'Living with family, wants own place', buying:'Buying a first home', socialhousing:'In social housing or on HAP', improve:'Improving or adapting a home'};
-  const TOOLS = {shs:'Social housing application', hap:'Getting ready for HAP', rs:'Rent Supplement', fhs:'First Home Scheme', lahl:'Council home loan', prep:'Help to Buy / Rent Tax Credit sheet', rtcp:'Rent Tax Credit for past years', rtb:'RTB tenancy registration', disp:'RTB dispute', cgf:'Council grant form', upl:'Upgrade planner', qck:'Quote checker', ssh:'SEAI answer sheet', llet:'Letter to landlord'};
+  const TOOLS = {shs:'Social housing application', hap:'Getting ready for HAP', rs:'Rent Supplement', fhs:'First Home Scheme', lahl:'Council home loan', prep:'Help to Buy / Rent Tax Credit sheet', rtcp:'Rent Tax Credit for past years', rtb:'RTB tenancy registration', disp:'RTB dispute', cgf:'Council grant form', upl:'Upgrade planner', qck:'Quote checker', ssh:'SEAI answer sheet', llet:'Letter to landlord', mir:'Move-in report card'};
   const DLS = {rtb1:'RTB registration form', 'rtb-dispute':'RTB dispute form', 'home-loan':'Council home loan form', 'social-housing':'Social housing form', 'rent-supplement':'Rent Supplement form', 'council-grant':'Council grant form', 'answer-sheet':'Answer sheet', 'landlord-letter':'Letter to landlord', 'seai-sheet':'SEAI answer sheet', 'upgrade-plan':'Upgrade plan', calendar:'Calendar reminder', 'rtc-sheet':'Rent Tax Credit claim sheet', 'rtb-letter':'Letter asking for RTB number', 'fhs-sheet':'First Home Scheme answer sheet', 'hap-sheet':'HAP answer sheet', 'shs-sheet':'Social housing answer sheet', results:'Their results', 'my-details':'My details backup', other:'Other'};
+  const REPS = {open:'Page opened', 'start-in':'Move-in reports started', 'start-out':'Move-out reports started', 'pdf-free':'Written reports downloaded', 'pdf-full':'Full reports downloaded', 'unlock-open':'Looked at the full version', 'pay-start':'Went to pay online', unlock:'Full version unlocked'};
   const $ = id => document.getElementById(id);
   const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }, del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -112,6 +148,7 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
     if(!res.ok){ $('viewMsg').textContent = 'Something went wrong loading the stats.'; return; }
     $('viewMsg').textContent = '';
     render(await res.json());
+    loadCodes();
   }
   function sum(rows, test){ return rows.filter(r => test(r.k)).reduce((a, r) => a + r.n, 0); }
   function group(rows, prefix){ const m = {}; rows.forEach(r => { if(r.k.indexOf(prefix) === 0){ const k = r.k.slice(prefix.length); m[k] = (m[k] || 0) + r.n; } }); return Object.entries(m).sort((a, b) => b[1] - a[1]); }
@@ -145,8 +182,35 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
     list($('tools'), group(rows, 'tool:'), TOOLS);
     list($('dls'), group(rows, 'dl:'), DLS);
     list($('counties'), group(rows, 'county:').filter(e => e[0] !== 'none'), null, 12);
+    list($('reps'), group(rows, 'rep:'), REPS);
     $('range').textContent = nice(d.from) + ' to ' + nice(d.to) + ' (days run on UTC)';
   }
+  let codes = [];
+  const fmtCode = c => c.replace(/(.{4})(?=.)/g, '$1-');
+  const when = t => t ? new Date(t).toLocaleString('en-IE', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '';
+  async function loadCodes(){
+    const key = store.get('nv-stats-key'); if(!key) return;
+    let r; try{ r = await fetch('/api/codes', {headers:{authorization:'Bearer ' + key}, cache:'no-store'}); }catch(e){ $('codeMsg').textContent = 'Could not reach the codes.'; return; }
+    if(r.status === 503){ $('codeMsg').textContent = 'The database is not connected yet.'; return; }
+    if(!r.ok){ $('codeMsg').textContent = 'Could not load the codes.'; return; }
+    const d = await r.json(); codes = d.codes || [];
+    const used = codes.filter(c => c.used).length;
+    $('codeSum').textContent = codes.length + ' codes made, ' + used + ' used, ' + (codes.length - used) + ' not used yet. Paid online: ' + (d.online || 0) + '.';
+    $('codeRows').innerHTML = codes.map(c => '<tr><td class="c">' + esc(fmtCode(c.code)) + '</td><td>' + esc(c.batch || '') + '</td><td>' + esc(when(c.made)) + '</td><td>' + (c.used ? esc(when(c.used)) : 'Not used') + '</td></tr>').join('') || '<tr><td colspan="4" class="empty">No codes yet.</td></tr>';
+  }
+  $('codeForm').addEventListener('submit', async e => {
+    e.preventDefault(); const key = store.get('nv-stats-key'); if(!key) return;
+    const n = Math.min(200, Math.max(1, parseInt($('codeN').value, 10) || 1));
+    $('codeMsg').textContent = 'Making ' + n + ' codes…';
+    let r; try{ r = await fetch('/api/codes', {method:'POST', headers:{authorization:'Bearer ' + key, 'content-type':'application/json'}, body:JSON.stringify({n, batch:$('codeB').value})}); }catch(x){ $('codeMsg').textContent = 'Could not reach the codes.'; return; }
+    $('codeMsg').textContent = r.ok ? '' : 'Could not make the codes.'; await loadCodes();
+  });
+  $('printCodes').addEventListener('click', () => {
+    const unused = codes.filter(c => !c.used);
+    if(!unused.length){ $('codeMsg').textContent = 'There are no unused codes to print. Make some first.'; return; }
+    $('printArea').innerHTML = unused.map(c => '<div class="pcard"><div class="t"><i></i>Nuvia · Full move-in and move-out report</div><div class="k">' + esc(fmtCode(c.code)) + '</div><div class="h">Go to <b>nuvia.ie/report</b>, make your report, then tap <b>Unlock the full version</b> and enter this code. It covers one tenancy: the move-in and the move-out report.</div><div class="s">Nuvia, a TY mini company run by students at St Clare’s College, Ballyjamesduff · hello@nuvia.ie · Keep this card until the code is used.</div></div>').join('');
+    window.print();
+  });
   $('keyForm').addEventListener('submit', e => { e.preventDefault(); const k = $('key').value.trim(); if(!k) return; store.set('nv-stats-key', k); $('key').value = ''; load(); });
   document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; store.set('nv-stats-days', String(days)); load(); }));
   $('forget').addEventListener('click', () => { store.del('nv-stats-key'); showKey('Key forgotten on this device.'); });
