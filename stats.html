@@ -208,7 +208,7 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   $('printCodes').addEventListener('click', () => {
     const unused = codes.filter(c => !c.used);
     if(!unused.length){ $('codeMsg').textContent = 'There are no unused codes to print. Make some first.'; return; }
-    $('printArea').innerHTML = unused.map(c => '<div class="pcard"><div class="t"><i></i>Nuvia · Full move-in and move-out report</div><div class="k">' + esc(fmtCode(c.code)) + '</div><div class="h">Go to <b>nuvia.ie/report</b>, make your report, then tap <b>Unlock the full version</b> and enter this code. It covers one tenancy: the move-in and the move-out report.</div><div class="s">Nuvia, a TY mini company run by students at St Clare’s College, Ballyjamesduff · hello@nuvia.ie · Keep this card until the code is used.</div></div>').join('');
+    $('printArea').innerHTML = unused.map(c => '<div class="pcard"><div class="t"><i></i>Nuvia · Full move-in and move-out report</div><div class="k">' + esc(fmtCode(c.code)) + '</div><div class="h">Go to <b>nuvia.ie/report</b>, make your report, then tap <b>Unlock the full version</b> and enter this code. It covers one tenancy: the move-in and the move-out report.</div><div class="s">Nuvia, a TY mini company run by students at St Clare’s College, Ballyjamesduff · (049) 854 4551 · hello@nuvia.ie · Keep this card until the code is used.</div></div>').join('');
     window.print();
   });
   $('keyForm').addEventListener('submit', e => { e.preventDefault(); const k = $('key').value.trim(); if(!k) return; store.set('nv-stats-key', k); $('key').value = ''; load(); });
